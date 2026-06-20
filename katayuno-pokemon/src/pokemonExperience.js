@@ -1,0 +1,250 @@
+export const REGIONS = [
+  { id: 'kanto', generation: 'I', name: 'Kanto', range: [1, 151], status: 'available' },
+  { id: 'johto', generation: 'II', name: 'Johto', range: [152, 251], status: 'available' },
+  { id: 'hoenn', generation: 'III', name: 'Hoenn', range: [252, 386], status: 'available' },
+  { id: 'sinnoh', generation: 'IV', name: 'Sinnoh', range: [387, 493], status: 'available' },
+  { id: 'unova', generation: 'V', name: 'Unova', range: [494, 649], status: 'available' },
+  { id: 'kalos', generation: 'VI', name: 'Kalos', range: [650, 721], status: 'available' },
+  { id: 'alola', generation: 'VII', name: 'Alola', range: [722, 809], status: 'available' },
+  { id: 'galar', generation: 'VIII', name: 'Galar', range: [810, 898], status: 'available' },
+  { id: 'hisui', generation: 'VIII', name: 'Hisui', range: [899, 905], status: 'available' },
+  { id: 'paldea', generation: 'IX', name: 'Paldea', range: [906, 1025], status: 'available' },
+]
+
+export const MEGA_EVOLUTIONS_BY_BASE_ID = {
+  3: ['venusaur-mega'],
+  6: ['charizard-mega-x', 'charizard-mega-y'],
+  9: ['blastoise-mega'],
+  15: ['beedrill-mega'],
+  18: ['pidgeot-mega'],
+  26: ['raichu-mega-x', 'raichu-mega-y'],
+  36: ['clefable-mega'],
+  71: ['victreebel-mega'],
+  80: ['slowbro-mega'],
+  94: ['gengar-mega'],
+  115: ['kangaskhan-mega'],
+  127: ['pinsir-mega'],
+  121: ['starmie-mega'],
+  130: ['gyarados-mega'],
+  142: ['aerodactyl-mega'],
+  149: ['dragonite-mega'],
+  150: ['mewtwo-mega-x', 'mewtwo-mega-y'],
+  154: ['meganium-mega'],
+  160: ['feraligatr-mega'],
+  181: ['ampharos-mega'],
+  208: ['steelix-mega'],
+  212: ['scizor-mega'],
+  214: ['heracross-mega'],
+  229: ['houndoom-mega'],
+  227: ['skarmory-mega'],
+  248: ['tyranitar-mega'],
+  254: ['sceptile-mega'],
+  257: ['blaziken-mega'],
+  260: ['swampert-mega'],
+  282: ['gardevoir-mega'],
+  302: ['sableye-mega'],
+  303: ['mawile-mega'],
+  306: ['aggron-mega'],
+  308: ['medicham-mega'],
+  310: ['manectric-mega'],
+  319: ['sharpedo-mega'],
+  323: ['camerupt-mega'],
+  334: ['altaria-mega'],
+  354: ['banette-mega'],
+  358: ['chimecho-mega'],
+  359: ['absol-mega', 'absol-mega-z'],
+  362: ['glalie-mega'],
+  373: ['salamence-mega'],
+  376: ['metagross-mega'],
+  380: ['latias-mega'],
+  381: ['latios-mega'],
+  382: ['kyogre-primal'],
+  383: ['groudon-primal'],
+  384: ['rayquaza-mega'],
+  398: ['staraptor-mega'],
+  428: ['lopunny-mega'],
+  445: ['garchomp-mega', 'garchomp-mega-z'],
+  448: ['lucario-mega', 'lucario-mega-z'],
+  460: ['abomasnow-mega'],
+  475: ['gallade-mega'],
+  483: ['dialga-origin'],
+  484: ['palkia-origin'],
+  487: ['giratina-origin'],
+  500: ['emboar-mega'],
+  530: ['excadrill-mega'],
+  531: ['audino-mega'],
+  545: ['scolipede-mega'],
+  560: ['scrafty-mega'],
+  604: ['eelektross-mega'],
+  609: ['chandelure-mega'],
+  623: ['golurk-mega'],
+  641: ['tornadus-therian'],
+  642: ['thundurus-therian'],
+  645: ['landorus-therian'],
+  648: ['meloetta-pirouette'],
+  652: ['chesnaught-mega'],
+  655: ['delphox-mega'],
+  658: ['greninja-mega'],
+  668: ['pyroar-mega'],
+  670: ['floette-mega'],
+  678: ['meowstic-mega'],
+  687: ['malamar-mega'],
+  689: ['barbaracle-mega'],
+  691: ['dragalge-mega'],
+  701: ['hawlucha-mega'],
+  718: ['zygarde-mega'],
+  719: ['diancie-mega'],
+  720: ['hoopa-unbound'],
+  745: ['lycanroc-midnight','lycanroc-dusk'],
+  720: ['hoopa-unbound'],
+  768: ['golisopod-mega'],
+  800: ['necrozma-dusk', 'necrozma-dawn', 'necrozma-ultra'],
+  801: ['magearna-mega'],
+  812: ['rillaboom-gmax'],
+  815: ['cinderace-gmax'],
+  818: ['inteleon-gmax'],
+  823: ['corviknight-gmax'],
+  826: ['orbeetle-gmax'],
+  834: ['drednaw-gmax'],
+  839: ['coalossal-gmax'],
+  841: ['flapple-gmax'],
+  842: ['appletun-gmax'],
+  844: ['sandaconda-gmax'],
+  849: ['toxtricity-amped-gmax'],
+  870: ['falinks-mega'],
+  888: ['zacian-crowned'],
+  889: ['zamazenta-crowned'],
+  892: ['urshifu-rapid-strike'],
+  898: ['calyrex-shadow', 'calyrex-ice'],
+  952: ['scovillain-mega'],
+  964: ['palafin-hero'],
+  970: ['glimmora-mega'],
+  978: ['tatsugiri-droopy', 'tatsugiri-stretchy',  'tatsugiri-curly-mega', 'tatsugiri-droopy-mega', 'tatsugiri-stretchy-mega'],
+  998: ['baxcalibur-mega'],
+  1017: ['ogerpon-wellspring-mask', 'ogerpon-hearthflame-mask', 'ogerpon-cornerstone-mask'],
+}
+
+export const REGIONAL_FORMS_BY_REGION = {
+  alola: [
+    'rattata-alola',
+    'raticate-alola',
+    'raichu-alola',
+    'sandshrew-alola',
+    'sandslash-alola',
+    'vulpix-alola',
+    'ninetales-alola',
+    'diglett-alola',
+    'dugtrio-alola',
+    'meowth-alola',
+    'persian-alola',
+    'geodude-alola',
+    'graveler-alola',
+    'golem-alola',
+    'grimer-alola',
+    'muk-alola',
+    'exeggutor-alola',
+    'marowak-alola',
+  ],
+  galar: [
+    'meowth-galar',
+    'ponyta-galar',
+    'rapidash-galar',
+    'slowpoke-galar',
+    'slowbro-galar',
+    'farfetchd-galar',
+    'weezing-galar',
+    'mr-mime-galar',
+    'articuno-galar',
+    'zapdos-galar',
+    'moltres-galar',
+    'slowking-galar',
+    'corsola-galar',
+    'zigzagoon-galar',
+    'linoone-galar',
+    'darumaka-galar',
+    'darmanitan-galar-standard',
+    'yamask-galar',
+    'stunfisk-galar',
+  ],
+  hisui: [
+    'growlithe-hisui',
+    'arcanine-hisui',
+    'voltorb-hisui',
+    'electrode-hisui',
+    'typhlosion-hisui',
+    'qwilfish-hisui',
+    'sneasel-hisui',
+    'samurott-hisui',
+    'lilligant-hisui',
+    'zorua-hisui',
+    'zoroark-hisui',
+    'braviary-hisui',
+    'sliggoo-hisui',
+    'goodra-hisui',
+    'avalugg-hisui',
+    'decidueye-hisui',
+  ],
+  paldea: [
+    'tauros-paldea-combat-breed',
+    'tauros-paldea-blaze-breed',
+    'tauros-paldea-aqua-breed',
+    'wooper-paldea',
+  ],
+}
+
+export function getRegionById(regionId) {
+  return REGIONS.find((region) => region.id === regionId) ?? REGIONS[0]
+}
+
+export function buildRegionPokemonIdentifiers(regionId) {
+  const region = getRegionById(regionId)
+  const [firstId, lastId] = region.range
+  const identifiers = []
+
+  for (let id = firstId; id <= lastId; id += 1) {
+    identifiers.push(id)
+    identifiers.push(...(MEGA_EVOLUTIONS_BY_BASE_ID[id] ?? []))
+  }
+
+  identifiers.push(...(REGIONAL_FORMS_BY_REGION[region.id] ?? []))
+
+  return identifiers
+}
+
+export function getDailyPokemon(pokemon, date = new Date()) {
+  if (pokemon.length === 0) return null
+
+  const daySeed = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+  const dayIndex = Math.floor(daySeed / 86_400_000) % pokemon.length
+
+  return pokemon[dayIndex]
+}
+
+export function buildTriviaQuestion(pokemon) {
+  if (pokemon.length === 0) {
+    return {
+      answer: '',
+      options: [],
+      prompt: 'trivia.fireType',
+    }
+  }
+
+  const answer = pokemon.find((entry) => entry.types.includes('fire')) ?? pokemon[0]
+  const wrongOptions = pokemon
+    .filter((entry) => entry.name !== answer.name)
+    .slice(0, 3)
+
+  return {
+    answer: answer.name,
+    options: shuffleStable([answer, ...wrongOptions]).map((entry) => entry.name),
+    prompt: 'trivia.fireType',
+  }
+}
+
+export function checkTriviaAnswer(question, answer) {
+  return question.answer === answer
+}
+
+function shuffleStable(entries) {
+  return entries.slice().sort((left, right) => left.name.localeCompare(right.name))
+}

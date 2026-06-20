@@ -1,0 +1,16 @@
+{
+  "name": "PokeApp",
+  "short_name": "PokeApp",
+  "description": "Pokedex de Kanto con favoritos, equipo y herramientas de combate.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#d34b34",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
