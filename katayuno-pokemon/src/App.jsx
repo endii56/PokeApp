@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import { translate } from './i18n'
-import { comparePokemon, simulateBattle } from './pokemonBattle'
 import {
   addLimitedItem,
   buildTeamTypeSummary,
@@ -14,6 +13,7 @@ import {
   checkTriviaAnswer,
   getDailyPokemon,
   getRegionById,
+  MEGA_EVOLUTIONS_BY_BASE_ID,
   REGIONS,
 } from './pokemonExperience'
 import { filterPokemon, pokeApi } from './pokeApiClient'
@@ -32,11 +32,30 @@ const TEAM_KEY = 'pokeapp:team'
 const THEME_KEY = 'pokeapp:theme'
 const SEARCH_HISTORY_KEY = 'pokeapp:search-history'
 const LANGUAGE_KEY = 'pokeapp:language'
+const WEATHER_OPTIONS = [
+  { id: 'rain', label: 'Lluvia' },
+  { id: 'sandstorm', label: 'Tormenta arena' },
+  { id: 'snow', label: 'Nevada' },
+  { id: 'sun', label: 'Sequia' },
+]
+const SPEED_TEAMS = ['blue', 'red']
+const evolutionFamilyCache = new Map()
+const WEATHER_SPEED_ABILITIES = {
+  rain: ['swift swim', 'nado rapido'],
+  sandstorm: ['sand rush', 'impetu arena'],
+  snow: ['slush rush', 'quitanieves'],
+  sun: ['chlorophyll', 'clorofila'],
+}
 const NAV_ITEMS = [
   {
     labels: { en: 'Pokedex', es: 'Pokedex' },
     path: '/pokedex',
     sections: { en: 'Discover', es: 'Descubrir' },
+  },
+  {
+    labels: { en: 'Search', es: 'Buscar' },
+    path: '/search',
+    sections: { en: 'All regions', es: 'Todas las regiones' },
   },
   {
     labels: { en: 'Favorites', es: 'Favoritos' },
@@ -49,14 +68,9 @@ const NAV_ITEMS = [
     sections: { en: 'Collection', es: 'Mi coleccion' },
   },
   {
-    labels: { en: 'Compare', es: 'Comparar' },
-    path: '/compare',
-    sections: { en: 'Tools', es: 'Comparar y combatir' },
-  },
-  {
-    labels: { en: 'Battle', es: 'Combate' },
-    path: '/battle',
-    sections: { en: 'Tools', es: 'Comparar y combatir' },
+    labels: { en: 'Speeds', es: 'Velocidades' },
+    path: '/speeds',
+    sections: { en: 'Battle order', es: 'Orden de turno' },
   },
 ]
 
@@ -259,22 +273,18 @@ function App({ api = pokeApi, initialPath = '/' }) {
     )
   }
 
-  if (normalizedPath === '/compare') {
+  if (normalizedPath === '/search') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <FeaturePage eyebrow="Comparar y combatir" title="Comparador de Pokemon" copy="Compara estadisticas base y detecta ventajas de un vistazo.">
-          <ComparePanel api={api} pokemon={pokemon} />
-        </FeaturePage>
+        <SearchAllPage api={api} navigate={navigate} />
       </AppLayout>
     )
   }
 
-  if (normalizedPath === '/battle') {
+  if (normalizedPath === '/speeds') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <FeaturePage eyebrow="Comparar y combatir" title="Simulador de Combate" copy="Simula un enfrentamiento rapido usando stats y ventaja de tipos.">
-          <BattlePanel api={api} pokemon={pokemon} />
-        </FeaturePage>
+        <SpeedOrderPage api={api} />
       </AppLayout>
     )
   }
@@ -444,7 +454,6 @@ function AppNav({ actions, language, navigate, path }) {
         ))}
       </div>
       <div className="nav-meta">
-        <span>Gen I</span>
         {actions}
       </div>
     </nav>
@@ -456,6 +465,543 @@ function FeaturePage({ children, copy, eyebrow, title }) {
     <>
       <Header eyebrow={eyebrow} title={title} copy={copy} />
       <section className="single-feature-layout">{children}</section>
+    </>
+  )
+}
+
+function SearchAllPage({ api, navigate }) {
+  const [pokemon, setPokemon] = useState([])
+  const [status, setStatus] = useState('loading')
+  const [query, setQuery] = useState('')
+  const [selectedTypes, setSelectedTypes] = useState([])
+  const [selectedRegions, setSelectedRegions] = useState([])
+  const activeRegionKey = selectedRegions.length === 0 ? 'all' : selectedRegions.join('|')
+
+  useEffect(() => {
+    let isActive = true
+    const regionIds = selectedRegions.length === 0 ? REGIONS.map((region) => region.id) : selectedRegions
+
+    loadPokemonForRegions(api, regionIds)
+      .then((entries) => {
+        if (!isActive) return
+        setPokemon(entries)
+        setStatus('success')
+      })
+      .catch(() => {
+        if (!isActive) return
+        setPokemon([])
+        setStatus('error')
+      })
+
+    return () => {
+      isActive = false
+    }
+  }, [api, activeRegionKey, selectedRegions])
+
+  const filteredPokemon = useMemo(
+    () => filterPokemon(pokemon, { query, selectedTypes }),
+    [pokemon, query, selectedTypes],
+  )
+  const suggestions = filteredPokemon.slice(0, 12)
+
+  function toggleType(typeId) {
+    setSelectedTypes((currentTypes) =>
+      currentTypes.includes(typeId)
+        ? currentTypes.filter((selectedType) => selectedType !== typeId)
+        : [...currentTypes, typeId],
+    )
+  }
+
+  function toggleRegion(regionId) {
+    setStatus('loading')
+    setSelectedRegions((currentRegions) =>
+      currentRegions.includes(regionId)
+        ? currentRegions.filter((selectedRegion) => selectedRegion !== regionId)
+        : [...currentRegions, regionId],
+    )
+  }
+
+  return (
+    <>
+      <Header
+        eyebrow="Busqueda global"
+        title="Buscar Pokemon"
+        copy="Busca en todas las regiones o acota por una o varias generaciones."
+      />
+      <section className="toolbar-panel search-workbench" aria-label="Busqueda global de Pokemon">
+        <label className="search-field">
+          <span>Nombre o numero</span>
+          <input
+            list="pokemon-global-suggestions"
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Excadrill, Mega, #530..."
+            type="search"
+            value={query}
+          />
+        </label>
+        <datalist id="pokemon-global-suggestions">
+          {suggestions.map((entry) => (
+            <option key={entry.name} value={entry.displayName} />
+          ))}
+        </datalist>
+        <div className="region-filter" aria-label="Acotar por regiones">
+          {REGIONS.map((region) => (
+            <button
+              aria-pressed={selectedRegions.includes(region.id)}
+              key={region.id}
+              onClick={() => toggleRegion(region.id)}
+              type="button"
+            >
+              {region.name}
+            </button>
+          ))}
+        </div>
+        <div className="type-filter" aria-label="Filtrar por tipo">
+          {POKEMON_TYPES.map((type) => (
+            <button
+              aria-pressed={selectedTypes.includes(type.id)}
+              className="filter-chip"
+              key={type.id}
+              onClick={() => toggleType(type.id)}
+              style={{ '--type-color': type.color }}
+              type="button"
+            >
+              {type.name}
+            </button>
+          ))}
+        </div>
+      </section>
+      {status === 'loading' && <p className="status-message">Cargando Pokemon...</p>}
+      {status === 'error' && <EmptyState message="No hemos podido cargar la busqueda global." />}
+      {status === 'success' && (
+        <>
+          <div className="list-status">Mostrando {filteredPokemon.length} de {pokemon.length}</div>
+          <PokemonGrid
+            favorites={[]}
+            navigate={navigate}
+            pokemon={filteredPokemon.slice(0, 120)}
+            setFavorites={() => {}}
+            setTeam={() => {}}
+            team={[]}
+          />
+        </>
+      )}
+    </>
+  )
+}
+
+function SpeedOrderPage({ api }) {
+  const [pokemon, setPokemon] = useState([])
+  const [status, setStatus] = useState('loading')
+  const [query, setQuery] = useState('')
+  const [participants, setParticipants] = useState([])
+  const [tailwind, setTailwind] = useState({ blue: false, red: false })
+  const [trickRoom, setTrickRoom] = useState(false)
+  const [weather, setWeather] = useState('none')
+
+  useEffect(() => {
+    let isActive = true
+
+    loadPokemonForRegions(api, REGIONS.map((region) => region.id))
+      .then((entries) => {
+        if (!isActive) return
+        setPokemon(entries)
+        setStatus('success')
+      })
+      .catch(() => {
+        if (!isActive) return
+        setPokemon([])
+        setStatus('error')
+      })
+
+    return () => {
+      isActive = false
+    }
+  }, [api])
+
+  const filteredPokemon = useMemo(
+    () => filterPokemon(pokemon, { query }).slice(0, 27),
+    [pokemon, query],
+  )
+  const orderedParticipants = useMemo(() => {
+    const entries = participants.map((participant) => ({
+      ...participant,
+      effectiveSpeed: calculateEffectiveSpeed(participant, tailwind, weather),
+    }))
+
+    return entries.sort((left, right) =>
+      trickRoom ? left.effectiveSpeed - right.effectiveSpeed : right.effectiveSpeed - left.effectiveSpeed,
+    )
+  }, [participants, tailwind, trickRoom, weather])
+
+  async function addPokemon(summary, team) {
+    const baseSummary = pokemon.find((entry) =>
+      entry.canonicalId === summary.canonicalId && entry.variantKind === 'standard'
+    ) ?? summary
+
+    if (isPokemonBlockedForTeam(summary, team, participants)) return
+    if (participants.some((participant) => participant.baseName === baseSummary.name && participant.team === team)) return
+    if (participants.filter((participant) => participant.team === team).length >= 6) return
+
+    const detail = await api.fetchPokemonDetail(summary.name)
+    const speed = detail.stats.find((stat) => stat.name === 'Velocidad' || stat.name === 'Speed')?.value ?? 0
+    const evolutionFamily = await loadEvolutionFamily(api, baseSummary.name)
+
+    setParticipants((currentParticipants) => [
+      ...currentParticipants,
+      {
+        id: `${team}-${summary.name}-${currentParticipants.length}`,
+        canonicalId: summary.canonicalId,
+        baseName: baseSummary.name,
+        baseDisplayName: baseSummary.displayName,
+        currentFormName: summary.name,
+        image: detail.image,
+        name: summary.name,
+        displayName: detail.displayName,
+        speed,
+        speedEvs: 0,
+        speedStage: 0,
+        team,
+        speedNature: false,
+        speedNatureNegative: false,
+        choiceScarf: false,
+        types: detail.types,
+        abilities: detail.abilities,
+        selectedAbility: detail.abilities[0] ?? '',
+        evolutionFamily,
+        megaOptions: getMegaOptions(summary.canonicalId),
+      },
+    ])
+  }
+
+  async function changeParticipantForm(participant, formName) {
+    const detail = await api.fetchPokemonDetail(formName)
+    const speed = detail.stats.find((stat) => stat.name === 'Velocidad' || stat.name === 'Speed')?.value ?? 0
+
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((currentParticipant) =>
+        currentParticipant.id === participant.id
+          ? {
+              ...currentParticipant,
+              currentFormName: formName,
+              displayName: detail.displayName,
+              image: detail.image,
+              name: detail.name,
+              speed,
+              types: detail.types,
+              abilities: detail.abilities,
+              selectedAbility: detail.abilities.includes(currentParticipant.selectedAbility)
+                ? currentParticipant.selectedAbility
+                : detail.abilities[0] ?? '',
+            }
+          : currentParticipant,
+      ),
+    )
+  }
+
+  function setSpeedNature(id, nature) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((participant) =>
+        participant.id === id
+          ? {
+              ...participant,
+              speedNature: nature === 'positive' ? !participant.speedNature : false,
+              speedNatureNegative: nature === 'negative' ? !participant.speedNatureNegative : false,
+            }
+          : participant,
+      ),
+    )
+  }
+
+  function toggleChoiceScarf(id) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((participant) =>
+        participant.id === id ? { ...participant, choiceScarf: !participant.choiceScarf } : participant,
+      ),
+    )
+  }
+
+  function updateSpeedEvs(id, value) {
+    const speedEvs = clampSpeedEvs(value)
+
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((participant) =>
+        participant.id === id ? { ...participant, speedEvs } : participant,
+      ),
+    )
+  }
+
+  function updateSpeedStage(id, delta) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((participant) =>
+        participant.id === id
+          ? { ...participant, speedStage: Math.min(6, Math.max(-6, participant.speedStage + delta)) }
+          : participant,
+      ),
+    )
+  }
+
+  function updateAbility(id, ability) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.map((participant) =>
+        participant.id === id ? { ...participant, selectedAbility: ability } : participant,
+      ),
+    )
+  }
+
+  function removeParticipant(id) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.filter((participant) => participant.id !== id),
+    )
+  }
+
+  function clearTeam(team) {
+    setParticipants((currentParticipants) =>
+      currentParticipants.filter((participant) => participant.team !== team),
+    )
+  }
+
+  return (
+    <>
+      <Header
+        eyebrow="Orden de turno"
+        title="Velocidades"
+        copy="Compara velocidades reales con naturaleza favorable, Tailwind y Trick Room."
+      />
+      <section className={`speed-board tool-card weather-${weather}`} aria-label="Orden de velocidades">
+        <div className="speed-toolbar">
+          <button
+            aria-pressed={tailwind.blue}
+            className="battle-toggle blue"
+            onClick={() => setTailwind((current) => ({ ...current, blue: !current.blue }))}
+            type="button"
+          >
+            Tailwind azul
+          </button>
+          <button
+            aria-pressed={tailwind.red}
+            className="battle-toggle red"
+            onClick={() => setTailwind((current) => ({ ...current, red: !current.red }))}
+            type="button"
+          >
+            Tailwind rojo
+          </button>
+          <button
+            aria-pressed={trickRoom}
+            className="battle-toggle trick-room"
+            onClick={() => setTrickRoom(!trickRoom)}
+            type="button"
+          >
+            Trick Room
+          </button>
+        </div>
+        <div className="weather-toolbar" aria-label="Clima">
+          {WEATHER_OPTIONS.map((option) => (
+            <button
+              aria-pressed={weather === option.id}
+              key={option.id}
+              onClick={() => setWeather((currentWeather) => currentWeather === option.id ? 'none' : option.id)}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <div className="speed-order-grid">
+          {orderedParticipants.length === 0 ? (
+            <p className="muted">Anade Pokemon a un equipo para ver el orden.</p>
+          ) : (
+            orderedParticipants.map((participant, index) => (
+              <article
+                className={`speed-order-card ${participant.team}`}
+                key={participant.id}
+                style={getTypeStyle(participant.types)}
+              >
+                <span className="turn-rank">
+                  #{index + 1}{isSpeedTie(orderedParticipants, index) ? ' =' : ''}
+                </span>
+                <img src={participant.image} alt="" />
+                <strong>{participant.displayName}</strong>
+                <small>{participant.selectedAbility}</small>
+                <small>{participant.effectiveSpeed} Vel.</small>
+              </article>
+            ))
+          )}
+        </div>
+      </section>
+      <section className="speed-teams">
+        {SPEED_TEAMS.map((team) => {
+          const teamParticipants = participants.filter((participant) => participant.team === team)
+          const teamSlots = Array.from({ length: 6 }, (_, index) => teamParticipants[index] ?? null)
+
+          return (
+          <div className={`speed-team ${team}`} key={team}>
+            <div className="speed-team-header">
+              <h2>{team === 'blue' ? 'Equipo azul' : 'Equipo rojo'}</h2>
+              <button onClick={() => clearTeam(team)} type="button">Vaciar equipo</button>
+            </div>
+            <div className="speed-team-list">
+              {teamSlots.map((participant, index) => (
+                participant ? (
+                  <article
+                    className={`speed-team-card ${team}`}
+                    key={participant.id}
+                    style={getTypeStyle(participant.types)}
+                  >
+                    <img src={participant.image} alt="" />
+                    <strong>{participant.displayName}</strong>
+                    <small>Base {participant.speed}</small>
+                    <small>{participant.selectedAbility}</small>
+                    <small>
+                      {calculateBattleSpeed(participant)} Vel. {formatSpeedStage(participant.speedStage)}
+                    </small>
+                    {participant.abilities.length > 1 && hasWeatherSpeedAbility(participant.abilities) ? (
+                      <label className="ability-control">
+                        <span>Habilidad</span>
+                        <select
+                          aria-label={`Habilidad de ${participant.displayName}`}
+                          onChange={(event) => updateAbility(participant.id, event.target.value)}
+                          value={participant.selectedAbility}
+                        >
+                          {participant.abilities.map((ability) => (
+                            <option key={ability} value={ability}>{ability}</option>
+                          ))}
+                        </select>
+                      </label>
+                    ) : null}
+                    {participant.megaOptions.length > 0 ? (
+                      <div className="mega-actions">
+                        {participant.currentFormName !== participant.baseName ? (
+                          <button
+                            onClick={() => changeParticipantForm(participant, participant.baseName)}
+                            type="button"
+                          >
+                            Volver
+                          </button>
+                        ) : (
+                          participant.megaOptions.map((megaName) => (
+                            <button
+                              key={megaName}
+                              onClick={() => changeParticipantForm(participant, megaName)}
+                              type="button"
+                            >
+                              {getMegaButtonLabel(megaName)}
+                            </button>
+                          ))
+                        )}
+                      </div>
+                    ) : null}
+                    <label className="ev-control">
+                      <span>Vel {participant.speedEvs}/32 · {toClassicSpeedEvs(participant.speedEvs)} EV</span>
+                      <input
+                        aria-label={`Puntos de velocidad de ${participant.displayName}`}
+                        max="32"
+                        min="0"
+                        onChange={(event) => updateSpeedEvs(participant.id, event.target.value)}
+                        step="1"
+                        type="range"
+                        value={participant.speedEvs}
+                      />
+                    </label>
+                    <div className="stage-control" aria-label={`Modificador de velocidad de ${participant.displayName}`}>
+                      <button
+                        aria-label={`Bajar velocidad de ${participant.displayName}`}
+                        onClick={() => updateSpeedStage(participant.id, -1)}
+                        type="button"
+                      >
+                        -
+                      </button>
+                      <span>Vel {formatSpeedStage(participant.speedStage)}</span>
+                      <button
+                        aria-label={`Subir velocidad de ${participant.displayName}`}
+                        onClick={() => updateSpeedStage(participant.id, 1)}
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      aria-pressed={participant.speedNature}
+                      onClick={() => setSpeedNature(participant.id, 'positive')}
+                      type="button"
+                    >
+                      +Vel
+                    </button>
+                    <button
+                      aria-pressed={participant.speedNatureNegative}
+                      onClick={() => setSpeedNature(participant.id, 'negative')}
+                      type="button"
+                    >
+                      -Vel
+                    </button>
+                    <label className="item-toggle">
+                      <input
+                        checked={participant.choiceScarf}
+                        onChange={() => toggleChoiceScarf(participant.id)}
+                        type="checkbox"
+                      />
+                      Choice Scarf
+                    </label>
+                    <button onClick={() => removeParticipant(participant.id)} type="button">Quitar</button>
+                  </article>
+                ) : (
+                  <div className="speed-empty-slot" key={`${team}-empty-${index}`}>
+                    <span>Slot {index + 1}</span>
+                  </div>
+                )
+              ))}
+            </div>
+          </div>
+          )
+        })}
+      </section>
+      <section className="speed-search tool-card" aria-label="Buscar Pokemon para equipos">
+        <label className="search-field">
+          <span>Buscar para asignar</span>
+          <input
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Busca un Pokemon..."
+            type="search"
+            value={query}
+          />
+        </label>
+        {status === 'loading' && <p className="status-message">Cargando Pokemon...</p>}
+        {status === 'error' && <EmptyState message="No hemos podido cargar Pokemon para velocidades." />}
+        {status === 'success' && (
+          <div className="speed-search-results">
+            {filteredPokemon.map((entry) => (
+              <article
+                className={isPokemonBlockedForTeam(entry, 'blue', participants) && isPokemonBlockedForTeam(entry, 'red', participants)
+                  ? 'is-disabled'
+                  : ''}
+                key={entry.name}
+                style={getTypeStyle(entry.types)}
+              >
+                <img src={entry.image} alt="" />
+                <strong>{entry.displayName}</strong>
+                <div>
+                  <button
+                    className="assign-blue"
+                    disabled={isPokemonBlockedForTeam(entry, 'blue', participants)}
+                    onClick={() => addPokemon(entry, 'blue')}
+                    type="button"
+                  >
+                    Azul
+                  </button>
+                  <button
+                    className="assign-red"
+                    disabled={isPokemonBlockedForTeam(entry, 'red', participants)}
+                    onClick={() => addPokemon(entry, 'red')}
+                    type="button"
+                  >
+                    Rojo
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </>
   )
 }
@@ -515,7 +1061,6 @@ function CatalogState({ error, onRetry, state }) {
 }
 
 function FeatureDashboard({
-  api,
   dailyPokemon,
   favoritePokemon,
   favorites,
@@ -557,8 +1102,6 @@ function FeatureDashboard({
         team={team}
         teamPokemon={teamPokemon}
       />
-      <ComparePanel api={api} pokemon={pokemon} />
-      <BattlePanel api={api} pokemon={pokemon} />
       </section>
     </>
   )
@@ -738,136 +1281,6 @@ function TeamPanel({ navigate, setTeam, t, team, teamPokemon }) {
       <button onClick={shareTeam} type="button">{t('shareTeam')}</button>
       {shareMessage && <p className="muted">{shareMessage}</p>}
     </section>
-  )
-}
-
-function ComparePanel({ api, pokemon }) {
-  const [left, setLeft] = useState(pokemon[0]?.name ?? '')
-  const [right, setRight] = useState(pokemon[1]?.name ?? pokemon[0]?.name ?? '')
-  const [result, setResult] = useState({ state: 'idle', rows: [] })
-
-  async function compareSelectedPokemon() {
-    if (!left || !right) return
-
-    setResult({ state: 'loading', rows: [] })
-    try {
-      const [leftDetail, rightDetail] = await Promise.all([
-        api.fetchPokemonDetail(left),
-        api.fetchPokemonDetail(right),
-      ])
-      setResult({
-        left: leftDetail,
-        right: rightDetail,
-        rows: comparePokemon(leftDetail, rightDetail),
-        state: 'success',
-      })
-    } catch {
-      setResult({ state: 'error', rows: [] })
-    }
-  }
-
-  return (
-    <section className="tool-card">
-      <h2>Comparador</h2>
-      <div className="compact-form">
-        <SelectPokemon
-          label="Comparar primero"
-          onChange={setLeft}
-          pokemon={pokemon}
-          value={left}
-        />
-        <SelectPokemon
-          label="Comparar segundo"
-          onChange={setRight}
-          pokemon={pokemon}
-          value={right}
-        />
-        <button onClick={compareSelectedPokemon} type="button">Comparar Pokemon</button>
-      </div>
-      {result.state === 'loading' && <p className="muted">Comparando...</p>}
-      {result.state === 'error' && <p className="muted">No se pudo comparar ahora.</p>}
-      {result.state === 'success' && (
-        <div className="comparison-table">
-          <strong>{result.left.displayName}</strong>
-          <strong>Estadistica</strong>
-          <strong>{result.right.displayName}</strong>
-          {result.rows.map((row) => (
-            <ComparisonRow key={row.name} row={row} />
-          ))}
-        </div>
-      )}
-    </section>
-  )
-}
-
-function ComparisonRow({ row }) {
-  return (
-    <>
-      <span className={row.difference > 0 ? 'positive' : ''}>{row.left}</span>
-      <span>{row.name}</span>
-      <span className={row.difference < 0 ? 'positive' : ''}>{row.right}</span>
-    </>
-  )
-}
-
-function BattlePanel({ api, pokemon }) {
-  const [left, setLeft] = useState(pokemon[0]?.name ?? '')
-  const [right, setRight] = useState(pokemon[1]?.name ?? pokemon[0]?.name ?? '')
-  const [result, setResult] = useState({ state: 'idle', summary: '' })
-
-  async function simulateSelectedBattle() {
-    if (!left || !right) return
-
-    setResult({ state: 'loading', summary: '' })
-    try {
-      const [leftDetail, rightDetail] = await Promise.all([
-        api.fetchPokemonDetail(left),
-        api.fetchPokemonDetail(right),
-      ])
-      setResult({ state: 'success', ...simulateBattle(leftDetail, rightDetail) })
-    } catch {
-      setResult({ state: 'error', summary: 'No se pudo simular ahora.' })
-    }
-  }
-
-  return (
-    <section className="tool-card">
-      <h2>Combate rapido</h2>
-      <div className="compact-form">
-        <SelectPokemon
-          label="Combatiente A"
-          onChange={setLeft}
-          pokemon={pokemon}
-          value={left}
-        />
-        <SelectPokemon
-          label="Combatiente B"
-          onChange={setRight}
-          pokemon={pokemon}
-          value={right}
-        />
-        <button onClick={simulateSelectedBattle} type="button">Simular combate</button>
-      </div>
-      {result.state === 'loading' && <p className="muted">Calculando combate...</p>}
-      {result.state !== 'idle' && result.state !== 'loading' && (
-        <p className="battle-result">{result.summary}</p>
-      )}
-    </section>
-  )
-}
-
-function SelectPokemon({ label, onChange, pokemon, value }) {
-  return (
-    <label className="select-field">
-      <span>{label}</span>
-      <select onChange={(event) => onChange(event.target.value)} value={value}>
-        {pokemon.map((entry) => (
-          <option key={entry.name} value={entry.name}>
-            {entry.number} {entry.displayName}
-          </option>
-        ))}
-      </select>
-    </label>
   )
 }
 
@@ -1407,6 +1820,134 @@ function getVariantLabel(variantKind) {
   }
 
   return labels[variantKind] ?? ''
+}
+
+async function loadPokemonForRegions(api, regionIds) {
+  if (api.fetchPokemonByRegions) {
+    return api.fetchPokemonByRegions(regionIds)
+  }
+
+  const regionLists = await Promise.all(regionIds.map((regionId) => api.fetchPokemonByRegion(regionId)))
+  const seen = new Set()
+
+  return regionLists.flat().filter((pokemon) => {
+    if (seen.has(pokemon.name)) return false
+    seen.add(pokemon.name)
+    return true
+  })
+}
+
+function calculateEffectiveSpeed(participant, tailwind, weather = 'none') {
+  const stagedSpeed = applySpeedStage(calculateBattleSpeed(participant), participant.speedStage)
+  const tailwindMultiplier = tailwind[participant.team] ? 2 : 1
+  const weatherMultiplier = getWeatherSpeedMultiplier(participant.selectedAbility, weather)
+  const itemMultiplier = participant.choiceScarf ? 1.5 : 1
+
+  return Math.floor(stagedSpeed * tailwindMultiplier * weatherMultiplier * itemMultiplier)
+}
+
+function calculateBattleSpeed(participant) {
+  const speedEvs = toClassicSpeedEvs(participant.speedEvs ?? 0)
+  const level = 50
+  const iv = 31
+  const rawSpeed = Math.floor((((2 * participant.speed + iv + Math.floor(speedEvs / 4)) * level) / 100) + 5)
+
+  if (participant.speedNature) return Math.floor(rawSpeed * 1.1)
+  if (participant.speedNatureNegative) return Math.floor(rawSpeed * 0.9)
+  return rawSpeed
+}
+
+function clampSpeedEvs(value) {
+  const numericValue = Number(value)
+  const safeValue = Number.isFinite(numericValue) ? numericValue : 0
+  const evs = Math.min(32, Math.max(0, safeValue))
+
+  return Math.round(evs)
+}
+
+function toClassicSpeedEvs(speedPoints) {
+  return clampSpeedEvs(speedPoints) * 8
+}
+
+function applySpeedStage(speed, stage = 0) {
+  if (stage > 0) return Math.floor(speed * ((2 + stage) / 2))
+  if (stage < 0) return Math.floor(speed * (2 / (2 + Math.abs(stage))))
+  return speed
+}
+
+function formatSpeedStage(stage = 0) {
+  if (stage > 0) return `+${stage}`
+  return stage.toString()
+}
+
+function isSpeedTie(orderedParticipants, index) {
+  return index > 0 && orderedParticipants[index].effectiveSpeed === orderedParticipants[index - 1].effectiveSpeed
+}
+
+function getWeatherSpeedMultiplier(ability = '', weather = 'none') {
+  const normalizedAbility = normalizeAbilityName(ability)
+
+  return WEATHER_SPEED_ABILITIES[weather]?.includes(normalizedAbility) ? 2 : 1
+}
+
+function hasWeatherSpeedAbility(abilities = []) {
+  const speedAbilities = new Set(Object.values(WEATHER_SPEED_ABILITIES).flat())
+
+  return abilities.some((ability) => speedAbilities.has(normalizeAbilityName(ability)))
+}
+
+function normalizeAbilityName(ability) {
+  return ability
+    .toString()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
+function getMegaOptions(canonicalId) {
+  return (MEGA_EVOLUTIONS_BY_BASE_ID[canonicalId] ?? []).filter((identifier) => identifier.includes('-mega'))
+}
+
+async function loadEvolutionFamily(api, baseName) {
+  if (evolutionFamilyCache.has(baseName)) return evolutionFamilyCache.get(baseName)
+  if (!api.fetchEvolutionChain) return [baseName]
+
+  try {
+    const chain = await api.fetchEvolutionChain(baseName)
+    const family = Array.from(new Set([baseName, ...chain.map((name) => toPokemonIdentifier(name))]))
+    evolutionFamilyCache.set(baseName, family)
+
+    return family
+  } catch {
+    const fallbackFamily = [baseName]
+    evolutionFamilyCache.set(baseName, fallbackFamily)
+
+    return fallbackFamily
+  }
+}
+
+function isPokemonBlockedForTeam(entry, team, participants) {
+  const teamParticipants = participants.filter((participant) => participant.team === team)
+  const entryName = entry.name
+
+  return teamParticipants.some((participant) => {
+    const blockedNames = new Set([
+      participant.baseName,
+      participant.currentFormName,
+      participant.name,
+      ...(participant.evolutionFamily ?? []),
+      ...(participant.megaOptions ?? []),
+    ])
+
+    return blockedNames.has(entryName) || participant.canonicalId === entry.canonicalId
+  })
+}
+
+function getMegaButtonLabel(megaName) {
+  if (megaName.endsWith('-mega-x')) return 'Megaevolucion X'
+  if (megaName.endsWith('-mega-y')) return 'Megaevolucion Y'
+  return 'Megaevolucionar'
 }
 
 function toPokemonIdentifier(name) {

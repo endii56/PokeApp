@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  fetchPokemonByRegion,
   filterPokemon,
   normalizeEvolutionChain,
   normalizePokemonDetail,
@@ -28,6 +29,29 @@ describe('pokeApiClient adapters', () => {
       number: '#006',
       variantKind: 'mega',
     })
+  })
+
+  it('synthesizes new mega evolutions when PokeAPI does not expose them yet', async () => {
+    const fetchImpl = async (url) => {
+      if (url.endsWith('/pokemon/excadrill-mega')) {
+        return { ok: false }
+      }
+
+      if (url.endsWith('/pokemon/530')) {
+        return { ok: true, json: async () => rawPokemon({ id: 530, name: 'excadrill', speciesId: 530 }) }
+      }
+
+      return { ok: true, json: async () => rawPokemon() }
+    }
+
+    const unovaPokemon = await fetchPokemonByRegion('unova', fetchImpl)
+
+    expect(unovaPokemon).toContainEqual(expect.objectContaining({
+      canonicalId: 530,
+      name: 'excadrill-mega',
+      number: '#530',
+      variantKind: 'mega',
+    }))
   })
 
   it('normalizes detail-only fields', () => {
@@ -62,11 +86,11 @@ describe('pokeApiClient adapters', () => {
   })
 })
 
-function rawPokemon() {
+function rawPokemon({ id = 1, name = 'bulbasaur', speciesId = id } = {}) {
   return {
-    id: 1,
-    name: 'bulbasaur',
-    species: { url: 'https://pokeapi.co/api/v2/pokemon-species/1/' },
+    id,
+    name,
+    species: { url: `https://pokeapi.co/api/v2/pokemon-species/${speciesId}/` },
     height: 7,
     weight: 69,
     sprites: {

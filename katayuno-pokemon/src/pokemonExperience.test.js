@@ -47,8 +47,29 @@ describe('pokemonExperience', () => {
 
   it('places mega evolutions immediately after their base Pokemon', () => {
     const kantoIdentifiers = buildRegionPokemonIdentifiers('kanto')
+    const unovaIdentifiers = buildRegionPokemonIdentifiers('unova')
 
     expect(kantoIdentifiers.slice(6, 9)).toEqual([6, 'charizard-mega-x', 'charizard-mega-y'])
+    expect(unovaIdentifiers.slice(
+      unovaIdentifiers.indexOf(530),
+      unovaIdentifiers.indexOf(530) + 2,
+    )).toEqual([530, 'excadrill-mega'])
+  })
+
+  it('places alternate forms immediately after their base Pokemon', () => {
+    const sinnohIdentifiers = buildRegionPokemonIdentifiers('sinnoh')
+    const hoennIdentifiers = buildRegionPokemonIdentifiers('hoenn')
+    const galarIdentifiers = buildRegionPokemonIdentifiers('galar')
+
+    expect(sinnohIdentifiers.slice(
+      sinnohIdentifiers.indexOf(479),
+      sinnohIdentifiers.indexOf(479) + 6,
+    )).toEqual([479, 'rotom-heat', 'rotom-wash', 'rotom-frost', 'rotom-fan', 'rotom-mow'])
+    expect(hoennIdentifiers.slice(
+      hoennIdentifiers.indexOf(386),
+      hoennIdentifiers.indexOf(386) + 4,
+    )).toEqual([386, 'deoxys-attack', 'deoxys-defense', 'deoxys-speed'])
+    expect(galarIdentifiers).toContain('toxtricity-low-key')
   })
 
   it('keeps regional forms in the region where they appeared', () => {

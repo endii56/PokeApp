@@ -1,11 +1,13 @@
-import { buildRegionPokemonIdentifiers } from './pokemonExperience'
+import { buildRegionPokemonIdentifiers, REGIONS, SYNTHETIC_VARIANT_BY_IDENTIFIER } from './pokemonExperience'
 
 const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2'
+const regionCache = new Map()
 
 export const pokeApi = {
   fetchEvolutionChain: fetchPokemonEvolutionChain,
   fetchKantoPokemon,
   fetchPokemonByRegion,
+  fetchPokemonByRegions,
   fetchPokemonDetail,
 }
 
@@ -14,32 +16,43 @@ export async function fetchKantoPokemon(fetchImpl = fetch) {
 }
 
 export async function fetchPokemonByRegion(regionId, fetchImpl = fetch) {
+  if (fetchImpl === fetch && regionCache.has(regionId)) {
+    return regionCache.get(regionId)
+  }
+
   const identifiers = buildRegionPokemonIdentifiers(regionId)
   const details = await Promise.all(
     identifiers.map((identifier, index) =>
-      fetchImpl(`${POKEAPI_BASE_URL}/pokemon/${identifier}`).then((detailResponse) => {
-        if (!detailResponse.ok) {
-          throw new Error('No se pudo cargar un Pokémon')
-        }
-
-        return detailResponse.json().then((pokemon) => ({ index, pokemon }))
-      }),
+      fetchPokemonVariant(identifier, fetchImpl).then((pokemon) => ({ index, pokemon })),
     ),
   )
 
-  return details
+  const pokemon = details
     .sort((left, right) => left.index - right.index)
     .map(({ pokemon }) => normalizePokemonSummary(pokemon))
+
+  if (fetchImpl === fetch) {
+    regionCache.set(regionId, pokemon)
+  }
+
+  return pokemon
+}
+
+export async function fetchPokemonByRegions(regionIds = REGIONS.map((region) => region.id), fetchImpl = fetch) {
+  const regionLists = await Promise.all(regionIds.map((regionId) => fetchPokemonByRegion(regionId, fetchImpl)))
+  const seen = new Set()
+
+  return regionLists.flat().filter((pokemon) => {
+    if (seen.has(pokemon.name)) return false
+    seen.add(pokemon.name)
+    return true
+  })
 }
 
 export async function fetchPokemonDetail(identifier, fetchImpl = fetch) {
-  const response = await fetchImpl(`${POKEAPI_BASE_URL}/pokemon/${identifier}`)
+  const pokemon = await fetchPokemonVariant(identifier, fetchImpl)
 
-  if (!response.ok) {
-    throw new Error('No se pudo cargar este Pokémon')
-  }
-
-  return normalizePokemonDetail(await response.json())
+  return normalizePokemonDetail(pokemon)
 }
 
 export async function fetchPokemonEvolutionChain(identifier, fetchImpl = fetch) {
@@ -53,7 +66,7 @@ export async function fetchPokemonEvolutionChain(identifier, fetchImpl = fetch) 
   const chainResponse = await fetchImpl(species.evolution_chain.url)
 
   if (!chainResponse.ok) {
-    throw new Error('No se pudo cargar la evolución')
+    throw new Error('No se pudo cargar la evolucion')
   }
 
   const chain = await chainResponse.json()
@@ -136,6 +149,32 @@ export function formatPokemonName(name) {
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ')
+}
+
+async function fetchPokemonVariant(identifier, fetchImpl) {
+  const response = await fetchImpl(`${POKEAPI_BASE_URL}/pokemon/${identifier}`)
+
+  if (response.ok) {
+    return response.json()
+  }
+
+  const baseId = SYNTHETIC_VARIANT_BY_IDENTIFIER[identifier]
+  if (!baseId) {
+    throw new Error('No se pudo cargar un Pokemon')
+  }
+
+  const baseResponse = await fetchImpl(`${POKEAPI_BASE_URL}/pokemon/${baseId}`)
+  if (!baseResponse.ok) {
+    throw new Error('No se pudo cargar un Pokemon')
+  }
+
+  const basePokemon = await baseResponse.json()
+
+  return {
+    ...basePokemon,
+    id: Number(`${baseId}000`),
+    name: identifier,
+  }
 }
 
 function formatStatName(name) {

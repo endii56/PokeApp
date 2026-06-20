@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -27,9 +27,28 @@ const johtoPokemon = [
     variantKind: 'mega',
   }),
 ]
-const allPokemon = [...pokemon, ...johtoPokemon]
+const formPokemon = [
+  pokemonSummary({
+    canonicalId: 6,
+    id: 10034,
+    name: 'charizard-mega-x',
+    types: ['fire', 'dragon'],
+    variantKind: 'mega',
+  }),
+  pokemonSummary({
+    canonicalId: 6,
+    id: 10035,
+    name: 'charizard-mega-y',
+    types: ['fire', 'flying'],
+    variantKind: 'mega',
+  }),
+]
+const allPokemon = [...pokemon, ...johtoPokemon, ...formPokemon]
 
 const api = {
+  fetchPokemonByRegions: vi.fn((regionIds) =>
+    Promise.resolve(regionIds.includes('johto') ? [...pokemon, ...johtoPokemon] : pokemon),
+  ),
   fetchPokemonByRegion: vi.fn((regionId) => Promise.resolve(regionId === 'johto' ? johtoPokemon : pokemon)),
   fetchKantoPokemon: vi.fn().mockResolvedValue(pokemon),
   fetchPokemonDetail: vi.fn((name) => {
@@ -41,7 +60,7 @@ const api = {
       height: 7,
       weight: 69,
       backSprite: `https://img.test/${selectedPokemon.name}-back.png`,
-      abilities: ['overgrow'],
+      abilities: abilityOptions[selectedPokemon.name] ?? ['overgrow'],
       moves: ['tackle', 'vine-whip'],
       stats: [
         { name: 'HP', value: stats[0] },
@@ -53,7 +72,9 @@ const api = {
       ],
     })
   }),
-  fetchEvolutionChain: vi.fn(() => Promise.resolve(['Bulbasaur', 'Ivysaur', 'Venusaur'])),
+  fetchEvolutionChain: vi.fn((name) =>
+    Promise.resolve(name === 'charizard' ? ['Charmander', 'Charmeleon', 'Charizard'] : ['Bulbasaur', 'Ivysaur', 'Venusaur']),
+  ),
 }
 
 describe('App', () => {
@@ -175,23 +196,127 @@ describe('App', () => {
     expect(screen.getByText(/equipo listo para compartir/i)).toBeInTheDocument()
   })
 
-  it('compares two Pokemon and simulates a battle', async () => {
+  it('searches globally and can limit results by region', async () => {
     const user = userEvent.setup()
     render(<App api={api} />)
 
     await screen.findByRole('heading', { name: /pokedex de kanto/i })
-    await user.selectOptions(screen.getByLabelText(/comparar primero/i), 'bulbasaur')
-    await user.selectOptions(screen.getByLabelText(/comparar segundo/i), 'charmander')
-    await user.click(screen.getByRole('button', { name: /comparar pokemon/i }))
+    await user.click(screen.getByRole('link', { name: /buscar/i }))
 
-    expect(await screen.findByText(/ataque/i)).toBeInTheDocument()
-    expect(screen.getByText('52')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /buscar pokemon/i })).toBeInTheDocument()
+    await user.type(screen.getByLabelText(/nombre o numero/i), 'amph')
+    expect(await screen.findByRole('link', { name: /^#181 ampharos$/i })).toBeInTheDocument()
 
-    await user.selectOptions(screen.getByLabelText(/combatiente a/i), 'bulbasaur')
-    await user.selectOptions(screen.getByLabelText(/combatiente b/i), 'charizard')
-    await user.click(screen.getByRole('button', { name: /simular combate/i }))
+    await user.click(screen.getByRole('button', { name: /kanto/i }))
+    expect(screen.queryByRole('link', { name: /^#181 ampharos$/i })).not.toBeInTheDocument()
+  })
 
-    expect(await screen.findByText(/charizard gana/i)).toBeInTheDocument()
+  it('builds a visual speed order with nature, tailwind and trick room', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+
+    expect(await screen.findByRole('heading', { name: /velocidades/i })).toBeInTheDocument()
+    await user.type(screen.getByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+    await user.clear(screen.getByLabelText(/buscar para asignar/i))
+    await user.type(screen.getByLabelText(/buscar para asignar/i), 'squirtle')
+    await user.click(await screen.findByRole('button', { name: /^rojo$/i }))
+
+    expect(await screen.findAllByText(/charizard/i)).toHaveLength(2)
+    expect(await screen.findAllByText(/squirtle/i)).toHaveLength(3)
+    await user.click(screen.getByRole('button', { name: /tailwind rojo/i }))
+    await user.click(screen.getByRole('button', { name: /trick room/i }))
+    expect(screen.getByRole('button', { name: /trick room/i })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('updates speed EVs and marks speed ties visually', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    await user.type(await screen.findByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+    await user.click(await screen.findByRole('button', { name: /^rojo$/i }))
+
+    expect(screen.getByText(/#2 =/i)).toBeInTheDocument()
+    const charizardSpeedPoints = await screen.findAllByLabelText(/puntos de velocidad de charizard/i)
+    fireEvent.change(charizardSpeedPoints[0], { target: { value: '32' } })
+
+    expect(screen.getByText(/Vel 32\/32/i)).toBeInTheDocument()
+    expect(screen.getByText(/256 EV/i)).toBeInTheDocument()
+  })
+
+  it('can mega evolve and choose abilities affected by weather', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    await user.type(await screen.findByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+
+    expect(await screen.findByRole('button', { name: /megaevolucion x/i })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /megaevolucion x/i }))
+    expect(await screen.findAllByText(/charizard-mega-x/i)).toHaveLength(2)
+    await user.selectOptions(screen.getByLabelText(/habilidad de charizard-mega-x/i), 'Swift Swim')
+    await user.click(screen.getByRole('button', { name: /lluvia/i }))
+
+    expect(screen.getByRole('button', { name: /lluvia/i })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(/240 Vel\./i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /volver/i }))
+    expect(await screen.findAllByText(/^charizard$/i)).not.toHaveLength(0)
+  })
+
+  it('applies speed stages and can clear a speed team', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    await user.type(await screen.findByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+
+    await user.click(await screen.findByLabelText(/subir velocidad de charizard/i))
+
+    expect(screen.getAllByText(/Vel \+1/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(/180 Vel\./i)).toBeInTheDocument()
+    await user.click(screen.getAllByRole('button', { name: /vaciar equipo/i })[0])
+    expect(screen.getAllByText(/^charizard$/i)).toHaveLength(1)
+  })
+
+  it('applies negative speed nature and Choice Scarf', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    await user.type(await screen.findByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+
+    expect(screen.queryByLabelText(/habilidad de charizard/i)).not.toBeInTheDocument()
+    await user.click(await screen.findByRole('button', { name: /^-vel$/i }))
+    expect(screen.getAllByText(/108 Vel\./i).length).toBeGreaterThan(0)
+    await user.click(screen.getByLabelText(/choice scarf/i))
+    expect(screen.getAllByText(/162 Vel\./i).length).toBeGreaterThan(0)
+  })
+
+  it('disables selected Pokemon, evolutions and megas for the same team', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} />)
+
+    await screen.findByRole('heading', { name: /pokedex de kanto/i })
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    await user.type(await screen.findByLabelText(/buscar para asignar/i), 'charizard')
+    await user.click(await screen.findByRole('button', { name: /^azul$/i }))
+    await user.clear(screen.getByLabelText(/buscar para asignar/i))
+    await user.type(screen.getByLabelText(/buscar para asignar/i), 'charmander')
+
+    expect(await screen.findByRole('button', { name: /^azul$/i })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /^rojo$/i })).not.toBeDisabled()
   })
 
   it('opens a type page with Pokemon, defense table and attack table', async () => {
@@ -209,7 +334,7 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: /pokedex de kanto/i })).toBeInTheDocument()
   })
 
-  it('matches the design navigation routes for collection and battle tools', async () => {
+  it('matches the design navigation routes for collection, search and speeds', async () => {
     const user = userEvent.setup()
     render(<App api={api} />)
 
@@ -222,11 +347,11 @@ describe('App', () => {
     await user.click(screen.getByRole('link', { name: /equipo/i }))
     expect(screen.getByRole('heading', { name: /mi equipo/i })).toBeInTheDocument()
 
-    await user.click(screen.getByRole('link', { name: /^compararcomparar y combatir$/i }))
-    expect(screen.getByRole('heading', { name: /comparador de pokemon/i })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /buscar/i }))
+    expect(screen.getByRole('heading', { name: /buscar pokemon/i })).toBeInTheDocument()
 
-    await user.click(screen.getByRole('link', { name: /combate/i }))
-    expect(screen.getByRole('heading', { name: /simulador de combate/i })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: /velocidades/i }))
+    expect(screen.getByRole('heading', { name: /velocidades/i })).toBeInTheDocument()
   })
 })
 
@@ -234,10 +359,19 @@ const baseStats = {
   bulbasaur: [45, 49, 49, 65, 65, 45],
   charmander: [39, 52, 43, 60, 50, 65],
   charizard: [78, 84, 78, 109, 85, 100],
+  'charizard-mega-x': [78, 130, 111, 130, 85, 100],
+  'charizard-mega-y': [78, 104, 78, 159, 115, 100],
   chikorita: [45, 49, 65, 49, 65, 45],
   ampharos: [90, 75, 85, 115, 90, 55],
   'ampharos-mega': [90, 95, 105, 165, 110, 45],
   squirtle: [44, 48, 65, 50, 64, 43],
+}
+
+const abilityOptions = {
+  charizard: ['Blaze', 'Solar Power'],
+  'charizard-mega-x': ['Tough Claws', 'Swift Swim'],
+  'charizard-mega-y': ['Drought'],
+  squirtle: ['Torrent', 'Swift Swim'],
 }
 
 function pokemonSummary({ canonicalId, id, name, types, variantKind = 'standard' }) {

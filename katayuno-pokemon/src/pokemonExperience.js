@@ -96,7 +96,6 @@ export const MEGA_EVOLUTIONS_BY_BASE_ID = {
   719: ['diancie-mega'],
   720: ['hoopa-unbound'],
   745: ['lycanroc-midnight','lycanroc-dusk'],
-  720: ['hoopa-unbound'],
   768: ['golisopod-mega'],
   800: ['necrozma-dusk', 'necrozma-dawn', 'necrozma-ultra'],
   801: ['magearna-mega'],
@@ -123,6 +122,99 @@ export const MEGA_EVOLUTIONS_BY_BASE_ID = {
   998: ['baxcalibur-mega'],
   1017: ['ogerpon-wellspring-mask', 'ogerpon-hearthflame-mask', 'ogerpon-cornerstone-mask'],
 }
+
+export const ALTERNATE_FORMS_BY_BASE_ID = {
+  201: [
+    'unown-b',
+    'unown-c',
+    'unown-d',
+    'unown-e',
+    'unown-f',
+    'unown-g',
+    'unown-h',
+    'unown-i',
+    'unown-j',
+    'unown-k',
+    'unown-l',
+    'unown-m',
+    'unown-n',
+    'unown-o',
+    'unown-p',
+    'unown-q',
+    'unown-r',
+    'unown-s',
+    'unown-t',
+    'unown-u',
+    'unown-v',
+    'unown-w',
+    'unown-x',
+    'unown-y',
+    'unown-z',
+    'unown-exclamation',
+    'unown-question',
+  ],
+  351: ['castform-sunny', 'castform-rainy', 'castform-snowy'],
+  386: ['deoxys-attack', 'deoxys-defense', 'deoxys-speed'],
+  413: ['wormadam-sandy', 'wormadam-trash'],
+  421: ['cherrim-sunshine'],
+  479: ['rotom-heat', 'rotom-wash', 'rotom-frost', 'rotom-fan', 'rotom-mow'],
+  487: ['giratina-origin'],
+  492: ['shaymin-sky'],
+  550: ['basculin-blue-striped', 'basculin-white-striped'],
+  555: ['darmanitan-zen', 'darmanitan-galar-zen'],
+  646: ['kyurem-black', 'kyurem-white'],
+  647: ['keldeo-resolute'],
+  649: ['genesect-douse', 'genesect-shock', 'genesect-burn', 'genesect-chill'],
+  681: ['aegislash-blade'],
+  710: ['pumpkaboo-small', 'pumpkaboo-large', 'pumpkaboo-super'],
+  711: ['gourgeist-small', 'gourgeist-large', 'gourgeist-super'],
+  718: ['zygarde-10', 'zygarde-complete'],
+  741: ['oricorio-pom-pom', 'oricorio-pau', 'oricorio-sensu'],
+  746: ['wishiwashi-school'],
+  774: [
+    'minior-red-meteor',
+    'minior-orange-meteor',
+    'minior-yellow-meteor',
+    'minior-green-meteor',
+    'minior-blue-meteor',
+    'minior-indigo-meteor',
+    'minior-violet-meteor',
+  ],
+  778: ['mimikyu-busted'],
+  845: ['cramorant-gulping', 'cramorant-gorging'],
+  849: ['toxtricity-low-key', 'toxtricity-low-key-gmax'],
+  875: ['eiscue-noice'],
+  876: ['indeedee-female'],
+  877: ['morpeko-hangry'],
+  890: ['eternatus-eternamax'],
+  892: ['urshifu-single-strike-gmax', 'urshifu-rapid-strike-gmax'],
+  902: ['basculegion-female'],
+  905: ['enamorus-therian'],
+  916: ['oinkologne-female'],
+  925: ['maushold-family-of-three'],
+  982: ['dudunsparce-three-segment'],
+  999: ['gimmighoul-roaming'],
+  1024: ['terapagos-terastal', 'terapagos-stellar'],
+}
+
+export const VARIANTS_BY_BASE_ID = Object.fromEntries(
+  Array.from(new Set([
+    ...Object.keys(MEGA_EVOLUTIONS_BY_BASE_ID),
+    ...Object.keys(ALTERNATE_FORMS_BY_BASE_ID),
+  ])).map((baseId) => [
+    Number(baseId),
+    Array.from(new Set([
+      ...(MEGA_EVOLUTIONS_BY_BASE_ID[baseId] ?? []),
+      ...(ALTERNATE_FORMS_BY_BASE_ID[baseId] ?? []),
+    ])),
+  ]),
+)
+
+export const SYNTHETIC_VARIANT_BY_IDENTIFIER = Object.fromEntries(
+  Object.entries(VARIANTS_BY_BASE_ID).flatMap(([baseId, identifiers]) =>
+    identifiers.map((identifier) => [identifier, Number(baseId)]),
+  ),
+)
 
 export const REGIONAL_FORMS_BY_REGION = {
   alola: [
@@ -203,7 +295,7 @@ export function buildRegionPokemonIdentifiers(regionId) {
 
   for (let id = firstId; id <= lastId; id += 1) {
     identifiers.push(id)
-    identifiers.push(...(MEGA_EVOLUTIONS_BY_BASE_ID[id] ?? []))
+    identifiers.push(...(VARIANTS_BY_BASE_ID[id] ?? []))
   }
 
   identifiers.push(...(REGIONAL_FORMS_BY_REGION[region.id] ?? []))

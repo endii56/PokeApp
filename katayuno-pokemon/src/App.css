@@ -196,17 +196,6 @@ body {
   justify-content: end;
 }
 
-.nav-meta > span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  border-radius: 999px;
-  padding: 0 12px;
-  background: var(--panel-soft);
-  color: var(--text);
-  font-weight: 900;
-}
-
 .app-body {
   padding: 24px;
   background:
@@ -342,6 +331,17 @@ body {
   color: var(--muted);
   font-size: 13px;
   font-weight: 900;
+}
+
+.region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.region-filter button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent), var(--panel) 78%);
 }
 
 button,
@@ -674,6 +674,335 @@ button:focus-visible {
   margin: 0;
   color: var(--text);
   font-weight: 950;
+}
+
+.speed-board,
+.speed-search {
+  margin-bottom: 16px;
+}
+
+.speed-board {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.74)),
+    var(--weather-bg, var(--panel));
+}
+
+.speed-board.weather-rain {
+  --weather-bg: linear-gradient(135deg, #3b82f6, #60a5fa 46%, #bae6fd);
+}
+
+.speed-board.weather-sandstorm {
+  --weather-bg: linear-gradient(135deg, #b7791f, #d69e2e 46%, #f6d365);
+}
+
+.speed-board.weather-snow {
+  --weather-bg: linear-gradient(135deg, #38bdf8, #a5f3fc 48%, #e0f2fe);
+}
+
+.speed-board.weather-sun {
+  --weather-bg: linear-gradient(135deg, #f97316, #facc15 48%, #fde68a);
+}
+
+.speed-toolbar,
+.weather-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.speed-toolbar button[aria-pressed='true'],
+.weather-toolbar button[aria-pressed='true'],
+.speed-team button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent), var(--panel) 72%);
+}
+
+.battle-toggle.blue {
+  border-color: #2575d9;
+  background: color-mix(in srgb, #2575d9, #ffffff 82%);
+}
+
+.battle-toggle.red {
+  border-color: #d93636;
+  background: color-mix(in srgb, #d93636, #ffffff 84%);
+}
+
+.battle-toggle.trick-room {
+  border-color: #cc4fb7;
+  background: color-mix(in srgb, #cc4fb7, #ffffff 84%);
+}
+
+.battle-toggle.blue[aria-pressed='true'] {
+  background: #2575d9;
+  color: #ffffff;
+}
+
+.battle-toggle.red[aria-pressed='true'] {
+  background: #d93636;
+  color: #ffffff;
+}
+
+.battle-toggle.trick-room[aria-pressed='true'] {
+  background: #cc4fb7;
+  color: #ffffff;
+}
+
+.weather-toolbar {
+  margin-top: 10px;
+}
+
+.speed-order-grid,
+.speed-search-results,
+.speed-team-list {
+  display: grid;
+  gap: 12px;
+}
+
+.speed-order-grid {
+  grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  align-items: stretch;
+}
+
+.speed-order-card,
+.speed-search-results article,
+.speed-team-list article {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary-type-color, var(--accent)), #ffffff 66%) 0 50%, color-mix(in srgb, var(--secondary-type-color, var(--accent-2)), #ffffff 70%) 50% 100%);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.speed-order-card {
+  min-height: 174px;
+  align-content: start;
+}
+
+.speed-order-card.blue,
+.speed-team-card.blue {
+  border-color: #2575d9;
+  border-width: 4px;
+}
+
+.speed-order-card.red,
+.speed-team-card.red {
+  border-color: #d93636;
+  border-width: 4px;
+}
+
+.speed-team.blue {
+  border-color: color-mix(in srgb, #2575d9, var(--border) 18%);
+}
+
+.speed-team.red {
+  border-color: color-mix(in srgb, #d93636, var(--border) 18%);
+}
+
+.speed-order-card img,
+.speed-search-results img,
+.speed-team-list img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.speed-order-card .turn-rank {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 950;
+}
+
+.speed-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.speed-team {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.speed-team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  margin-bottom: 12px;
+}
+
+.speed-team-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.speed-team-header button {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 0.78rem;
+}
+
+.speed-team-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+
+.speed-team-list article {
+  min-height: 176px;
+  padding: 8px;
+  gap: 4px;
+}
+
+.speed-team-list strong,
+.speed-search-results strong,
+.speed-order-card strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.speed-team-list img {
+  width: 50px;
+  height: 50px;
+}
+
+.speed-team-list button {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+}
+
+.ev-control {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.ability-control {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.ability-control select {
+  width: 100%;
+  min-height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--text);
+  font: inherit;
+}
+
+.mega-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.mega-actions button {
+  flex: 1 1 72px;
+}
+
+.stage-control {
+  display: grid;
+  grid-template-columns: 30px minmax(42px, 1fr) 30px;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 0.74rem;
+  font-weight: 950;
+}
+
+.stage-control button {
+  min-height: 28px;
+  padding: 0;
+}
+
+.item-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.item-toggle input {
+  accent-color: var(--accent);
+}
+
+.ev-control input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.speed-empty-slot {
+  display: grid;
+  place-items: center;
+  min-height: 176px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--panel-soft), transparent 22%);
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.speed-search-results {
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+}
+
+.speed-search-results article div {
+  display: flex;
+  gap: 6px;
+}
+
+.speed-search-results .assign-blue {
+  border-color: #2575d9;
+  background: color-mix(in srgb, #2575d9, #ffffff 82%);
+  color: #13345d;
+}
+
+.speed-search-results .assign-red {
+  border-color: #d93636;
+  background: color-mix(in srgb, #d93636, #ffffff 84%);
+  color: #6b1919;
+}
+
+.speed-search-results article.is-disabled {
+  opacity: 0.58;
+  filter: grayscale(0.35);
+}
+
+.speed-search-results button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  filter: grayscale(0.55);
 }
 
 .pokemon-grid {
@@ -1191,12 +1520,21 @@ button:focus-visible {
   .pokemon-grid,
   .effectiveness-table,
   .discovery-grid,
-  .feature-dashboard {
+  .feature-dashboard,
+  .speed-teams {
     grid-template-columns: 1fr;
   }
 
   .pokemon-card-link {
     min-height: 196px;
+  }
+
+  .speed-team-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .speed-order-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stat-row,
