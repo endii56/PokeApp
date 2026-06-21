@@ -57,52 +57,9 @@ body {
 .browser-shell {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--panel);
   box-shadow: 0 28px 70px rgba(31, 43, 58, 0.14);
-}
-
-.browser-chrome {
-  display: grid;
-  grid-template-columns: repeat(3, 12px) minmax(0, 1fr);
-  gap: 8px;
-  align-items: center;
-  min-height: 42px;
-  padding: 0 18px;
-  border-bottom: 1px solid var(--border);
-  background:
-    linear-gradient(180deg, #ffffff, #f5f6f8);
-}
-
-.browser-chrome span {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-}
-
-.browser-chrome span:nth-child(1) {
-  background: #ff6b6b;
-}
-
-.browser-chrome span:nth-child(2) {
-  background: #f6c453;
-}
-
-.browser-chrome span:nth-child(3) {
-  background: #58c878;
-}
-
-.browser-chrome p {
-  overflow: hidden;
-  margin: 0 0 0 10px;
-  border-radius: 999px;
-  padding: 7px 14px;
-  background: var(--panel);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .app-nav {
@@ -439,9 +396,10 @@ button:focus-visible {
 }
 
 .discovery-grid,
+.home-grid,
 .feature-dashboard {
   display: grid;
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
   gap: 13px;
   margin-bottom: 18px;
 }
@@ -562,6 +520,82 @@ button:focus-visible {
   font-size: 13px;
 }
 
+.home-challenge,
+.type-radar-panel,
+.kanto-panel,
+.home-stats-panel {
+  min-height: 238px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-actions button {
+  flex: 1 1 120px;
+}
+
+.type-radar-row {
+  min-height: 35px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.type-radar-row strong {
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat-strip span {
+  display: grid;
+  gap: 2px;
+  min-height: 68px;
+  align-content: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+  text-align: center;
+}
+
+.stat-strip strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 24px;
+}
+
+.mini-feature {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent), var(--panel) 82%), var(--panel-soft));
+}
+
+.mini-feature img {
+  width: 74px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.mini-feature p {
+  margin: 4px 0 0;
+}
+
 .kanto-map {
   position: relative;
   min-height: 188px;
@@ -674,6 +708,21 @@ button:focus-visible {
   margin: 0;
   color: var(--text);
   font-weight: 950;
+}
+
+.trivia-score {
+  margin: -4px 0 2px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.trivia-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .speed-board,
@@ -1011,6 +1060,10 @@ button:focus-visible {
   gap: 16px;
 }
 
+.collection-grid {
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+}
+
 .pokemon-card {
   position: relative;
   overflow: hidden;
@@ -1025,6 +1078,10 @@ button:focus-visible {
   transition:
     transform 0.2s,
     box-shadow 0.2s;
+}
+
+.collection-card {
+  min-height: 260px;
 }
 
 .pokemon-card::before {
@@ -1053,15 +1110,32 @@ button:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
+.pokemon-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--primary-type-color), #ffffff 58%),
+    var(--shadow-card);
+}
+
 .pokemon-card-link {
   position: relative;
   z-index: 1;
   display: grid;
   min-height: 210px;
+  width: 100%;
+  border: 0;
+  padding: 0;
   justify-items: center;
   gap: 8px;
+  background: transparent;
   color: var(--text);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.pokemon-card-link:focus-visible {
+  outline: 0;
 }
 
 .pokemon-card-link img {
@@ -1180,6 +1254,50 @@ button:focus-visible {
   gap: 16px;
 }
 
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.22), transparent 32%),
+    rgba(23, 34, 43, 0.66);
+  animation: modal-fade 0.16s ease-out both;
+  overscroll-behavior: contain;
+}
+
+.pokemon-modal {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: min(1120px, 100%);
+  max-height: min(92vh, 920px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 16px;
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.58)),
+    var(--panel);
+  box-shadow: 0 28px 80px rgba(23, 34, 43, 0.32);
+  animation: modal-rise 0.18s ease-out both;
+}
+
+.modal-close {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  left: 100%;
+  margin-left: auto;
+  background: var(--text);
+  color: var(--panel);
+}
+
+.modal-detail {
+  margin-top: 10px;
+}
+
 .detail-hero,
 .detail-info {
   display: grid;
@@ -1192,8 +1310,9 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: 12px;
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--primary-type-color), #ffffff 58%) 0 50%, color-mix(in srgb, var(--secondary-type-color), #ffffff 64%) 50% 70%, var(--panel) 70% 100%);
-  box-shadow: var(--shadow);
+    radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.62), transparent 24%),
+    linear-gradient(135deg, color-mix(in srgb, var(--primary-type-color), #ffffff 48%) 0 48%, color-mix(in srgb, var(--secondary-type-color), #ffffff 54%) 48% 72%, var(--panel) 72% 100%);
+  box-shadow: var(--shadow-card);
 }
 
 .sprite-pair {
@@ -1203,6 +1322,13 @@ button:focus-visible {
   align-items: center;
 }
 
+.sprite-pair figure {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
 .sprite-pair img {
   width: 100%;
   aspect-ratio: 1;
@@ -1210,8 +1336,36 @@ button:focus-visible {
   filter: drop-shadow(0 18px 18px rgba(31, 43, 58, 0.16));
 }
 
+.sprite-pair figcaption {
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 950;
+}
+
 .detail-actions {
   justify-content: start;
+}
+
+.mega-note {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--secondary-type-color), var(--border) 35%);
+  border-radius: 12px;
+  padding: 9px 11px;
+  background: rgba(255, 255, 255, 0.64);
+  color: var(--text);
+  font-weight: 950;
+}
+
+.detail-info {
+  align-content: start;
+}
+
+.detail-info .info-card {
+  border: 1px solid color-mix(in srgb, var(--border), transparent 24%);
+  box-shadow: 0 10px 28px rgba(31, 43, 58, 0.08);
 }
 
 .info-card {
@@ -1281,6 +1435,76 @@ button:focus-visible {
 
 .evolution-chain a:hover {
   background: color-mix(in srgb, var(--accent), var(--panel) 82%);
+}
+
+.evolution-line,
+.mega-line {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.evolution-line button,
+.mega-line button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 128px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--panel-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+
+.evolution-line button:hover,
+.evolution-line button:focus-visible,
+.mega-line button:hover,
+.mega-line button:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(31, 43, 58, 0.12);
+}
+
+.evolution-line img,
+.mega-line img,
+.evolution-placeholder {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.evolution-placeholder {
+  display: block;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent), var(--panel) 82%);
+}
+
+.matchup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+  gap: 10px;
+}
+
+.matchup-group {
+  min-height: 112px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), transparent),
+    var(--panel-soft);
+}
+
+.matchup-group h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
 }
 
 .stats-list {
@@ -1437,6 +1661,28 @@ button:focus-visible {
   }
 }
 
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1449,6 +1695,7 @@ button:focus-visible {
 
 @media (max-width: 1120px) {
   .discovery-grid,
+  .home-grid,
   .feature-dashboard {
     grid-template-columns: repeat(2, minmax(220px, 1fr));
   }
@@ -1494,10 +1741,6 @@ button:focus-visible {
     padding: 16px;
   }
 
-  .browser-chrome {
-    padding: 0 12px;
-  }
-
   .nav-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1520,6 +1763,7 @@ button:focus-visible {
   .pokemon-grid,
   .effectiveness-table,
   .discovery-grid,
+  .home-grid,
   .feature-dashboard,
   .speed-teams {
     grid-template-columns: 1fr;

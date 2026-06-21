@@ -66,7 +66,7 @@ export async function fetchPokemonEvolutionChain(identifier, fetchImpl = fetch) 
   const chainResponse = await fetchImpl(species.evolution_chain.url)
 
   if (!chainResponse.ok) {
-    throw new Error('No se pudo cargar la evolucion')
+    throw new Error('No se pudo cargar la evolución')
   }
 
   const chain = await chainResponse.json()
@@ -101,6 +101,9 @@ export function normalizePokemonDetail(apiPokemon) {
     height: apiPokemon.height,
     weight: apiPokemon.weight,
     backSprite: apiPokemon.sprites?.back_default,
+    shinySprite:
+      apiPokemon.sprites?.other?.['official-artwork']?.front_shiny ??
+      apiPokemon.sprites?.front_shiny,
     abilities: apiPokemon.abilities.map((entry) => formatPokemonName(entry.ability.name)),
     moves: apiPokemon.moves.slice(0, 12).map((entry) => formatPokemonName(entry.move.name)),
     stats: apiPokemon.stats.map((entry) => ({
@@ -172,9 +175,25 @@ async function fetchPokemonVariant(identifier, fetchImpl) {
 
   return {
     ...basePokemon,
-    id: Number(`${baseId}000`),
+    id: getSyntheticVariantId(baseId, identifier),
     name: identifier,
   }
+}
+
+function getSyntheticVariantId(baseId, identifier) {
+  const variantIndex = buildRegionVariantIndex(baseId, identifier)
+
+  return Number(`${baseId}${variantIndex.toString().padStart(3, '0')}`)
+}
+
+function buildRegionVariantIndex(baseId, identifier) {
+  const identifiers = Object.entries(SYNTHETIC_VARIANT_BY_IDENTIFIER)
+    .filter(([, syntheticBaseId]) => syntheticBaseId === baseId)
+    .map(([syntheticIdentifier]) => syntheticIdentifier)
+    .sort()
+  const index = identifiers.indexOf(identifier)
+
+  return index >= 0 ? index + 1 : 1
 }
 
 function formatStatName(name) {

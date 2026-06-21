@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import { translate } from './i18n'
 import {
@@ -12,7 +12,6 @@ import {
   buildTriviaQuestion,
   checkTriviaAnswer,
   getDailyPokemon,
-  getRegionById,
   MEGA_EVOLUTIONS_BY_BASE_ID,
   REGIONS,
 } from './pokemonExperience'
@@ -26,17 +25,36 @@ import {
   MULTIPLIERS,
 } from './pokemonTypes'
 
-const PAGE_SIZE = 24
 const FAVORITES_KEY = 'pokeapp:favorites'
 const TEAM_KEY = 'pokeapp:team'
 const THEME_KEY = 'pokeapp:theme'
-const SEARCH_HISTORY_KEY = 'pokeapp:search-history'
-const LANGUAGE_KEY = 'pokeapp:language'
+const INITIAL_SEARCH_STATE = {
+  query: '',
+  selectedTypes: [],
+  selectedRegions: [],
+  selectedPokemonName: '',
+}
+const INITIAL_SEARCH_CATALOG = {
+  pokemon: [],
+  regionKey: '',
+  status: 'idle',
+}
+const INITIAL_SPEED_STATE = {
+  query: '',
+  participants: [],
+  tailwind: { blue: false, red: false },
+  trickRoom: false,
+  weather: 'none',
+}
+const INITIAL_SPEED_CATALOG = {
+  pokemon: [],
+  status: 'idle',
+}
 const WEATHER_OPTIONS = [
   { id: 'rain', label: 'Lluvia' },
   { id: 'sandstorm', label: 'Tormenta arena' },
   { id: 'snow', label: 'Nevada' },
-  { id: 'sun', label: 'Sequia' },
+  { id: 'sun', label: 'Sequía' },
 ]
 const SPEED_TEAMS = ['blue', 'red']
 const evolutionFamilyCache = new Map()
@@ -48,9 +66,9 @@ const WEATHER_SPEED_ABILITIES = {
 }
 const NAV_ITEMS = [
   {
-    labels: { en: 'Pokedex', es: 'Pokedex' },
+    labels: { en: 'Home', es: 'Inicio' },
     path: '/pokedex',
-    sections: { en: 'Discover', es: 'Descubrir' },
+    sections: { en: 'Daily', es: 'Diario' },
   },
   {
     labels: { en: 'Search', es: 'Buscar' },
@@ -60,12 +78,12 @@ const NAV_ITEMS = [
   {
     labels: { en: 'Favorites', es: 'Favoritos' },
     path: '/favorites',
-    sections: { en: 'Collection', es: 'Mi coleccion' },
+    sections: { en: 'Collection', es: 'Mi colección' },
   },
   {
     labels: { en: 'Team', es: 'Equipo' },
     path: '/team',
-    sections: { en: 'Collection', es: 'Mi coleccion' },
+    sections: { en: 'Collection', es: 'Mi colección' },
   },
   {
     labels: { en: 'Speeds', es: 'Velocidades' },
@@ -79,23 +97,22 @@ function App({ api = pokeApi, initialPath = '/' }) {
   const [pokemon, setPokemon] = useState([])
   const [catalogState, setCatalogState] = useState('loading')
   const [catalogError, setCatalogError] = useState('')
-  const [query, setQuery] = useState('')
-  const [selectedTypes, setSelectedTypes] = useState([])
-  const [page, setPage] = useState(0)
   const [favorites, setFavorites] = useState(() => readStoredList(FAVORITES_KEY))
   const [team, setTeam] = useState(() => readStoredList(TEAM_KEY))
   const [theme, setTheme] = useState(() => readStoredValue(THEME_KEY, 'light'))
-  const [language, setLanguage] = useState(() => readStoredValue(LANGUAGE_KEY, 'es'))
-  const [searchHistory, setSearchHistory] = useState(() => readStoredList(SEARCH_HISTORY_KEY))
+  const language = 'es'
   const [online, setOnline] = useState(() => getOnlineStatus())
-  const [selectedRegionId, setSelectedRegionId] = useState('kanto')
+  const [searchState, setSearchState] = useState(INITIAL_SEARCH_STATE)
+  const [searchCatalog, setSearchCatalog] = useState(INITIAL_SEARCH_CATALOG)
+  const [speedState, setSpeedState] = useState(INITIAL_SPEED_STATE)
+  const [speedCatalog, setSpeedCatalog] = useState(INITIAL_SPEED_CATALOG)
 
   useEffect(() => {
     let isActive = true
 
     const fetchRegionPokemon = api.fetchPokemonByRegion ?? (() => api.fetchKantoPokemon())
 
-    fetchRegionPokemon(selectedRegionId)
+    fetchRegionPokemon('kanto')
       .then((entries) => {
         if (!isActive) return
         setPokemon(entries)
@@ -104,14 +121,14 @@ function App({ api = pokeApi, initialPath = '/' }) {
       .catch(() => {
         if (!isActive) return
         setPokemon([])
-        setCatalogError('No hemos podido cargar esta region. Reintenta en un momento.')
+        setCatalogError('No hemos podido cargar el inicio. Reintenta en un momento.')
         setCatalogState('error')
       })
 
     return () => {
       isActive = false
     }
-  }, [api, selectedRegionId])
+  }, [api])
 
   useEffect(() => {
     persistList(FAVORITES_KEY, favorites)
@@ -122,16 +139,11 @@ function App({ api = pokeApi, initialPath = '/' }) {
   }, [team])
 
   useEffect(() => {
-    persistList(SEARCH_HISTORY_KEY, searchHistory)
-  }, [searchHistory])
-
-  useEffect(() => {
     persistValue(THEME_KEY, theme)
     document.documentElement.dataset.theme = theme
   }, [theme])
 
   useEffect(() => {
-    persistValue(LANGUAGE_KEY, language)
     document.documentElement.lang = language
   }, [language])
 
@@ -153,57 +165,15 @@ function App({ api = pokeApi, initialPath = '/' }) {
     }
   }, [])
 
-  const filteredPokemon = useMemo(
-    () => filterPokemon(pokemon, { query, selectedTypes }),
-    [pokemon, query, selectedTypes],
-  )
-  const currentPage = Math.min(page, Math.max(Math.ceil(filteredPokemon.length / PAGE_SIZE) - 1, 0))
-  const visiblePokemon = filteredPokemon.slice(
-    currentPage * PAGE_SIZE,
-    currentPage * PAGE_SIZE + PAGE_SIZE,
-  )
-  const favoritePokemon = pokemon.filter((entry) => favorites.includes(entry.name))
-  const teamPokemon = team.map((name) => pokemon.find((entry) => entry.name === name)).filter(Boolean)
+  const knownPokemon = mergePokemonLists(mergePokemonLists(pokemon, searchCatalog.pokemon), speedCatalog.pokemon)
+  const favoritePokemon = knownPokemon.filter((entry) => favorites.includes(entry.name))
+  const teamPokemon = team.map((name) => knownPokemon.find((entry) => entry.name === name)).filter(Boolean)
   const dailyPokemon = getDailyPokemon(pokemon)
-  const selectedRegion = getRegionById(selectedRegionId)
   const t = (key) => translate(language, key)
 
   function navigate(nextPath) {
     setPath(nextPath)
     window.history.replaceState(null, '', `#${nextPath}`)
-  }
-
-  function toggleType(typeId) {
-    setPage(0)
-    setSelectedTypes((currentTypes) =>
-      currentTypes.includes(typeId)
-        ? currentTypes.filter((selectedType) => selectedType !== typeId)
-        : [...currentTypes, typeId],
-    )
-  }
-
-  function updateQuery(nextQuery) {
-    setPage(0)
-    setQuery(nextQuery)
-  }
-
-  function rememberSearch(value) {
-    const normalizedValue = value.trim()
-    if (normalizedValue.length < 2) return
-
-    setSearchHistory((currentHistory) => [
-      normalizedValue,
-      ...currentHistory.filter((entry) => entry.toLowerCase() !== normalizedValue.toLowerCase()),
-    ].slice(0, 5))
-  }
-
-  function selectRegion(regionId) {
-    setSelectedRegionId(regionId)
-    setCatalogState('loading')
-    setCatalogError('')
-    setPage(0)
-    setQuery('')
-    setSelectedTypes([])
   }
 
   const normalizedPath = normalizeAppPath(path)
@@ -244,7 +214,7 @@ function App({ api = pokeApi, initialPath = '/' }) {
   if (normalizedPath === '/favorites') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <FeaturePage eyebrow="Mi coleccion" title="Mis Favoritos" copy="Guarda hasta 6 Pokemon como favoritos, igual que un equipo canonico.">
+        <FeaturePage eyebrow="Mi colección" title="Mis Favoritos" copy="Guarda hasta 6 Pokemon como favoritos, igual que un equipo canónico.">
           <CollectionPanel
             emptyMessage="Todavia no has marcado favoritos."
             items={favoritePokemon}
@@ -260,11 +230,10 @@ function App({ api = pokeApi, initialPath = '/' }) {
   if (normalizedPath === '/team') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <FeaturePage eyebrow="Mi coleccion" title="Mi Equipo" copy="Construye un equipo de hasta seis y revisa su cobertura de tipos.">
+        <FeaturePage eyebrow="Mi colección" title="Mi Equipo" copy="Construye un equipo de hasta seis y revisa su cobertura de tipos.">
           <TeamPanel
             navigate={navigate}
             setTeam={setTeam}
-            t={t}
             team={team}
             teamPokemon={teamPokemon}
           />
@@ -276,7 +245,18 @@ function App({ api = pokeApi, initialPath = '/' }) {
   if (normalizedPath === '/search') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <SearchAllPage api={api} navigate={navigate} />
+        <SearchAllPage
+          api={api}
+          favorites={favorites}
+          navigate={navigate}
+          searchCatalog={searchCatalog}
+          searchState={searchState}
+          setSearchCatalog={setSearchCatalog}
+          setFavorites={setFavorites}
+          setSearchState={setSearchState}
+          setTeam={setTeam}
+          team={team}
+        />
       </AppLayout>
     )
   }
@@ -284,7 +264,14 @@ function App({ api = pokeApi, initialPath = '/' }) {
   if (normalizedPath === '/speeds') {
     return (
       <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
-        <SpeedOrderPage api={api} />
+        <SpeedOrderPage
+          api={api}
+          savedTeam={team}
+          setSpeedCatalog={setSpeedCatalog}
+          setSpeedState={setSpeedState}
+          speedCatalog={speedCatalog}
+          speedState={speedState}
+        />
       </AppLayout>
     )
   }
@@ -292,100 +279,26 @@ function App({ api = pokeApi, initialPath = '/' }) {
   return (
     <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
       <Header
-        eyebrow={selectedRegion.name}
-        title={language === 'en' ? `${selectedRegion.name} Pokedex` : `Pokedex de ${selectedRegion.name}`}
-        copy={t('appCopy')}
+        eyebrow="PokeApp"
+        title="Inicio"
+        copy="Tu resumen diario Pokemon, sin ruido de búsqueda."
       />
-
-      <section
-        className="toolbar-panel"
-        aria-label="Herramientas de busqueda"
-        style={getTypeStyle(selectedTypes)}
-      >
-        <label className="search-field">
-          <span>Buscar Pokemon</span>
-          <input
-            onBlur={(event) => rememberSearch(event.target.value)}
-            onChange={(event) => updateQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') rememberSearch(event.currentTarget.value)
-            }}
-            placeholder="Bulbasaur, char, #025..."
-            type="search"
-            value={query}
-          />
-        </label>
-        <SearchHistory
-          history={searchHistory}
-          onPick={(historyEntry) => {
-            updateQuery(historyEntry)
-            rememberSearch(historyEntry)
-          }}
-        />
-        <div className="type-filter" aria-label="Filtrar por tipo">
-          {POKEMON_TYPES.map((type) => (
-            <button
-              aria-pressed={selectedTypes.includes(type.id)}
-              className="filter-chip"
-              key={type.id}
-              onClick={() => toggleType(type.id)}
-              style={{ '--type-color': type.color }}
-              type="button"
-            >
-              {type.name}
-            </button>
-          ))}
-        </div>
-      </section>
-
       <CatalogState
         error={catalogError}
         onRetry={() => window.location.reload()}
         state={catalogState}
       />
-
-      <FeatureStatusBar t={t} />
-      <FeatureDashboard
+      <HomeDashboard
         api={api}
         dailyPokemon={dailyPokemon}
-        favoritePokemon={favoritePokemon}
         favorites={favorites}
-        language={language}
         navigate={navigate}
         pokemon={pokemon}
-        selectedRegionId={selectedRegionId}
-        setSelectedRegionId={selectRegion}
         setFavorites={setFavorites}
         setTeam={setTeam}
-        t={t}
         team={team}
-        teamPokemon={teamPokemon}
+        t={t}
       />
-
-      {catalogState === 'success' && (
-        <>
-          <div className="list-status">
-            Mostrando {filteredPokemon.length} de {pokemon.length} en {selectedRegion.name}
-          </div>
-          {filteredPokemon.length === 0 ? (
-            <EmptyState message="No hay Pokemon que cumplan esos filtros." />
-          ) : (
-            <PokemonGrid
-              favorites={favorites}
-              navigate={navigate}
-              pokemon={visiblePokemon}
-              setFavorites={setFavorites}
-              setTeam={setTeam}
-              team={team}
-            />
-          )}
-          <Pagination
-            currentPage={currentPage}
-            pageCount={Math.ceil(filteredPokemon.length / PAGE_SIZE)}
-            setPage={setPage}
-          />
-        </>
-      )}
     </AppLayout>
   )
 
@@ -394,9 +307,6 @@ function App({ api = pokeApi, initialPath = '/' }) {
       <div className="header-actions">
         <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} type="button">
           {theme === 'light' ? t('darkMode') : t('lightMode')}
-        </button>
-        <button onClick={() => setLanguage(language === 'es' ? 'en' : 'es')} type="button">
-          {t('language')}
         </button>
         <span className={online ? 'connection online' : 'connection offline'}>
           {online ? t('online') : t('offline')}
@@ -410,12 +320,6 @@ function AppLayout({ actions: Actions, children, language, navigate, path }) {
   return (
     <main className="app-shell">
       <div className="browser-shell" aria-label="PokeApp">
-        <div className="browser-chrome" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <p>pokedex.app/#{path === '/' ? '/pokedex' : path}</p>
-        </div>
         <AppNav actions={Actions ? <Actions /> : null} language={language} navigate={navigate} path={path} />
         <div className="app-body">{children}</div>
       </div>
@@ -425,7 +329,7 @@ function AppLayout({ actions: Actions, children, language, navigate, path }) {
 
 function AppNav({ actions, language, navigate, path }) {
   return (
-    <nav className="app-nav" aria-label="Navegacion principal">
+    <nav className="app-nav" aria-label="Navegación principal">
       <a
         className="brand-mark"
         href="#/pokedex"
@@ -469,34 +373,88 @@ function FeaturePage({ children, copy, eyebrow, title }) {
   )
 }
 
-function SearchAllPage({ api, navigate }) {
-  const [pokemon, setPokemon] = useState([])
-  const [status, setStatus] = useState('loading')
-  const [query, setQuery] = useState('')
-  const [selectedTypes, setSelectedTypes] = useState([])
-  const [selectedRegions, setSelectedRegions] = useState([])
+function SearchAllPage({
+  api,
+  favorites,
+  navigate,
+  searchCatalog,
+  searchState,
+  setFavorites,
+  setSearchCatalog,
+  setSearchState,
+  setTeam,
+  team,
+}) {
+  const { query, selectedPokemonName, selectedRegions, selectedTypes } = searchState
+  const { pokemon, status } = searchCatalog
+  const searchCatalogRef = useRef(searchCatalog)
   const activeRegionKey = selectedRegions.length === 0 ? 'all' : selectedRegions.join('|')
 
   useEffect(() => {
-    let isActive = true
-    const regionIds = selectedRegions.length === 0 ? REGIONS.map((region) => region.id) : selectedRegions
+    searchCatalogRef.current = searchCatalog
+  }, [searchCatalog])
 
-    loadPokemonForRegions(api, regionIds)
-      .then((entries) => {
-        if (!isActive) return
-        setPokemon(entries)
-        setStatus('success')
+  useEffect(() => {
+    let isActive = true
+    const currentCatalog = searchCatalogRef.current
+    const hasMatchingCache =
+      currentCatalog.regionKey === activeRegionKey &&
+      currentCatalog.status === 'success' &&
+      currentCatalog.pokemon.length > 0
+
+    if (hasMatchingCache) return undefined
+
+    setSearchCatalog((currentCatalog) => ({
+      pokemon: currentCatalog.regionKey === activeRegionKey ? currentCatalog.pokemon : [],
+      regionKey: activeRegionKey,
+      status: 'loading',
+    }))
+
+    async function loadSearchCatalog() {
+      const primaryRegionIds = selectedRegions.length === 0 ? ['kanto'] : selectedRegions
+      const primaryEntries = await loadPokemonForRegions(api, primaryRegionIds)
+
+      if (!isActive) return
+
+      setSearchCatalog({
+        pokemon: primaryEntries,
+        regionKey: activeRegionKey,
+        status: selectedRegions.length === 0 ? 'loading' : 'success',
       })
+
+      if (selectedRegions.length > 0) return
+
+      let backgroundEntries = []
+
+      try {
+        backgroundEntries = await loadPokemonForRegions(api, REGIONS.map((region) => region.id))
+      } catch {
+        backgroundEntries = []
+      }
+
+      if (!isActive) return
+
+      setSearchCatalog((currentCatalog) =>
+        currentCatalog.regionKey === activeRegionKey
+          ? {
+              pokemon: mergePokemonLists(currentCatalog.pokemon, backgroundEntries),
+              regionKey: activeRegionKey,
+              status: 'success',
+            }
+          : currentCatalog,
+      )
+    }
+
+    loadSearchCatalog()
       .catch(() => {
         if (!isActive) return
-        setPokemon([])
-        setStatus('error')
+        setSearchCatalog({ pokemon: [], regionKey: activeRegionKey, status: 'error' })
       })
 
     return () => {
       isActive = false
     }
-  }, [api, activeRegionKey, selectedRegions])
+  }, [api, activeRegionKey, selectedRegions, setSearchCatalog])
 
   const filteredPokemon = useMemo(
     () => filterPokemon(pokemon, { query, selectedTypes }),
@@ -505,35 +463,38 @@ function SearchAllPage({ api, navigate }) {
   const suggestions = filteredPokemon.slice(0, 12)
 
   function toggleType(typeId) {
-    setSelectedTypes((currentTypes) =>
-      currentTypes.includes(typeId)
-        ? currentTypes.filter((selectedType) => selectedType !== typeId)
-        : [...currentTypes, typeId],
-    )
+    setSearchState((currentState) => ({
+      ...currentState,
+      selectedTypes: currentState.selectedTypes.includes(typeId)
+        ? currentState.selectedTypes.filter((selectedType) => selectedType !== typeId)
+        : [...currentState.selectedTypes, typeId],
+    }))
   }
 
   function toggleRegion(regionId) {
-    setStatus('loading')
-    setSelectedRegions((currentRegions) =>
-      currentRegions.includes(regionId)
-        ? currentRegions.filter((selectedRegion) => selectedRegion !== regionId)
-        : [...currentRegions, regionId],
-    )
+    setSearchState((currentState) => ({
+      ...currentState,
+      selectedRegions: currentState.selectedRegions.includes(regionId)
+        ? currentState.selectedRegions.filter((selectedRegion) => selectedRegion !== regionId)
+        : [...currentState.selectedRegions, regionId],
+    }))
   }
 
   return (
     <>
       <Header
-        eyebrow="Busqueda global"
+        eyebrow="Búsqueda global"
         title="Buscar Pokemon"
         copy="Busca en todas las regiones o acota por una o varias generaciones."
       />
-      <section className="toolbar-panel search-workbench" aria-label="Busqueda global de Pokemon">
+      <section className="toolbar-panel search-workbench" aria-label="Búsqueda global de Pokemon">
         <label className="search-field">
-          <span>Nombre o numero</span>
+          <span>Nombre o número</span>
           <input
             list="pokemon-global-suggestions"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) =>
+              setSearchState((currentState) => ({ ...currentState, query: event.target.value }))
+            }
             placeholder="Excadrill, Mega, #530..."
             type="search"
             value={query}
@@ -572,17 +533,32 @@ function SearchAllPage({ api, navigate }) {
         </div>
       </section>
       {status === 'loading' && <p className="status-message">Cargando Pokemon...</p>}
-      {status === 'error' && <EmptyState message="No hemos podido cargar la busqueda global." />}
-      {status === 'success' && (
+      {status === 'error' && <EmptyState message="No hemos podido cargar la búsqueda global." />}
+      {(status === 'success' || pokemon.length > 0) && (
         <>
           <div className="list-status">Mostrando {filteredPokemon.length} de {pokemon.length}</div>
           <PokemonGrid
-            favorites={[]}
+            favorites={favorites}
             navigate={navigate}
+            onSelect={(entry) =>
+              setSearchState((currentState) => ({ ...currentState, selectedPokemonName: entry.name }))
+            }
             pokemon={filteredPokemon.slice(0, 120)}
-            setFavorites={() => {}}
-            setTeam={() => {}}
-            team={[]}
+            setFavorites={setFavorites}
+            setTeam={setTeam}
+            team={team}
+          />
+          <PokemonDetailModal
+            api={api}
+            favorites={favorites}
+            identifier={selectedPokemonName}
+            onClose={() =>
+              setSearchState((currentState) => ({ ...currentState, selectedPokemonName: '' }))
+            }
+            pokemon={pokemon}
+            setFavorites={setFavorites}
+            setTeam={setTeam}
+            team={team}
           />
         </>
       )}
@@ -590,37 +566,138 @@ function SearchAllPage({ api, navigate }) {
   )
 }
 
-function SpeedOrderPage({ api }) {
-  const [pokemon, setPokemon] = useState([])
-  const [status, setStatus] = useState('loading')
-  const [query, setQuery] = useState('')
-  const [participants, setParticipants] = useState([])
-  const [tailwind, setTailwind] = useState({ blue: false, red: false })
-  const [trickRoom, setTrickRoom] = useState(false)
-  const [weather, setWeather] = useState('none')
+function SpeedOrderPage({
+  api,
+  savedTeam = [],
+  setSpeedCatalog,
+  setSpeedState,
+  speedCatalog,
+  speedState,
+}) {
+  const { pokemon, status } = speedCatalog
+  const { participants, query, tailwind, trickRoom, weather } = speedState
+  const speedCatalogRef = useRef(speedCatalog)
+
+  useEffect(() => {
+    speedCatalogRef.current = speedCatalog
+  }, [speedCatalog])
+
+  const setParticipants = useCallback((updater) =>
+    setSpeedState((currentState) => ({
+      ...currentState,
+      participants: typeof updater === 'function' ? updater(currentState.participants) : updater,
+    })), [setSpeedState])
+  const setTailwind = useCallback((updater) =>
+    setSpeedState((currentState) => ({
+      ...currentState,
+      tailwind: typeof updater === 'function' ? updater(currentState.tailwind) : updater,
+    })), [setSpeedState])
+  const setTrickRoom = useCallback((updater) =>
+    setSpeedState((currentState) => ({
+      ...currentState,
+      trickRoom: typeof updater === 'function' ? updater(currentState.trickRoom) : updater,
+    })), [setSpeedState])
+  const setWeather = useCallback((updater) =>
+    setSpeedState((currentState) => ({
+      ...currentState,
+      weather: typeof updater === 'function' ? updater(currentState.weather) : updater,
+    })), [setSpeedState])
 
   useEffect(() => {
     let isActive = true
+    const currentCatalog = speedCatalogRef.current
 
-    loadPokemonForRegions(api, REGIONS.map((region) => region.id))
-      .then((entries) => {
-        if (!isActive) return
-        setPokemon(entries)
-        setStatus('success')
-      })
+    if (currentCatalog.status === 'success' && currentCatalog.pokemon.length > 0) return undefined
+
+    setSpeedCatalog((currentCatalog) => ({
+      pokemon: currentCatalog.pokemon,
+      status: currentCatalog.pokemon.length > 0 ? currentCatalog.status : 'loading',
+    }))
+
+    async function loadSpeedCatalog() {
+      const kantoEntries = await loadPokemonForRegions(api, ['kanto'])
+
+      if (!isActive) return
+
+      setSpeedCatalog({ pokemon: kantoEntries, status: 'loading' })
+
+      let backgroundEntries = []
+
+      try {
+        backgroundEntries = await loadPokemonForRegions(api, REGIONS.map((region) => region.id))
+      } catch {
+        backgroundEntries = []
+      }
+
+      if (!isActive) return
+
+      setSpeedCatalog((currentCatalog) => ({
+        pokemon: mergePokemonLists(currentCatalog.pokemon, backgroundEntries),
+        status: 'success',
+      }))
+    }
+
+    loadSpeedCatalog()
       .catch(() => {
         if (!isActive) return
-        setPokemon([])
-        setStatus('error')
+        setSpeedCatalog({ pokemon: [], status: 'error' })
       })
 
     return () => {
       isActive = false
     }
-  }, [api])
+  }, [api, setSpeedCatalog])
+
+  useEffect(() => {
+    if (status !== 'success' || savedTeam.length === 0) return undefined
+
+    let isActive = true
+
+    async function hydrateSavedTeam() {
+      const savedSummaries = savedTeam
+        .map((name) => pokemon.find((entry) => entry.name === name))
+        .filter(Boolean)
+        .slice(0, MAX_COLLECTION_SIZE)
+      const savedParticipants = await Promise.all(
+        savedSummaries.map((summary) =>
+          buildSpeedParticipant({
+            api,
+            baseSummary: summary,
+            participantId: `blue-${summary.name}-saved-team`,
+            summary,
+            team: 'blue',
+          }),
+        ),
+      )
+
+      if (!isActive) return
+
+      setParticipants((currentParticipants) => {
+        const blueParticipants = currentParticipants.filter((participant) => participant.team === 'blue')
+        const blueNames = new Set(blueParticipants.map((participant) => participant.name))
+        const availableSlots = MAX_COLLECTION_SIZE - blueParticipants.length
+        const missingParticipants = savedParticipants
+          .filter((participant) => !blueNames.has(participant.name))
+          .slice(0, availableSlots)
+
+        return missingParticipants.length === 0
+          ? currentParticipants
+          : [...currentParticipants, ...missingParticipants]
+      })
+    }
+
+    hydrateSavedTeam()
+
+    return () => {
+      isActive = false
+    }
+  }, [api, pokemon, savedTeam, setParticipants, status])
 
   const filteredPokemon = useMemo(
-    () => filterPokemon(pokemon, { query }).slice(0, 27),
+    () => filterPokemon(
+      pokemon.filter((entry) => entry.variantKind === 'standard'),
+      { query },
+    ).slice(0, 27),
     [pokemon, query],
   )
   const orderedParticipants = useMemo(() => {
@@ -643,34 +720,17 @@ function SpeedOrderPage({ api }) {
     if (participants.some((participant) => participant.baseName === baseSummary.name && participant.team === team)) return
     if (participants.filter((participant) => participant.team === team).length >= 6) return
 
-    const detail = await api.fetchPokemonDetail(summary.name)
-    const speed = detail.stats.find((stat) => stat.name === 'Velocidad' || stat.name === 'Speed')?.value ?? 0
-    const evolutionFamily = await loadEvolutionFamily(api, baseSummary.name)
+    const participant = await buildSpeedParticipant({
+      api,
+      baseSummary,
+      participantId: `${team}-${summary.name}-${participants.length}`,
+      summary,
+      team,
+    })
 
     setParticipants((currentParticipants) => [
       ...currentParticipants,
-      {
-        id: `${team}-${summary.name}-${currentParticipants.length}`,
-        canonicalId: summary.canonicalId,
-        baseName: baseSummary.name,
-        baseDisplayName: baseSummary.displayName,
-        currentFormName: summary.name,
-        image: detail.image,
-        name: summary.name,
-        displayName: detail.displayName,
-        speed,
-        speedEvs: 0,
-        speedStage: 0,
-        team,
-        speedNature: false,
-        speedNatureNegative: false,
-        choiceScarf: false,
-        types: detail.types,
-        abilities: detail.abilities,
-        selectedAbility: detail.abilities[0] ?? '',
-        evolutionFamily,
-        megaOptions: getMegaOptions(summary.canonicalId),
-      },
+      participant,
     ])
   }
 
@@ -789,7 +849,7 @@ function SpeedOrderPage({ api }) {
           <button
             aria-pressed={trickRoom}
             className="battle-toggle trick-room"
-            onClick={() => setTrickRoom(!trickRoom)}
+            onClick={() => setTrickRoom((currentTrickRoom) => !currentTrickRoom)}
             type="button"
           >
             Trick Room
@@ -809,7 +869,7 @@ function SpeedOrderPage({ api }) {
         </div>
         <div className="speed-order-grid">
           {orderedParticipants.length === 0 ? (
-            <p className="muted">Anade Pokemon a un equipo para ver el orden.</p>
+            <p className="muted">Añade Pokemon a un equipo para ver el orden.</p>
           ) : (
             orderedParticipants.map((participant, index) => (
               <article
@@ -835,7 +895,11 @@ function SpeedOrderPage({ api }) {
           const teamSlots = Array.from({ length: 6 }, (_, index) => teamParticipants[index] ?? null)
 
           return (
-          <div className={`speed-team ${team}`} key={team}>
+          <section
+            aria-label={team === 'blue' ? 'Equipo azul de velocidades' : 'Equipo rojo de velocidades'}
+            className={`speed-team ${team}`}
+            key={team}
+          >
             <div className="speed-team-header">
               <h2>{team === 'blue' ? 'Equipo azul' : 'Equipo rojo'}</h2>
               <button onClick={() => clearTeam(team)} type="button">Vaciar equipo</button>
@@ -951,7 +1015,7 @@ function SpeedOrderPage({ api }) {
                 )
               ))}
             </div>
-          </div>
+          </section>
           )
         })}
       </section>
@@ -959,7 +1023,9 @@ function SpeedOrderPage({ api }) {
         <label className="search-field">
           <span>Buscar para asignar</span>
           <input
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) =>
+              setSpeedState((currentState) => ({ ...currentState, query: event.target.value }))
+            }
             placeholder="Busca un Pokemon..."
             type="search"
             value={query}
@@ -967,7 +1033,7 @@ function SpeedOrderPage({ api }) {
         </label>
         {status === 'loading' && <p className="status-message">Cargando Pokemon...</p>}
         {status === 'error' && <EmptyState message="No hemos podido cargar Pokemon para velocidades." />}
-        {status === 'success' && (
+        {(status === 'success' || pokemon.length > 0) && (
           <div className="speed-search-results">
             {filteredPokemon.map((entry) => (
               <article
@@ -1006,28 +1072,6 @@ function SpeedOrderPage({ api }) {
   )
 }
 
-function FeatureStatusBar({ t }) {
-  const features = [
-    t('pwaReady'),
-    t('motionReady'),
-    t('sharingReady'),
-    t('i18nReady'),
-    t('triviaReady'),
-    t('regionsReady'),
-  ]
-
-  return (
-    <section className="feature-status" aria-label={t('featureStatus')}>
-      <strong>{t('featureStatus')}</strong>
-      <div>
-        {features.map((feature) => (
-          <span key={feature}>{feature}</span>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function Header({ actions = null, copy, eyebrow, title }) {
   return (
     <header className="app-header">
@@ -1060,85 +1104,79 @@ function CatalogState({ error, onRetry, state }) {
   return null
 }
 
-function FeatureDashboard({
+function HomeDashboard({
+  api,
   dailyPokemon,
-  favoritePokemon,
   favorites,
-  language,
   navigate,
   pokemon,
-  selectedRegionId,
-  setSelectedRegionId,
   setFavorites,
   setTeam,
-  t,
   team,
-  teamPokemon,
+  t,
 }) {
+  const [selectedPokemonName, setSelectedPokemonName] = useState('')
+
   return (
     <>
-      <section className="discovery-grid" aria-label="Exploracion Pokemon">
-        <RegionPanel
-          selectedRegionId={selectedRegionId}
-          setSelectedRegionId={setSelectedRegionId}
+      <section className="home-grid" aria-label="Inicio Pokemon">
+        <DailyPokemonPanel
+          dailyPokemon={dailyPokemon}
+          onSelect={(entry) => setSelectedPokemonName(entry.name)}
           t={t}
         />
-        <DailyPokemonPanel dailyPokemon={dailyPokemon} navigate={navigate} t={t} />
-        <KantoMapPanel t={t} />
-        <TriviaPanel language={language} pokemon={pokemon} t={t} />
+        <TriviaPanel pokemon={pokemon} t={t} />
+        <CuriosityPanel pokemon={pokemon} />
+        <DailyChallengePanel dailyPokemon={dailyPokemon} navigate={navigate} />
+        <TypeRadarPanel pokemon={pokemon} />
+        <KantoRoutePanel />
+        <HomeStatsPanel pokemon={pokemon} />
       </section>
-      <section className="feature-dashboard" aria-label="Herramientas Pokemon">
-      <CollectionPanel
-        emptyMessage="Todavia no has marcado favoritos."
-        items={favoritePokemon}
-        navigate={navigate}
-        onRemove={(name) => setFavorites((currentFavorites) => removeItem(currentFavorites, name))}
-        title={`Favoritos ${favorites.length}/${MAX_COLLECTION_SIZE}`}
-      />
-      <TeamPanel
-        navigate={navigate}
+      <PokemonDetailModal
+        api={api}
+        favorites={favorites}
+        identifier={selectedPokemonName}
+        onClose={() => setSelectedPokemonName('')}
+        pokemon={pokemon}
+        setFavorites={setFavorites}
         setTeam={setTeam}
-        t={t}
         team={team}
-        teamPokemon={teamPokemon}
       />
-      </section>
     </>
   )
 }
 
-function RegionPanel({ selectedRegionId, setSelectedRegionId, t }) {
+function CuriosityPanel({ pokemon }) {
+  const curiousPokemon = pokemon.find((entry) => entry.types.length > 1) ?? pokemon[0]
+
   return (
-    <section className="tool-card region-panel">
-      <h2>{t('regionTitle')}</h2>
-      <div className="region-list">
-        {REGIONS.map((region) => (
-          <button
-            aria-pressed={selectedRegionId === region.id}
-            key={region.id}
-            onClick={() => setSelectedRegionId(region.id)}
-            type="button"
-          >
-            <span>{region.name}</span>
-            <small>
-              Gen {region.generation} · {region.range[0]}-{region.range[1]}
-              {region.status !== 'available' ? ` · ${t('comingSoon')}` : ''}
-            </small>
-          </button>
-        ))}
-      </div>
+    <section className="tool-card curiosity-panel">
+      <h2>Curiosidad</h2>
+      {curiousPokemon ? (
+        <>
+          <p className="battle-result">{curiousPokemon.displayName}</p>
+          <p className="muted">Una combinación de tipos cambia por completo sus debilidades y resistencias.</p>
+          <div className="type-list aligned-left">
+            {curiousPokemon.types.map((typeId) => (
+              <TypePill key={typeId} type={getTypeById(typeId)} compact />
+            ))}
+          </div>
+        </>
+      ) : (
+        <p className="muted">Cargando curiosidad...</p>
+      )}
     </section>
   )
 }
-
-function DailyPokemonPanel({ dailyPokemon, navigate, t }) {
+function DailyPokemonPanel({ dailyPokemon, onSelect, t }) {
   return (
     <section className="tool-card daily-panel">
       <h2>{t('dailyTitle')}</h2>
       {dailyPokemon ? (
         <button
+          aria-label={t('dailyTitle')}
           className="daily-pokemon"
-          onClick={() => navigate(`/pokemon/${dailyPokemon.name}`)}
+          onClick={() => onSelect(dailyPokemon)}
           type="button"
         >
           <img src={dailyPokemon.image} alt="" />
@@ -1146,30 +1184,17 @@ function DailyPokemonPanel({ dailyPokemon, navigate, t }) {
           <span>{t('dailyCopy')}</span>
         </button>
       ) : (
-        <p className="muted">Cargando seleccion diaria...</p>
+        <p className="muted">Cargando selección diaria...</p>
       )}
     </section>
   )
 }
 
-function KantoMapPanel({ t }) {
-  return (
-    <section className="tool-card kanto-panel">
-      <h2>{t('mapTitle')}</h2>
-      <div className="kanto-map" aria-label="Mapa visual de Kanto">
-        <span className="map-zone zone-pallet">Pueblo Paleta</span>
-        <span className="map-zone zone-viridian">Ciudad Verde</span>
-        <span className="map-zone zone-pewter">Ciudad Plateada</span>
-        <span className="map-zone zone-cerulean">Ciudad Celeste</span>
-        <span className="map-zone zone-lavender">Lavanda</span>
-      </div>
-    </section>
-  )
-}
-
 function TriviaPanel({ pokemon, t }) {
-  const question = useMemo(() => buildTriviaQuestion(pokemon), [pokemon])
+  const [questionIndex, setQuestionIndex] = useState(0)
   const [result, setResult] = useState('')
+  const [score, setScore] = useState({ correct: 0, total: 0 })
+  const question = useMemo(() => buildTriviaQuestion(pokemon, questionIndex), [pokemon, questionIndex])
 
   if (pokemon.length === 0) {
     return (
@@ -1184,18 +1209,137 @@ function TriviaPanel({ pokemon, t }) {
     <section className="tool-card trivia-panel">
       <h2>{t('quizTitle')}</h2>
       <p className="muted">{t(question.prompt)}</p>
+      <p className="trivia-score">Racha: {score.correct}/{score.total}</p>
       <div className="quiz-options">
         {question.options.map((name) => (
           <button
+            disabled={Boolean(result)}
             key={name}
-            onClick={() => setResult(checkTriviaAnswer(question, name) ? t('correct') : t('wrong'))}
+            onClick={() => {
+              const isCorrect = checkTriviaAnswer(question, name)
+              setResult(isCorrect ? t('correct') : t('wrong'))
+              setScore((currentScore) => ({
+                correct: currentScore.correct + (isCorrect ? 1 : 0),
+                total: currentScore.total + 1,
+              }))
+            }}
             type="button"
           >
             {pokemon.find((entry) => entry.name === name)?.displayName ?? name}
           </button>
         ))}
       </div>
-      {result && <p className="battle-result">{result}</p>}
+      {result && (
+        <div className="trivia-result">
+          <p className="battle-result">{result}</p>
+          <button
+            onClick={() => {
+              setResult('')
+              setQuestionIndex((currentIndex) => currentIndex + 1)
+            }}
+            type="button"
+          >
+            Siguiente pregunta
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function DailyChallengePanel({ dailyPokemon, navigate }) {
+  const primaryType = dailyPokemon?.types[0]
+  const type = primaryType ? getTypeById(primaryType) : null
+
+  return (
+    <section className="tool-card home-challenge">
+      <h2>Reto del día</h2>
+      {dailyPokemon && type ? (
+        <>
+          <p className="battle-result">{dailyPokemon.displayName}</p>
+          <p className="muted">Prepara una respuesta contra tipo {type.name} y comprueba quién mueve primero.</p>
+          <div className="type-list aligned-left">
+            <TypePill type={type} compact />
+          </div>
+          <div className="home-actions">
+            <button onClick={() => navigate('/team')} type="button">Equipo</button>
+            <button onClick={() => navigate('/speeds')} type="button">Velocidades</button>
+          </div>
+        </>
+      ) : (
+        <p className="muted">Cargando reto...</p>
+      )}
+    </section>
+  )
+}
+
+function TypeRadarPanel({ pokemon }) {
+  const typeCounts = POKEMON_TYPES.map((type) => ({
+    count: pokemon.filter((entry) => entry.types.includes(type.id)).length,
+    type,
+  }))
+    .filter((entry) => entry.count > 0)
+    .sort((left, right) => right.count - left.count)
+    .slice(0, 5)
+
+  return (
+    <section className="tool-card type-radar-panel">
+      <h2>Radar de tipos</h2>
+      {typeCounts.length > 0 ? (
+        <div className="mini-list">
+          {typeCounts.map(({ count, type }) => (
+            <div className="mini-row type-radar-row" key={type.id}>
+              <TypePill type={type} compact />
+              <strong>{count}</strong>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="muted">Cargando tipos...</p>
+      )}
+    </section>
+  )
+}
+
+function KantoRoutePanel() {
+  return (
+    <section className="tool-card kanto-panel">
+      <h2>Ruta Kanto</h2>
+      <div className="kanto-map" aria-label="Mapa estilizado de Kanto">
+        <span className="map-zone zone-pallet">Pueblo Paleta</span>
+        <span className="map-zone zone-viridian">Verde</span>
+        <span className="map-zone zone-pewter">Plateada</span>
+        <span className="map-zone zone-cerulean">Celeste</span>
+        <span className="map-zone zone-lavender">Lavanda</span>
+      </div>
+    </section>
+  )
+}
+
+function HomeStatsPanel({ pokemon }) {
+  const dualTypes = pokemon.filter((entry) => entry.types.length > 1).length
+  const uniqueTypes = new Set(pokemon.flatMap((entry) => entry.types)).size
+  const featured = pokemon.find((entry) => entry.variantKind === 'mega') ?? pokemon.at(-1)
+
+  return (
+    <section className="tool-card home-stats-panel">
+      <h2>Lectura rápida</h2>
+      <div className="stat-strip">
+        <span><strong>{pokemon.length}</strong> cargados</span>
+        <span><strong>{dualTypes}</strong> doble tipo</span>
+        <span><strong>{uniqueTypes}</strong> tipos vistos</span>
+      </div>
+      {featured ? (
+        <div className="mini-feature">
+          <img src={featured.image} alt="" />
+          <div>
+            <strong>{featured.displayName}</strong>
+            <p className="muted">Último destacado del catálogo actual.</p>
+          </div>
+        </div>
+      ) : (
+        <p className="muted">Cargando lectura...</p>
+      )}
     </section>
   )
 }
@@ -1207,103 +1351,58 @@ function CollectionPanel({ emptyMessage, items, navigate, onRemove, title }) {
       {items.length === 0 ? (
         <p className="muted">{emptyMessage}</p>
       ) : (
-        <div className="mini-list">
-          {items.map((entry) => (
-            <div className="mini-row" key={entry.name}>
-              <button
-                className="mini-link"
-                onClick={() => navigate(`/pokemon/${entry.name}`)}
-                type="button"
-              >
-                {entry.number} {entry.displayName}
-              </button>
-              <button onClick={() => onRemove(entry.name)} type="button">
-                Quitar
-              </button>
-            </div>
-          ))}
-        </div>
+        <CollectionCards
+          actions={(entry) => (
+            <button onClick={() => onRemove(entry.name)} type="button">
+              Quitar
+            </button>
+          )}
+          items={items}
+          navigate={navigate}
+        />
       )}
     </section>
   )
 }
 
-function TeamPanel({ navigate, setTeam, t, team, teamPokemon }) {
+function TeamPanel({ navigate, setTeam, team, teamPokemon }) {
   const summary = buildTeamTypeSummary(teamPokemon)
-  const [shareMessage, setShareMessage] = useState('')
-
-  async function shareTeam() {
-    const teamText = teamPokemon.map((entry) => entry.displayName).join(', ')
-    const text = `PokeApp team: ${teamText || 'empty team'}`
-
-    if (navigator.share) {
-      await navigator.share({ text, title: 'PokeApp team' })
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(text)
-    }
-
-    setShareMessage(t('teamShared'))
-  }
 
   return (
     <section className="tool-card">
       <h2>Equipo {team.length}/{MAX_COLLECTION_SIZE}</h2>
       {teamPokemon.length === 0 ? (
-        <p className="muted">Anade hasta seis Pokemon para analizar cobertura.</p>
+        <p className="muted">Añade hasta seis Pokemon para analizar cobertura.</p>
       ) : (
         <>
-          <div className="mini-list">
-            {teamPokemon.map((entry) => (
-              <div className="mini-row" key={entry.name}>
-                <button
-                  className="mini-link"
-                  onClick={() => navigate(`/pokemon/${entry.name}`)}
-                  type="button"
-                >
-                  {entry.number} {entry.displayName}
-                </button>
-                <button onClick={() => setTeam((currentTeam) => removeItem(currentTeam, entry.name))} type="button">
-                  Quitar
-                </button>
-              </div>
-            ))}
-          </div>
+          <CollectionCards
+            actions={(entry) => (
+              <button onClick={() => setTeam((currentTeam) => removeItem(currentTeam, entry.name))} type="button">
+                Quitar
+              </button>
+            )}
+            items={teamPokemon}
+            navigate={navigate}
+          />
           <div className="type-list aligned-left">
             {summary.uniqueTypes.map((typeId) => (
               <TypePill key={typeId} type={getTypeById(typeId)} compact />
             ))}
           </div>
           <p className="muted">
-            {summary.isFull ? 'Equipo completo.' : 'Aun puedes anadir Pokemon.'}
+            {summary.isFull ? 'Equipo completo.' : 'Aún puedes añadir Pokemon.'}
           </p>
         </>
       )}
-      <button onClick={shareTeam} type="button">{t('shareTeam')}</button>
-      {shareMessage && <p className="muted">{shareMessage}</p>}
     </section>
   )
 }
 
-function SearchHistory({ history, onPick }) {
-  if (history.length === 0) return null
-
+function CollectionCards({ actions, items, navigate }) {
   return (
-    <div className="search-history" aria-label="Busquedas recientes">
-      <span>Recientes</span>
-      {history.map((entry) => (
-        <button key={entry} onClick={() => onPick(entry)} type="button">
-          {entry}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function PokemonGrid({ favorites, navigate, pokemon, setFavorites, setTeam, team }) {
-  return (
-    <section className="pokemon-grid" aria-label="Listado de Pokemon">
-      {pokemon.map((entry) => (
-        <article className="pokemon-card" key={entry.id} style={getTypeStyle(entry.types)}>
+    <div className="pokemon-grid collection-grid">
+      {items.map((entry) => (
+        <article className="pokemon-card collection-card" key={entry.name} style={getTypeStyle(entry.types)}>
           <a
             aria-label={`${entry.number} ${entry.displayName}`}
             className="pokemon-card-link"
@@ -1325,6 +1424,38 @@ function PokemonGrid({ favorites, navigate, pokemon, setFavorites, setTeam, team
               ))}
             </span>
           </a>
+          <div className="card-actions">
+            {actions(entry)}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function PokemonGrid({ favorites, navigate, onSelect, pokemon, setFavorites, setTeam, team }) {
+  return (
+    <section className="pokemon-grid" aria-label="Listado de Pokemon">
+      {pokemon.map((entry) => (
+        <article className="pokemon-card" key={entry.id} style={getTypeStyle(entry.types)}>
+          <button
+            aria-label={`${entry.number} ${entry.displayName}`}
+            className="pokemon-card-link"
+            onClick={() => onSelect ? onSelect(entry) : navigate(`/pokemon/${entry.name}`)}
+            type="button"
+          >
+            <span className="pokemon-number">{entry.number}</span>
+            {entry.variantKind && entry.variantKind !== 'standard' && (
+              <span className={`variant-badge ${entry.variantKind}`}>{getVariantLabel(entry.variantKind)}</span>
+            )}
+            <img src={entry.image} alt="" />
+            <strong>{entry.displayName}</strong>
+            <span className="card-types">
+              {entry.types.map((typeId) => (
+                <TypePill key={typeId} type={getTypeById(typeId)} compact />
+              ))}
+            </span>
+          </button>
           <div className="card-actions">
             <button
               aria-pressed={favorites.includes(entry.name)}
@@ -1349,37 +1480,78 @@ function PokemonGrid({ favorites, navigate, pokemon, setFavorites, setTeam, team
   )
 }
 
-function Pagination({ currentPage, pageCount, setPage }) {
-  if (pageCount <= 1) return null
-
-  return (
-    <nav className="pagination" aria-label="Paginacion">
-      <button
-        disabled={currentPage === 0}
-        onClick={() => setPage((page) => Math.max(page - 1, 0))}
-        type="button"
-      >
-        Anterior
-      </button>
-      <span>Bloque {currentPage + 1} de {pageCount}</span>
-      <button
-        disabled={currentPage >= pageCount - 1}
-        onClick={() => setPage((page) => Math.min(page + 1, pageCount - 1))}
-        type="button"
-      >
-        Siguiente
-      </button>
-    </nav>
-  )
-}
-
-function PokemonDetailPage({
+function PokemonDetailModal({
   api,
   favorites,
   identifier,
-  language,
-  navigate,
-  selectedTab,
+  onClose,
+  pokemon,
+  setFavorites,
+  setTeam,
+  team,
+}) {
+  const [modalNavigation, setModalNavigation] = useState({ current: identifier, source: identifier })
+
+  useEffect(() => {
+    if (!identifier) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [identifier])
+
+  if (!identifier) return null
+
+  const currentIdentifier = modalNavigation.source === identifier ? modalNavigation.current : identifier
+  const selectModalPokemon = (nextIdentifier) =>
+    setModalNavigation({ current: nextIdentifier, source: identifier })
+  const closeModal = () => {
+    setModalNavigation({ current: '', source: '' })
+    onClose()
+  }
+
+  return (
+    <div
+      className="modal-backdrop"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closeModal()
+      }}
+      role="presentation"
+    >
+      <section
+        aria-label="Detalle Pokemon"
+        aria-modal="true"
+        className="pokemon-modal"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+      >
+        <button className="modal-close" onClick={closeModal} type="button">
+          Cerrar
+        </button>
+        <PokemonDetailPanel
+          api={api}
+          favorites={favorites}
+          identifier={currentIdentifier}
+          onSelectPokemon={selectModalPokemon}
+          pokemon={pokemon}
+          setFavorites={setFavorites}
+          setTeam={setTeam}
+          team={team}
+        />
+      </section>
+    </div>
+  )
+}
+
+function PokemonDetailPanel({
+  api,
+  favorites,
+  identifier,
+  onSelectPokemon,
+  pokemon = [],
   setFavorites,
   setTeam,
   team,
@@ -1395,17 +1567,17 @@ function PokemonDetailPage({
     identifier: null,
     state: 'loading',
   })
-  const [shareMessage, setShareMessage] = useState('')
+  const evolutionIdentifier = getEvolutionIdentifier(identifier, pokemon)
 
   useEffect(() => {
     let isActive = true
 
     api
       .fetchPokemonDetail(identifier)
-      .then((pokemon) => {
+      .then((pokemonDetail) => {
         if (!isActive) return
         setDetailResult({
-          detail: pokemon,
+          detail: pokemonDetail,
           error: '',
           identifier,
           state: 'success',
@@ -1429,146 +1601,148 @@ function PokemonDetailPage({
   useEffect(() => {
     let isActive = true
 
-    Promise.resolve(api.fetchEvolutionChain ? api.fetchEvolutionChain(identifier) : [])
+    Promise.resolve(api.fetchEvolutionChain ? api.fetchEvolutionChain(evolutionIdentifier) : [])
       .then((chain) => {
         if (!isActive) return
-        setEvolutionResult({ chain, identifier, state: 'success' })
+        setEvolutionResult({ chain, identifier: evolutionIdentifier, state: 'success' })
       })
       .catch(() => {
         if (!isActive) return
-        setEvolutionResult({ chain: [], identifier, state: 'error' })
+        setEvolutionResult({ chain: [], identifier: evolutionIdentifier, state: 'error' })
       })
 
     return () => {
       isActive = false
     }
-  }, [api, identifier])
+  }, [api, evolutionIdentifier])
 
   const isStale = detailResult.identifier !== identifier
   const state = isStale ? 'loading' : detailResult.state
   const { detail, error } = detailResult
-  const evolutionState = evolutionResult.identifier !== identifier ? 'loading' : evolutionResult.state
-  const activeTab = ['about', 'stats', 'evolution'].includes(selectedTab) ? selectedTab : 'about'
+  const evolutionState = evolutionResult.identifier !== evolutionIdentifier ? 'loading' : evolutionResult.state
 
-  async function sharePokemon() {
-    const text = `${detail.displayName} en PokeApp`
+  if (state === 'loading') return <p className="status-message">Cargando detalle...</p>
+  if (state === 'error') return <EmptyState message={error} />
+  if (!detail) return null
 
-    if (navigator.share) {
-      await navigator.share({ text, title: text, url: window.location.href })
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href)
+  const megaOptions = getMegaOptions(detail.canonicalId)
+  const megaEntries = megaOptions.map((megaName) => pokemon.find((entry) => entry.name === megaName) ?? {
+    displayName: getMegaDisplayName(megaName),
+    image: '',
+    name: megaName,
+  })
+  const evolutionEntries = evolutionResult.chain.map((name) => {
+    const identifierName = toPokemonIdentifier(name)
+    return pokemon.find((entry) => entry.name === identifierName) ?? {
+      displayName: name,
+      image: '',
+      name: identifierName,
     }
+  })
 
-    setShareMessage('Enlace listo para compartir.')
-  }
+  return (
+    <article className="detail-layout modal-detail">
+      <section
+        className="detail-hero"
+        style={getTypeStyle(detail.types)}
+      >
+        <span className="pokemon-number">{detail.number}</span>
+        <h1>{detail.displayName}</h1>
+        <div className="sprite-pair">
+          <figure>
+            <img src={detail.image} alt="" />
+            <figcaption>Normal</figcaption>
+          </figure>
+          {detail.shinySprite && (
+            <figure>
+              <img src={detail.shinySprite} alt="" />
+              <figcaption>Variocolor</figcaption>
+            </figure>
+          )}
+        </div>
+        <div className="card-types">
+          {detail.types.map((typeId) => (
+            <TypePill key={typeId} type={getTypeById(typeId)} />
+          ))}
+        </div>
+        <div className="detail-actions">
+          <button
+            aria-pressed={favorites.includes(detail.name)}
+            onClick={() =>
+              setFavorites((currentFavorites) => toggleLimitedItem(currentFavorites, detail.name))
+            }
+            type="button"
+          >
+            {favorites.includes(detail.name) ? 'Quitar favorito' : 'Guardar favorito'}
+          </button>
+          <button
+            aria-pressed={team.includes(detail.name)}
+            onClick={() =>
+              setTeam((currentTeam) =>
+                currentTeam.includes(detail.name)
+                  ? removeItem(currentTeam, detail.name)
+                  : addLimitedItem(currentTeam, detail.name),
+              )
+            }
+            type="button"
+          >
+            {team.includes(detail.name) ? 'En el equipo' : 'Añadir al equipo'}
+          </button>
+        </div>
+      </section>
 
+      <section className="detail-info">
+        <InfoCard title="Info">
+          <p>Altura: {detail.height / 10} m</p>
+          <p>Peso: {detail.weight / 10} kg</p>
+          <p>Número canónico: {detail.number}</p>
+        </InfoCard>
+        <InfoCard title="Habilidades">
+          <TagList items={detail.abilities} />
+        </InfoCard>
+        <InfoCard title="Estadísticas">
+          <StatsList stats={detail.stats} />
+        </InfoCard>
+        <InfoCard title="Línea evolutiva">
+          {evolutionState === 'loading' && <p className="muted">Cargando evoluciones...</p>}
+          {evolutionState === 'error' && <p className="muted">No hay evoluciones disponibles.</p>}
+          {evolutionState === 'success' && evolutionEntries.length > 0 && (
+            <EvolutionLine entries={evolutionEntries} onSelect={onSelectPokemon} />
+          )}
+        </InfoCard>
+        {megaEntries.length > 0 && (
+          <InfoCard title="Mega">
+            <MegaLine entries={megaEntries} onSelect={onSelectPokemon} />
+          </InfoCard>
+        )}
+        <InfoCard title="Debilidades y resistencias">
+          <DefensiveMatchups types={detail.types} />
+        </InfoCard>
+      </section>
+    </article>
+  )
+}
+
+function PokemonDetailPage({
+  api,
+  favorites,
+  identifier,
+  navigate,
+  setFavorites,
+  setTeam,
+  team,
+}) {
   return (
     <>
       <BackLink navigate={navigate} />
-      {state === 'loading' && <p className="status-message">Cargando detalle...</p>}
-      {state === 'error' && <EmptyState message={error} />}
-      {state === 'success' && detail && (
-        <article className="detail-layout">
-          <section
-            className="detail-hero"
-            style={getTypeStyle(detail.types)}
-          >
-            <span className="pokemon-number">{detail.number}</span>
-            <h1>{detail.displayName}</h1>
-            <div className="sprite-pair">
-              <img src={detail.image} alt="" />
-              {detail.backSprite && <img src={detail.backSprite} alt="" />}
-            </div>
-            <div className="card-types">
-              {detail.types.map((typeId) => (
-                <TypeLink key={typeId} navigate={navigate} typeId={typeId} />
-              ))}
-            </div>
-            <div className="detail-actions">
-              <button
-                aria-pressed={favorites.includes(detail.name)}
-                onClick={() =>
-                  setFavorites((currentFavorites) => toggleLimitedItem(currentFavorites, detail.name))
-                }
-                type="button"
-              >
-                {favorites.includes(detail.name) ? 'Quitar favorito' : 'Guardar favorito'}
-              </button>
-              <button
-                aria-pressed={team.includes(detail.name)}
-                onClick={() => setTeam((currentTeam) => addLimitedItem(currentTeam, detail.name))}
-                type="button"
-              >
-                Anadir al equipo
-              </button>
-              <button onClick={sharePokemon} type="button">Compartir Pokemon</button>
-            </div>
-            {shareMessage && <p className="muted">{shareMessage}</p>}
-          </section>
-          <section className="detail-info">
-            <DetailTabs activeTab={activeTab} detail={detail} language={language} navigate={navigate} />
-            {(activeTab === 'about' || selectedTab === 'about') && (
-              <>
-                <InfoCard title="Medidas">
-                  <p>Altura: {detail.height / 10} m</p>
-                  <p>Peso: {detail.weight / 10} kg</p>
-                </InfoCard>
-                <InfoCard title="Habilidades">
-                  <TagList items={detail.abilities} />
-                </InfoCard>
-                <InfoCard title="Movimientos">
-                  <TagList items={detail.moves} />
-                </InfoCard>
-              </>
-            )}
-            {activeTab === 'evolution' && (
-              <InfoCard title="Cadena evolutiva">
-                {evolutionState === 'loading' && <p className="muted">Cargando evoluciones...</p>}
-                {evolutionState === 'error' && <p className="muted">No hay evoluciones disponibles.</p>}
-                {evolutionState === 'success' && evolutionResult.chain.length > 0 && (
-                  <div className="evolution-chain">
-                    {evolutionResult.chain.map((name) => (
-                      <a
-                        href={`#/pokemon/${toPokemonIdentifier(name)}`}
-                        key={name}
-                        onClick={(event) => {
-                          event.preventDefault()
-                          navigate(`/pokemon/${toPokemonIdentifier(name)}`)
-                        }}
-                      >
-                        {name}
-                      </a>
-                    ))}
-                  </div>
-                )}
-                <p className="muted">Toca una etapa para ver su ficha.</p>
-              </InfoCard>
-            )}
-            {activeTab === 'stats' && (
-              <InfoCard title="Stats base">
-                <div className="stats-list">
-                  {detail.stats.map((stat) => (
-                    <div className={`stat-row ${getStatQuality(stat.value)}`} key={stat.name}>
-                      <span>{stat.name}</span>
-                      <div
-                        aria-label={`${stat.name}: ${stat.value}`}
-                        aria-valuemax="255"
-                        aria-valuemin="0"
-                        aria-valuenow={stat.value}
-                        className="stat-bar"
-                        role="meter"
-                      >
-                        <span style={{ width: `${Math.min((stat.value / 255) * 100, 100)}%` }} />
-                      </div>
-                      <strong>{stat.value}</strong>
-                    </div>
-                  ))}
-                </div>
-              </InfoCard>
-            )}
-          </section>
-        </article>
-      )}
+      <PokemonDetailPanel
+        api={api}
+        favorites={favorites}
+        identifier={identifier}
+        setFavorites={setFavorites}
+        setTeam={setTeam}
+        team={team}
+      />
     </>
   )
 }
@@ -1638,32 +1812,88 @@ function TypePage({ navigate, pokemon, status, typeId }) {
   )
 }
 
-function DetailTabs({ activeTab, detail, language, navigate }) {
-  const tabs = [
-    { id: 'about', labels: { en: 'About', es: 'Acerca de' }, path: `/pokemon/${detail.name}` },
-    { id: 'stats', labels: { en: 'Stats', es: 'Estadisticas' }, path: `/pokemon/${detail.name}/stats` },
-    {
-      id: 'evolution',
-      labels: { en: 'Evolution', es: 'Evolucion' },
-      path: `/pokemon/${detail.name}/evolution`,
-    },
+function StatsList({ stats }) {
+  return (
+    <div className="stats-list">
+      {stats.map((stat) => (
+        <div className={`stat-row ${getStatQuality(stat.value)}`} key={stat.name}>
+          <span>{stat.name}</span>
+          <div
+            aria-label={`${stat.name}: ${stat.value}`}
+            aria-valuemax="255"
+            aria-valuemin="0"
+            aria-valuenow={stat.value}
+            className="stat-bar"
+            role="meter"
+          >
+            <span style={{ width: `${Math.min((stat.value / 255) * 100, 100)}%` }} />
+          </div>
+          <strong>{stat.value}</strong>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function EvolutionLine({ entries, onSelect }) {
+  return (
+    <div className="evolution-line" aria-label="Línea evolutiva">
+      {entries.map((entry) => (
+        <button
+          key={entry.name}
+          onClick={() => onSelect?.(entry.name)}
+          type="button"
+        >
+          {entry.image ? <img src={entry.image} alt="" /> : <span className="evolution-placeholder" />}
+          <strong>{entry.displayName}</strong>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function MegaLine({ entries, onSelect }) {
+  return (
+    <div className="mega-line" aria-label="Megaevoluciones">
+      {entries.map((entry) => (
+        <button
+          key={entry.name}
+          onClick={() => onSelect?.(entry.name)}
+          type="button"
+        >
+          {entry.image ? <img src={entry.image} alt="" /> : <span className="evolution-placeholder" />}
+          <strong>{entry.displayName}</strong>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function DefensiveMatchups({ types }) {
+  const defense = calculateDefensiveEffectiveness(types)
+  const groups = [
+    { label: 'x4', multiplier: 4 },
+    { label: 'x2', multiplier: 2 },
+    { label: 'x0.5', multiplier: 0.5 },
+    { label: 'x0.25', multiplier: 0.25 },
+    { label: 'x0', multiplier: 0 },
   ]
 
   return (
-    <div className="segmented-tabs" role="tablist" aria-label="Secciones del Pokemon">
-      {tabs.map((tab) => (
-        <a
-          aria-selected={activeTab === tab.id}
-          href={`#${tab.path}`}
-          key={tab.id}
-          onClick={(event) => {
-            event.preventDefault()
-            navigate(tab.path)
-          }}
-          role="tab"
-        >
-          {tab.labels[language] ?? tab.labels.es}
-        </a>
+    <div className="matchup-grid">
+      {groups.map((group) => (
+        <section className={`matchup-group multiplier-${group.multiplier.toString().replace('.', '-')}`} key={group.label}>
+          <h3>{group.label}</h3>
+          <div className="type-list aligned-left">
+            {defense[group.multiplier].length === 0 ? (
+              <span className="empty-state">-</span>
+            ) : (
+              defense[group.multiplier].map((typeId) => (
+                <TypePill key={typeId} type={getTypeById(typeId)} compact />
+              ))
+            )}
+          </div>
+        </section>
       ))}
     </div>
   )
@@ -1694,24 +1924,6 @@ function EffectivenessTable({ data, multipliers = MULTIPLIERS, testIdPrefix, tit
         ))}
       </div>
     </section>
-  )
-}
-
-function TypeLink({ navigate, typeId }) {
-  const type = getTypeById(typeId)
-
-  return (
-    <a
-      className="type-link"
-      href={`#/type/${typeId}`}
-      onClick={(event) => {
-        event.preventDefault()
-        navigate(`/type/${typeId}`)
-      }}
-      style={{ '--type-color': type.color }}
-    >
-      {type.name}
-    </a>
   )
 }
 
@@ -1837,6 +2049,48 @@ async function loadPokemonForRegions(api, regionIds) {
   })
 }
 
+function mergePokemonLists(primaryEntries, nextEntries) {
+  const seen = new Set()
+
+  return [...primaryEntries, ...nextEntries].filter((entry) => {
+    if (seen.has(entry.name)) return false
+    seen.add(entry.name)
+    return true
+  })
+}
+
+async function buildSpeedParticipant({ api, baseSummary, participantId, summary, team }) {
+  const detail = await api.fetchPokemonDetail(summary.name)
+  const evolutionFamily = await loadEvolutionFamily(api, baseSummary.name)
+
+  return {
+    id: participantId,
+    canonicalId: summary.canonicalId,
+    baseName: baseSummary.name,
+    baseDisplayName: baseSummary.displayName,
+    currentFormName: summary.name,
+    image: detail.image,
+    name: summary.name,
+    displayName: detail.displayName,
+    speed: getSpeedStat(detail),
+    speedEvs: 0,
+    speedStage: 0,
+    team,
+    speedNature: false,
+    speedNatureNegative: false,
+    choiceScarf: false,
+    types: detail.types,
+    abilities: detail.abilities,
+    selectedAbility: detail.abilities[0] ?? '',
+    evolutionFamily,
+    megaOptions: getMegaOptions(summary.canonicalId),
+  }
+}
+
+function getSpeedStat(detail) {
+  return detail.stats.find((stat) => stat.name === 'Velocidad' || stat.name === 'Speed')?.value ?? 0
+}
+
 function calculateEffectiveSpeed(participant, tailwind, weather = 'none') {
   const stagedSpeed = applySpeedStage(calculateBattleSpeed(participant), participant.speedStage)
   const tailwindMultiplier = tailwind[participant.team] ? 2 : 1
@@ -1901,8 +2155,10 @@ function normalizeAbilityName(ability) {
     .toString()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[-_]+/g, ' ')
     .toLowerCase()
     .trim()
+    .replace(/\s+/g, ' ')
 }
 
 function getMegaOptions(canonicalId) {
@@ -1945,9 +2201,25 @@ function isPokemonBlockedForTeam(entry, team, participants) {
 }
 
 function getMegaButtonLabel(megaName) {
-  if (megaName.endsWith('-mega-x')) return 'Megaevolucion X'
-  if (megaName.endsWith('-mega-y')) return 'Megaevolucion Y'
-  return 'Megaevolucionar'
+  if (megaName.endsWith('-mega-x')) return 'Megaevolución X'
+  if (megaName.endsWith('-mega-y')) return 'Megaevolución Y'
+  return 'Megaevoluciónar'
+}
+
+function getMegaDisplayName(megaName) {
+  return megaName
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')
+}
+
+function getEvolutionIdentifier(identifier, pokemon = []) {
+  const summary = pokemon.find((entry) => entry.name === identifier)
+  const baseSummary = summary
+    ? pokemon.find((entry) => entry.canonicalId === summary.canonicalId && entry.variantKind === 'standard')
+    : null
+
+  return baseSummary?.name ?? identifier.replace(/-mega(?:-[xy])?$/, '')
 }
 
 function toPokemonIdentifier(name) {
@@ -1978,3 +2250,7 @@ function isActiveNavPath(currentPath, navPath) {
 }
 
 export default App
+
+
+
+

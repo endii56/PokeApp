@@ -54,11 +54,36 @@ describe('pokeApiClient adapters', () => {
     }))
   })
 
+  it('gives synthetic alternate forms unique ids', async () => {
+    const fetchImpl = async (url) => {
+      if (url.endsWith('/pokemon/unown-b') || url.endsWith('/pokemon/unown-c')) {
+        return { ok: false }
+      }
+
+      if (url.endsWith('/pokemon/201')) {
+        return { ok: true, json: async () => rawPokemon({ id: 201, name: 'unown', speciesId: 201 }) }
+      }
+
+      return { ok: true, json: async () => rawPokemon() }
+    }
+
+    const johtoPokemon = await fetchPokemonByRegion('johto', fetchImpl)
+    const unownForms = johtoPokemon.filter((pokemon) => pokemon.name.startsWith('unown'))
+    const ids = unownForms.map((pokemon) => pokemon.id)
+
+    expect(unownForms).toEqual(expect.arrayContaining([
+      expect.objectContaining({ canonicalId: 201, name: 'unown-b' }),
+      expect.objectContaining({ canonicalId: 201, name: 'unown-c' }),
+    ]))
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   it('normalizes detail-only fields', () => {
     expect(normalizePokemonDetail(rawPokemon())).toMatchObject({
       height: 7,
       weight: 69,
       backSprite: 'back.png',
+      shinySprite: 'official-shiny.png',
       abilities: ['Overgrow'],
       moves: ['Tackle'],
       stats: [{ name: 'HP', value: 45 }],
@@ -99,6 +124,7 @@ function rawPokemon({ id = 1, name = 'bulbasaur', speciesId = id } = {}) {
       other: {
         'official-artwork': {
           front_default: 'official.png',
+          front_shiny: 'official-shiny.png',
         },
       },
     },

@@ -21,12 +21,15 @@ describe('pokemonExperience', () => {
     expect(morning).toBe(evening)
   })
 
-  it('builds a deterministic fire-type trivia question', () => {
-    const question = buildTriviaQuestion(pokemon)
+  it('builds deterministic rotating trivia questions', () => {
+    const firstQuestion = buildTriviaQuestion(pokemon, 0)
+    const nextQuestion = buildTriviaQuestion(pokemon, 1)
 
-    expect(question.answer).toBe('charmander')
-    expect(checkTriviaAnswer(question, 'charmander')).toBe(true)
-    expect(checkTriviaAnswer(question, 'squirtle')).toBe(false)
+    expect(firstQuestion.answer).toBe('bulbasaur')
+    expect(firstQuestion.options).toContain('bulbasaur')
+    expect(checkTriviaAnswer(firstQuestion, 'bulbasaur')).toBe(true)
+    expect(checkTriviaAnswer(firstQuestion, 'squirtle')).toBe(false)
+    expect(nextQuestion.prompt).not.toBe(firstQuestion.prompt)
   })
 
   it('marks every existing region as available', () => {

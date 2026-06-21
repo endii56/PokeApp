@@ -67,6 +67,7 @@ export const MEGA_EVOLUTIONS_BY_BASE_ID = {
   448: ['lucario-mega', 'lucario-mega-z'],
   460: ['abomasnow-mega'],
   475: ['gallade-mega'],
+  478: ['froslass-mega'],
   483: ['dialga-origin'],
   484: ['palkia-origin'],
   487: ['giratina-origin'],
@@ -312,24 +313,32 @@ export function getDailyPokemon(pokemon, date = new Date()) {
   return pokemon[dayIndex]
 }
 
-export function buildTriviaQuestion(pokemon) {
+export function buildTriviaQuestion(pokemon, seed = 0) {
   if (pokemon.length === 0) {
     return {
       answer: '',
       options: [],
-      prompt: 'trivia.fireType',
+      prompt: 'Cargando pregunta...',
     }
   }
 
-  const answer = pokemon.find((entry) => entry.types.includes('fire')) ?? pokemon[0]
-  const wrongOptions = pokemon
-    .filter((entry) => entry.name !== answer.name)
-    .slice(0, 3)
+  const standardPokemon = pokemon.filter((entry) => isStandardPokemon(entry))
+  const pool = standardPokemon.length >= 4 ? standardPokemon : pokemon
+  const templates = [
+    () => buildTypeTrivia(pool, seed),
+    () => buildDualTypeTrivia(pool, seed),
+    () => buildHighestNumberTrivia(pool, seed),
+    () => buildLowestNumberTrivia(pool, seed),
+    () => buildVariantTrivia(pokemon, seed),
+  ]
+  const offset = seed % templates.length
+  const question = Array.from({ length: templates.length }, (_, index) => templates[(offset + index) % templates.length]())
+    .find(Boolean)
 
-  return {
-    answer: answer.name,
-    options: shuffleStable([answer, ...wrongOptions]).map((entry) => entry.name),
-    prompt: 'trivia.fireType',
+  return question ?? buildHighestNumberTrivia(pool, seed) ?? {
+    answer: pool[0].name,
+    options: pickTriviaOptions(pool, pool[0], seed).map((entry) => entry.name),
+    prompt: '¿Cuál de estos Pokemon aparece en el catálogo actual?',
   }
 }
 
@@ -337,6 +346,157 @@ export function checkTriviaAnswer(question, answer) {
   return question.answer === answer
 }
 
-function shuffleStable(entries) {
-  return entries.slice().sort((left, right) => left.name.localeCompare(right.name))
+function buildTypeTrivia(pokemon, seed) {
+  const typeGroups = pokemon.reduce((groups, entry) => {
+    entry.types.forEach((typeId) => {
+      const group = groups.get(typeId) ?? []
+      group.push(entry)
+      groups.set(typeId, group)
+    })
+
+    return groups
+  }, new Map())
+  const candidates = Array.from(typeGroups.entries())
+    .filter(([typeId, entries]) => entries.length > 0 && pokemon.some((entry) => !entry.types.includes(typeId)))
+
+  if (candidates.length === 0) return null
+
+  const [typeId, entries] = candidates[seed % candidates.length]
+  const answer = entries[seed % entries.length]
+  const typeLabel = TYPE_LABELS[typeId] ?? typeId
+
+  return {
+    answer: answer.name,
+    options: pickTriviaOptions(
+      pokemon.filter((entry) => entry.name === answer.name || !entry.types.includes(typeId)),
+      answer,
+      seed,
+    ).map((entry) => entry.name),
+    prompt: `¿Cuál de estos Pokemon tiene tipo ${typeLabel}?`,
+  }
+}
+
+function buildDualTypeTrivia(pokemon, seed) {
+  const dualTypePokemon = pokemon.filter((entry) => entry.types.length > 1)
+  if (dualTypePokemon.length === 0) return null
+
+  const answer = dualTypePokemon[seed % dualTypePokemon.length]
+
+  return {
+    answer: answer.name,
+    options: pickTriviaOptions(
+      pokemon.filter((entry) => entry.name === answer.name || entry.types.length === 1),
+      answer,
+      seed,
+    ).map((entry) => entry.name),
+    prompt: '¿Cuál de estos Pokemon combina dos tipos?',
+  }
+}
+
+function buildHighestNumberTrivia(pokemon, seed) {
+  if (pokemon.length < 2) return null
+  const options = pickNumberTriviaOptions(pokemon, seed)
+  const answer = options.reduce((highest, entry) =>
+    getTriviaCanonicalId(entry) > getTriviaCanonicalId(highest) ? entry : highest, options[0])
+
+  return {
+    answer: answer.name,
+    options: options.map((entry) => entry.name),
+    prompt: '¿Cuál tiene el número de Pokédex más alto?',
+  }
+}
+
+function buildLowestNumberTrivia(pokemon, seed) {
+  if (pokemon.length < 2) return null
+  const options = pickNumberTriviaOptions(pokemon, seed + 7)
+  const answer = options.reduce((lowest, entry) =>
+    getTriviaCanonicalId(entry) < getTriviaCanonicalId(lowest) ? entry : lowest, options[0])
+
+  return {
+    answer: answer.name,
+    options: options.map((entry) => entry.name),
+    prompt: '¿Cuál tiene el número de Pokédex más bajo?',
+  }
+}
+
+function buildVariantTrivia(pokemon, seed) {
+  const variants = pokemon.filter((entry) => entry.variantKind && entry.variantKind !== 'standard')
+  if (variants.length === 0) return null
+  const answer = variants[seed % variants.length]
+
+  return {
+    answer: answer.name,
+    options: pickTriviaOptions(
+      pokemon.filter((entry) => entry.name === answer.name || isStandardPokemon(entry)),
+      answer,
+      seed,
+    ).map((entry) => entry.name),
+    prompt: '¿Cuál de estos es una forma especial o mega?',
+  }
+}
+
+function pickTriviaOptions(pokemon, answer, seed) {
+  const preferredWrongOptions = seededOrder(
+    pokemon.filter((entry) => entry.name !== answer.name && getTriviaVariantKind(entry) === getTriviaVariantKind(answer)),
+    seed,
+  )
+  const fallbackWrongOptions = seededOrder(
+    pokemon.filter((entry) => entry.name !== answer.name && getTriviaVariantKind(entry) !== getTriviaVariantKind(answer)),
+    seed + 3,
+  )
+  const wrongOptions = [...preferredWrongOptions, ...fallbackWrongOptions]
+
+  return seededOrder([answer, ...wrongOptions.slice(0, 3)], seed + 1)
+}
+
+function pickNumberTriviaOptions(pokemon, seed) {
+  return seededOrder(pokemon, seed).slice(0, 4).sort((left, right) => left.name.localeCompare(right.name))
+}
+
+function seededOrder(entries, seed) {
+  return entries
+    .slice()
+    .sort((left, right) => {
+      const leftScore = seededScore(left.name, seed)
+      const rightScore = seededScore(right.name, seed)
+
+      return leftScore - rightScore
+    })
+}
+
+function seededScore(value, seed) {
+  return Array.from(value).reduce((score, letter) => ((score * 31) + letter.charCodeAt(0) + seed) % 9973, seed + 17)
+}
+
+function getTriviaCanonicalId(entry) {
+  return entry.canonicalId ?? entry.id ?? 0
+}
+
+function getTriviaVariantKind(entry) {
+  return entry.variantKind ?? 'standard'
+}
+
+function isStandardPokemon(entry) {
+  return getTriviaVariantKind(entry) === 'standard'
+}
+
+const TYPE_LABELS = {
+  bug: 'Bicho',
+  dark: 'Siniestro',
+  dragon: 'Dragón',
+  electric: 'Eléctrico',
+  fairy: 'Hada',
+  fighting: 'Lucha',
+  fire: 'Fuego',
+  flying: 'Volador',
+  ghost: 'Fantasma',
+  grass: 'Planta',
+  ground: 'Tierra',
+  ice: 'Hielo',
+  normal: 'Normal',
+  poison: 'Veneno',
+  psychic: 'Psíquico',
+  rock: 'Roca',
+  steel: 'Acero',
+  water: 'Agua',
 }
