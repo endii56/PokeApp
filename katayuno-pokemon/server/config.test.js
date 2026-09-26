@@ -11,9 +11,18 @@ describe('server config', () => {
   it('normalizes safe defaults without exposing environment details', () => {
     expect(loadConfig(validEnvironment)).toMatchObject({
       appOrigin: 'http://localhost:5173',
+      host: '127.0.0.1',
       isProduction: false,
       port: 3001,
       sessionTtlDays: 30,
+    })
+  })
+
+  it('uses Railway PORT and public binding in production', () => {
+    expect(loadConfig({ ...validEnvironment, NODE_ENV: 'production', PORT: '8080' })).toMatchObject({
+      host: '0.0.0.0',
+      isProduction: true,
+      port: 8080,
     })
   })
 

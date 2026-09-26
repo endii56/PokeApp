@@ -47,6 +47,8 @@ export async function buildServer({ config, repository, logger = false }) {
     await app.register(fastifyStatic, { root: path.join(projectRoot, 'dist') })
   }
 
+  app.get('/health', async () => ({ status: 'ok' }))
+
   app.addHook('onRequest', async (request, reply) => {
     if (!request.url.startsWith('/api/auth/')) return
     reply.header('Cache-Control', 'no-store')

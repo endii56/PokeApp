@@ -82,4 +82,4 @@ Este comando regenera el snapshot local de tipos desde PokeAPI. Después deben e
 
 ## Despliegue
 
-`npm run build` genera `dist/`. En producción, `npm start` levanta la API y sirve también esa carpeta desde el mismo origen. Deben configurarse `DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN`, `API_PORT` y `NODE_ENV=production`; PostgreSQL no debe exponerse públicamente.
+`npm run build` genera `dist/`. En producción, `npm start` levanta la API y sirve también esa carpeta desde el mismo origen. Deben configurarse `DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN` y `NODE_ENV=production`; el servidor usa automáticamente `PORT` cuando la plataforma lo proporciona. PostgreSQL no debe exponerse públicamente. El healthcheck está disponible en `/health`.

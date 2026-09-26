@@ -11,7 +11,10 @@ const configSchema = z.object({
 })
 
 export function loadConfig(environment = process.env) {
-  const result = configSchema.safeParse(environment)
+  const result = configSchema.safeParse({
+    ...environment,
+    API_PORT: environment.PORT ?? environment.API_PORT,
+  })
   if (!result.success) {
     const fields = result.error.issues.map((issue) => issue.path.join('.')).join(', ')
     throw new Error(`Configuración de servidor inválida: ${fields}`)
@@ -20,6 +23,7 @@ export function loadConfig(environment = process.env) {
   return {
     appOrigin: result.data.APP_ORIGIN.replace(/\/$/, ''),
     databaseUrl: result.data.DATABASE_URL,
+    host: result.data.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1',
     isProduction: result.data.NODE_ENV === 'production',
     port: result.data.API_PORT,
     sessionSecret: result.data.SESSION_SECRET,

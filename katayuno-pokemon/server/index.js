@@ -22,4 +22,4 @@ const shutdown = async () => {
 process.on('SIGINT', shutdown)
 process.on('SIGTERM', shutdown)
 
-await app.listen({ host: '127.0.0.1', port: config.port })
+await app.listen({ host: config.host, port: config.port })

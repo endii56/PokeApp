@@ -43,6 +43,12 @@ describe('authentication API', () => {
     expect(restored.headers['cache-control']).toBe('no-store')
   })
 
+  it('exposes a deployment health check', async () => {
+    const response = await app.inject({ method: 'GET', url: '/health' })
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toEqual({ status: 'ok' })
+  })
+
   it('logs in with a generic failure and invalidates the session on logout', async () => {
     await app.inject({
       method: 'POST',
