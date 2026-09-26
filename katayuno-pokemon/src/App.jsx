@@ -83,7 +83,6 @@ function App({ api = pokeApi, initialPath }) {
   const [team, setTeam] = useState(() => readStoredList(TEAM_KEY))
   const [theme, setTheme] = useState(() => readStoredValue(THEME_KEY, 'light'))
   const language = 'es'
-  const [online, setOnline] = useState(() => getOnlineStatus())
   const [searchState, setSearchState] = useState(INITIAL_SEARCH_STATE)
   const [searchCatalog, setSearchCatalog] = useState(INITIAL_SEARCH_CATALOG)
   const [speedState, setSpeedState] = useState(INITIAL_SPEED_STATE)
@@ -128,24 +127,6 @@ function App({ api = pokeApi, initialPath }) {
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
-
-  useEffect(() => {
-    function handleOnline() {
-      setOnline(true)
-    }
-
-    function handleOffline() {
-      setOnline(false)
-    }
-
-    window.addEventListener('online', handleOnline)
-    window.addEventListener('offline', handleOffline)
-
-    return () => {
-      window.removeEventListener('online', handleOnline)
-      window.removeEventListener('offline', handleOffline)
-    }
-  }, [])
 
   const knownPokemon = mergePokemonLists(mergePokemonLists(pokemon, searchCatalog.pokemon), speedCatalog.pokemon)
   const favoritePokemon = knownPokemon.filter((entry) => favorites.includes(entry.name))
@@ -294,9 +275,6 @@ function App({ api = pokeApi, initialPath }) {
         <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} type="button">
           {theme === 'light' ? t('darkMode') : t('lightMode')}
         </button>
-        <span className={online ? 'connection online' : 'connection offline'}>
-          {online ? t('online') : t('offline')}
-        </span>
       </div>
     )
   }
@@ -1952,10 +1930,6 @@ function BackLink({ navigate }) {
 
 function EmptyState({ message }) {
   return <p className="empty-state-panel">{message}</p>
-}
-
-function getOnlineStatus() {
-  return typeof navigator.onLine === 'boolean' ? navigator.onLine : true
 }
 
 function getTypeStyle(typeIds = []) {

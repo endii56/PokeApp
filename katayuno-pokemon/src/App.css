@@ -3,6 +3,7 @@
   --font-ui: Inter, ui-sans-serif, system-ui, sans-serif;
   --bg: #fafafa;
   --panel: #ffffff;
+  --surface: #ffffff;
   --panel-soft: #fafafa;
   --text: #4f4f4f;
   --muted: #a4a4a4;
@@ -28,6 +29,7 @@
 :root[data-theme='dark'] {
   --bg: #171c21;
   --panel: #20272d;
+  --surface: #20272d;
   --panel-soft: #252e35;
   --text: #f4f6f7;
   --muted: #a9b2b8;
@@ -1798,7 +1800,7 @@ button:focus-visible {
 .segmented-control button[aria-pressed='true'] { background: #e63946; color: #fff; }
 
 .pokedex-notice, .pokedex-empty { background: var(--surface, #fff); border-radius: 12px; padding: .8rem 1rem; }
-.pokedex-notice.error { color: #b42318; }
+.pokedex-notice.error { color: var(--danger-readable, #b42318); }
 .pokedex-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding-bottom: 2rem; }
 .dex-entry { background: var(--dex-type-background, var(--surface, #fff)); border: 1px solid var(--border, #dbe2ea); border-radius: 14px; display: grid; overflow: hidden; }
 .dex-entry.is-captured { border-color: #2f9e6f; box-shadow: inset 4px 0 #2f9e6f; }
@@ -1807,19 +1809,19 @@ button:focus-visible {
 .dex-entry-detail img { image-rendering: pixelated; }
 .dex-number { color: var(--muted, #64748b); font-size: .76rem; font-variant-numeric: tabular-nums; }
 .dex-name { font-weight: 800; }
-.dex-exclusive { background: #fff1c2; border-radius: 999px; color: #744b00; font-size: .68rem; grid-column: 3; justify-self: start; padding: .18rem .45rem; }
+.dex-exclusive { background: var(--badge-bg, #fff1c2); border-radius: 999px; color: var(--badge-text, #744b00); font-size: .68rem; grid-column: 3; justify-self: start; padding: .18rem .45rem; }
 .capture-toggle { border: 0; border-top: 1px solid var(--border, #dbe2ea); border-radius: 0; min-height: 38px; }
 .capture-toggle[aria-pressed='true'] { background: #dff7eb; color: #176b49; }
 
 .pokedex-page { isolation: isolate; min-height: 100%; position: relative; }
-.pokedex-page > .balatro-background { inset: -24px; }
 .pokedex-page > :not(.balatro-background, .modal-backdrop) { position: relative; z-index: 1; }
 .pokedex-page > .pokedex-header {
-  backdrop-filter: blur(3px); background: color-mix(in srgb, var(--surface, white) 48%, transparent);
+  background: var(--surface, #fff);
   border-radius: 18px; margin-bottom: 1rem; padding: 1rem;
 }
-.pokedex-modal { background: var(--dex-type-background, var(--surface, #fff)); isolation: isolate; max-width: 680px; overflow: auto; padding: 18px; }
+.pokedex-modal { background: var(--dex-type-background, var(--surface, #fff)); border: 0; isolation: isolate; max-width: 680px; overflow: auto; padding: 18px; }
 .balatro-background { border-radius: inherit; inset: 0; overflow: hidden; pointer-events: none; position: absolute; z-index: 0; }
+.pokedex-page ~ .balatro-background, body > .balatro-background { border-radius: 0; position: fixed; z-index: 0; }
 .balatro-background canvas { display: block; height: 100%; opacity: .96; width: 100%; }
 .pokedex-modal > :not(.balatro-background) { position: relative; z-index: 1; }
 .pokedex-modal > section, .pokedex-modal-heading {
@@ -1832,14 +1834,14 @@ button:focus-visible {
 }
 .pokedex-modal > section p:last-child, .pokedex-modal-heading h2 { margin-bottom: 0; }
 .pokedex-modal-heading > img { flex: 0 0 auto; }
-.version-banner { background: #fff1c2; border-radius: 10px; color: #744b00; font-weight: 800; padding: .75rem; }
+.version-banner { background: var(--badge-bg, #fff1c2); border-radius: 10px; color: var(--badge-text, #744b00); font-weight: 800; padding: .75rem; }
 .location-links { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .location-links a, .location-links li { background: color-mix(in srgb, #577590 10%, transparent); border-radius: 999px; padding: .35rem .65rem; }
 .location-links a { color: inherit; outline-offset: 3px; text-decoration-thickness: 1px; }
 .pokedex-modal-heading { align-items: center; display: flex; gap: 1rem; }
 .pokedex-modal-heading img { image-rendering: pixelated; }
 .pokedex-modal-heading h2 { margin: .2rem 0; }
-.exclusive-warning { color: #b42318; font-weight: 800; }
+.exclusive-warning { color: var(--danger-readable, #b42318); font-weight: 800; }
 .pokedex-evolution { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; }
 .evolution-step { align-items: center; display: flex; gap: .35rem; }
 .evolution-condition { color: var(--muted, #64748b); font-size: .78rem; }
@@ -1858,6 +1860,16 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .balatro-background { display: none; }
+}
+
+body:has(.pokedex-page) .app-shell { position: relative; z-index: 1; }
+body:has(.pokedex-page) .browser-shell { background: transparent; border: 0; }
+body:has(.pokedex-page) .app-body { background: transparent; }
+
+:root[data-theme='dark'] {
+  --danger-readable: #ffaaa3;
+  --badge-bg: #4d3f22;
+  --badge-text: #ffe4a3;
 }
 
 @media (prefers-reduced-motion: reduce) {

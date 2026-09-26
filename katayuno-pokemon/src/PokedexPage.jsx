@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { BDSP_CATALOG, filterDexEntries, flattenEvolutionChain, getDexEntries } from './bdspPokedex'
 import { pokedexClient } from './pokedexClient'
 
@@ -51,9 +52,12 @@ export default function PokedexPage({ client = pokedexClient }) {
 
   return (
     <div className="pokedex-page">
-      <Suspense fallback={null}>
-        <BalatroBackground color1="#1676c4" color2="#dd4b9a" color3="#704fc4" />
-      </Suspense>
+      {typeof document !== 'undefined' && createPortal(
+        <Suspense fallback={null}>
+          <BalatroBackground color1="#1676c4" color2="#dd4b9a" color3="#704fc4" />
+        </Suspense>,
+        document.body,
+      )}
       <header className="page-header pokedex-header">
         <div><span>Sinnoh · BDSP</span><h1>Pokédex</h1><p>Marca los Pokémon que ya has capturado.</p></div>
         <div className="pokedex-progress" aria-label={`${capturedCount} de ${entries.length} capturados`}>
@@ -189,10 +193,11 @@ function typeBackground(types = []) {
 function getBalatroColors(types = []) {
   const first = BALATRO_TYPE_COLORS[types[0]] ?? '#91a2b4'
   const second = BALATRO_TYPE_COLORS[types[1]] ?? first
+  const isMonotype = !types[1]
   return {
-    color1: first,
+    color1: isMonotype ? adjustColor(first, -.2) : first,
     color2: second,
-    color3: mixWithWhite(mixColors(first, second), .06),
+    color3: isMonotype ? adjustColor(first, .24) : mixWithWhite(mixColors(first, second), .06),
   }
 }
 
@@ -212,6 +217,11 @@ function mixColors(first, second) {
     (Number.parseInt(first.slice(start, start + 2), 16) + Number.parseInt(second.slice(start, start + 2), 16)) / 2,
   ))
   return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`
+}
+
+function adjustColor(hex, amount) {
+  const channels = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16))
+  return `#${channels.map((channel) => Math.round(channel + (amount < 0 ? channel : 255 - channel) * amount).toString(16).padStart(2, '0')).join('')}`
 }
 
 function uniqueLocations(locations) {
