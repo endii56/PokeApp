@@ -6,6 +6,12 @@ export default function AuthControls({ api = authClient }) {
   const [dialogMode, setDialogMode] = useState('')
 
   useEffect(() => {
+    const openLogin = () => setDialogMode('login')
+    window.addEventListener('pokeapp:open-auth', openLogin)
+    return () => window.removeEventListener('pokeapp:open-auth', openLogin)
+  }, [])
+
+  useEffect(() => {
     let active = true
     api.getSession()
       .then(({ user }) => active && setAuth({ status: 'ready', user }))

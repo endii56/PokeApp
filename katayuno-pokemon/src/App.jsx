@@ -2,6 +2,7 @@
 import './App.css'
 import AppLayout from './AppNavigation'
 import AuthControls from './AuthControls'
+import PokedexPage from './PokedexPage'
 import { translate } from './i18n'
 import {
   addLimitedItem,
@@ -248,6 +249,14 @@ function App({ api = pokeApi, initialPath }) {
           speedCatalog={speedCatalog}
           speedState={speedState}
         />
+      </AppLayout>
+    )
+  }
+
+  if (normalizedPath === '/pokedex') {
+    return (
+      <AppLayout actions={headerActions} language={language} navigate={navigate} path={normalizedPath}>
+        <PokedexPage />
       </AppLayout>
     )
   }
@@ -1930,10 +1939,10 @@ function BackLink({ navigate }) {
   return (
     <a
       className="back-link"
-      href="#/pokedex"
+      href="#/"
       onClick={(event) => {
         event.preventDefault()
-        navigate('/pokedex')
+        navigate('/')
       }}
     >
       Volver al listado
@@ -2097,7 +2106,7 @@ function toPokemonIdentifier(name) {
 }
 
 function normalizeAppPath(path) {
-  if (path === '/' || path === '/pokedex') return '/pokedex'
+  if (path === '/') return '/'
   if (path.startsWith('/types/')) return path.replace('/types/', '/type/')
   return path
 }

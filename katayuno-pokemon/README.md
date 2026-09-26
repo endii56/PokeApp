@@ -21,7 +21,9 @@ En otra terminal:
 npm run dev
 ```
 
-Vite mostrará la dirección local de la aplicación. La navegación usa rutas hash, por lo que enlaces como `#/search` y `#/team` funcionan también en un hosting estático.
+Vite mostrará la dirección local de la aplicación. La navegación usa rutas hash, por lo que enlaces como `#/pokedex`, `#/search` y `#/team` funcionan también en un hosting estático.
+
+La sección `#/pokedex` incluye las Pokédex de Sinnoh y Nacional de Diamante Brillante/Perla Reluciente. El catálogo es un snapshot estático para no consumir recursos de PostgreSQL ni realizar cientos de peticiones en producción; solo el progreso de usuarios autenticados se guarda en la base de datos. Puede regenerarse con `npm.cmd run refresh:bdsp-catalog`.
 
 Antes del primer arranque, copia `.env.example` como `.env` y sustituye todos los marcadores por secretos aleatorios. `.env` está ignorado por Git. PostgreSQL se publica solo en `127.0.0.1:5433` y conserva sus datos en un volumen Docker independiente.
 

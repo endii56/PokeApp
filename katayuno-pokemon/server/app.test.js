@@ -99,11 +99,47 @@ describe('authentication API', () => {
     })
     expect(foreign.statusCode).toBe(403)
   })
+
+  it('stores captured Pokemon only for the authenticated user', async () => {
+    const registration = await app.inject({
+      method: 'POST', url: '/api/auth/register',
+      payload: { email: 'dawn@example.com', name: 'Dawn', password: 'secure-pokedex-password' },
+    })
+    const cookie = registration.headers['set-cookie'].split(';')[0]
+
+    expect((await app.inject({ method: 'GET', url: '/api/pokedex/progress' })).statusCode).toBe(401)
+    expect((await app.inject({
+      method: 'PUT', url: '/api/pokedex/progress/405', headers: { cookie }, payload: { captured: true },
+    })).json()).toEqual({ captured: true, pokemonId: 405 })
+    expect((await app.inject({ method: 'GET', url: '/api/pokedex/progress', headers: { cookie } })).json())
+      .toEqual({ captured: [405] })
+    await app.inject({
+      method: 'PUT', url: '/api/pokedex/progress/405', headers: { cookie }, payload: { captured: false },
+    })
+    expect((await app.inject({ method: 'GET', url: '/api/pokedex/progress', headers: { cookie } })).json())
+      .toEqual({ captured: [] })
+  })
+
+  it('rejects invalid Pokedex identifiers and foreign writes', async () => {
+    const registration = await app.inject({
+      method: 'POST', url: '/api/auth/register',
+      payload: { email: 'lucas@example.com', name: 'Lucas', password: 'secure-pokedex-password' },
+    })
+    const cookie = registration.headers['set-cookie'].split(';')[0]
+    expect((await app.inject({
+      method: 'PUT', url: '/api/pokedex/progress/494', headers: { cookie }, payload: { captured: true },
+    })).statusCode).toBe(400)
+    expect((await app.inject({
+      method: 'PUT', url: '/api/pokedex/progress/1',
+      headers: { cookie, origin: 'https://attacker.example' }, payload: { captured: true },
+    })).statusCode).toBe(403)
+  })
 })
 
 function createMemoryRepository() {
   const users = new Map()
   const sessions = new Map()
+  const capturedByUser = new Map()
   let nextId = 1
 
   return {
@@ -126,6 +162,15 @@ function createMemoryRepository() {
     },
     async deleteSession(tokenHash) {
       sessions.delete(tokenHash)
+    },
+    async listCapturedPokemon(userId) {
+      return [...(capturedByUser.get(userId) ?? new Set())].sort((a, b) => a - b)
+    },
+    async setPokemonCaptured({ captured, pokemonId, userId }) {
+      const entries = capturedByUser.get(userId) ?? new Set()
+      if (captured) entries.add(pokemonId)
+      else entries.delete(pokemonId)
+      capturedByUser.set(userId, entries)
     },
   }
 }

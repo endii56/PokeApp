@@ -1,5 +1,6 @@
 const NAV_ITEMS = [
-  { labels: { en: 'Home', es: 'Inicio' }, path: '/pokedex', sections: { en: 'Daily', es: 'Diario' } },
+  { labels: { en: 'Home', es: 'Inicio' }, path: '/', sections: { en: 'Daily', es: 'Diario' } },
+  { labels: { en: 'Pokedex', es: 'Pokédex' }, path: '/pokedex', sections: { en: 'BDSP', es: 'BDSP' } },
   { labels: { en: 'Search', es: 'Buscar' }, path: '/search', sections: { en: 'All regions', es: 'Todas las regiones' } },
   { labels: { en: 'Favorites', es: 'Favoritos' }, path: '/favorites', sections: { en: 'Collection', es: 'Mi colección' } },
   { labels: { en: 'Team', es: 'Equipo' }, path: '/team', sections: { en: 'Collection', es: 'Mi colección' } },
@@ -22,10 +23,10 @@ function AppNav({ actions, language, navigate, path }) {
     <nav className="app-nav" aria-label="Navegación principal">
       <a
         className="brand-mark"
-        href="#/pokedex"
+        href="#/"
         onClick={(event) => {
           event.preventDefault()
-          navigate('/pokedex')
+          navigate('/')
         }}
       >
         <span className="brand-ball" aria-hidden="true" />
@@ -53,8 +54,8 @@ function AppNav({ actions, language, navigate, path }) {
 }
 
 function isActiveNavPath(currentPath, navPath) {
-  if (navPath === '/pokedex') {
-    return currentPath === '/pokedex' || currentPath.startsWith('/pokemon/') || currentPath.startsWith('/type/')
+  if (navPath === '/') {
+    return currentPath === '/' || currentPath.startsWith('/pokemon/') || currentPath.startsWith('/type/')
   }
   return currentPath === navPath
 }

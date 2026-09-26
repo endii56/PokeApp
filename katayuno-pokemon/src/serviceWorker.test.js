@@ -10,6 +10,7 @@ describe('service worker strategies', () => {
 
   it('distinguishes PokeAPI requests from navigation and assets', () => {
     expect(getRequestKind(new Request('https://example.test/api/auth/me'))).toBe('private-api')
+    expect(getRequestKind(new Request('https://example.test/api/pokedex/progress'))).toBe('private-api')
     expect(getRequestKind(new Request('https://pokeapi.co/api/v2/pokemon/1'))).toBe('api')
     expect(getRequestKind(new Request('https://example.test/image.png'))).toBe('asset')
     expect(getRequestKind({ mode: 'navigate', url: 'https://example.test/search' })).toBe('navigation')

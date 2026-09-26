@@ -1756,6 +1756,84 @@ button:focus-visible {
   min-height: 46px;
 }
 
+/* BDSP Pokédex */
+.pokedex-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.pokedex-progress {
+  display: grid;
+  min-width: 180px;
+}
+
+.pokedex-progress strong { font-size: 1.55rem; }
+.pokedex-progress span { color: var(--muted, #64748b); font-size: .82rem; }
+.pokedex-progress progress { accent-color: #e63946; margin-top: .55rem; width: 100%; }
+
+.pokedex-toolbar {
+  align-items: end;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #dbe2ea);
+  border-radius: 18px;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto minmax(170px, .8fr) minmax(220px, 1.4fr) minmax(160px, .8fr);
+  margin: 0 0 1rem;
+  padding: 1rem;
+}
+
+.pokedex-toolbar label { color: var(--muted, #64748b); display: grid; font-size: .78rem; font-weight: 700; gap: .35rem; }
+.pokedex-toolbar input, .pokedex-toolbar select {
+  background: var(--surface, #fff); border: 1px solid var(--border, #cbd5e1); border-radius: 10px;
+  color: inherit; min-height: 42px; padding: .55rem .7rem;
+}
+
+.segmented-control { align-self: end; display: flex; }
+.segmented-control button { border-radius: 0; min-height: 42px; }
+.segmented-control button:first-child { border-radius: 10px 0 0 10px; }
+.segmented-control button:last-child { border-radius: 0 10px 10px 0; }
+.segmented-control button[aria-pressed='true'] { background: #e63946; color: #fff; }
+
+.pokedex-notice, .pokedex-empty { background: var(--surface, #fff); border-radius: 12px; padding: .8rem 1rem; }
+.pokedex-notice.error { color: #b42318; }
+.pokedex-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding-bottom: 2rem; }
+.dex-entry { background: var(--surface, #fff); border: 1px solid var(--border, #dbe2ea); border-radius: 14px; display: grid; overflow: hidden; }
+.dex-entry.is-captured { border-color: #2f9e6f; box-shadow: inset 4px 0 #2f9e6f; }
+.dex-entry-detail { align-items: center; background: transparent; border: 0; color: inherit; display: grid; gap: .35rem; grid-template-columns: auto 72px 1fr; min-height: 88px; padding: .45rem .65rem; text-align: left; }
+.dex-entry-detail:hover, .dex-entry-detail:focus-visible { background: color-mix(in srgb, #e63946 8%, transparent); }
+.dex-entry-detail img { image-rendering: pixelated; }
+.dex-number { color: var(--muted, #64748b); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.dex-name { font-weight: 800; }
+.dex-exclusive { background: #fff1c2; border-radius: 999px; color: #744b00; font-size: .68rem; grid-column: 3; justify-self: start; padding: .18rem .45rem; }
+.capture-toggle { border: 0; border-top: 1px solid var(--border, #dbe2ea); border-radius: 0; min-height: 38px; }
+.capture-toggle[aria-pressed='true'] { background: #dff7eb; color: #176b49; }
+
+.pokedex-modal { max-width: 680px; }
+.version-banner { background: #fff1c2; border-radius: 10px; color: #744b00; font-weight: 800; padding: .75rem; }
+.version-banner.shared { background: #dff7eb; color: #176b49; }
+.pokedex-modal-heading { align-items: center; display: flex; gap: 1rem; }
+.pokedex-modal-heading img { image-rendering: pixelated; }
+.pokedex-modal-heading h2 { margin: .2rem 0; }
+.exclusive-warning { color: #b42318; font-weight: 800; }
+.pokedex-evolution { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; }
+.evolution-step { align-items: center; display: flex; gap: .35rem; }
+.evolution-condition { color: var(--muted, #64748b); font-size: .78rem; }
+
+@media (max-width: 820px) {
+  .pokedex-toolbar { grid-template-columns: 1fr 1fr; }
+  .segmented-control, .segmented-control button { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .pokedex-header { align-items: stretch; flex-direction: column; gap: 1rem; }
+  .pokedex-toolbar { grid-template-columns: 1fr; }
+  .pokedex-grid { grid-template-columns: 1fr; }
+  .pokedex-evolution { align-items: flex-start; flex-direction: column; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -6,8 +6,8 @@ export function getRequestKind(request) {
   if (request.mode === 'navigate') return 'navigation'
 
   const url = new URL(request.url)
-  if (url.pathname.startsWith('/api/auth/')) return 'private-api'
   if (url.hostname === 'pokeapi.co') return 'api'
+  if (url.pathname.startsWith('/api/')) return 'private-api'
   return 'asset'
 }
 

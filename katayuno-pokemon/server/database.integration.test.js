@@ -39,4 +39,13 @@ describe.runIf(Boolean(databaseUrl))('PostgreSQL authentication repository', () 
     await repository.deleteSession('a'.repeat(64))
     expect(await repository.findUserBySession('a'.repeat(64))).toBeNull()
   })
+
+  it('persists idempotent Pokedex progress', async () => {
+    const credentials = await repository.findCredentialsByEmail(email)
+    await repository.setPokemonCaptured({ captured: true, pokemonId: 405, userId: credentials.id })
+    await repository.setPokemonCaptured({ captured: true, pokemonId: 405, userId: credentials.id })
+    expect(await repository.listCapturedPokemon(credentials.id)).toContain(405)
+    await repository.setPokemonCaptured({ captured: false, pokemonId: 405, userId: credentials.id })
+    expect(await repository.listCapturedPokemon(credentials.id)).not.toContain(405)
+  })
 })

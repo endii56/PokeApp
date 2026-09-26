@@ -25,6 +25,7 @@ const loginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(128),
 }).strict()
+const progressSchema = z.object({ captured: z.boolean() }).strict()
 const DUMMY_PASSWORD_HASH = '$argon2id$v=19$m=19456,t=2,p=1$MTIzNDU2Nzg5MDEyMzQ1Ng$CvX8RmpHDwN92POvHQs5Ll/TCWz8QEhOMeKAPNbTuWA'
 
 export async function buildServer({ config, repository, logger = false }) {
@@ -50,7 +51,7 @@ export async function buildServer({ config, repository, logger = false }) {
   app.get('/health', async () => ({ status: 'ok' }))
 
   app.addHook('onRequest', async (request, reply) => {
-    if (!request.url.startsWith('/api/auth/')) return
+    if (!request.url.startsWith('/api/')) return
     reply.header('Cache-Control', 'no-store')
 
     if (request.method !== 'GET') {
@@ -125,12 +126,44 @@ export async function buildServer({ config, repository, logger = false }) {
     return reply.code(204).send()
   })
 
+  app.get('/api/pokedex/progress', async (request, reply) => {
+    const user = await authenticate(request, reply, repository, config)
+    if (!user) return
+    return { captured: await repository.listCapturedPokemon(user.id) }
+  })
+
+  app.put('/api/pokedex/progress/:pokemonId', async (request, reply) => {
+    const user = await authenticate(request, reply, repository, config)
+    if (!user) return
+    const pokemonId = Number(request.params.pokemonId)
+    const parsed = progressSchema.safeParse(request.body)
+    if (!Number.isInteger(pokemonId) || pokemonId < 1 || pokemonId > 493 || !parsed.success) {
+      return reply.code(400).send({ message: 'Estado de Pokédex no válido.' })
+    }
+    await repository.setPokemonCaptured({ captured: parsed.data.captured, pokemonId, userId: user.id })
+    return { captured: parsed.data.captured, pokemonId }
+  })
+
   app.setErrorHandler((error, request, reply) => {
     request.log.error({ err: error }, 'Unhandled request error')
     reply.code(500).send({ message: 'No hemos podido completar la operación.' })
   })
 
   return app
+}
+
+async function authenticate(request, reply, repository, config) {
+  const token = request.cookies[COOKIE_NAME]
+  if (!token) {
+    reply.code(401).send({ message: 'Inicia sesión para guardar tu progreso.' })
+    return null
+  }
+  const user = await repository.findUserBySession(hashSessionToken(token, config.sessionSecret))
+  if (!user) {
+    reply.code(401).send({ message: 'Tu sesión ha caducado. Vuelve a iniciar sesión.' })
+    return null
+  }
+  return user
 }
 
 async function startSession({ config, cookieOptions, reply, repository, user }) {

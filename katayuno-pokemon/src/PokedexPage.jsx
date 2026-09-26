@@ -1,0 +1,169 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BDSP_CATALOG, filterDexEntries, flattenEvolutionChain, getDexEntries } from './bdspPokedex'
+import { pokedexClient } from './pokedexClient'
+
+const VERSION_KEY = 'pokeapp:bdsp-version'
+
+export default function PokedexPage({ client = pokedexClient }) {
+  const [dex, setDex] = useState('regional')
+  const [version, setVersion] = useState(() => localStorage.getItem(VERSION_KEY) || 'brilliant-diamond')
+  const [filter, setFilter] = useState('all')
+  const [query, setQuery] = useState('')
+  const [captured, setCaptured] = useState(new Set())
+  const [progressState, setProgressState] = useState('loading')
+  const [message, setMessage] = useState('')
+  const [selected, setSelected] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    client.getProgress().then((result) => {
+      if (!active) return
+      setCaptured(new Set(result.captured ?? []))
+      setProgressState(result.captured ? 'authenticated' : 'anonymous')
+    }).catch(() => active && setProgressState('error'))
+    return () => { active = false }
+  }, [client])
+
+  const entries = getDexEntries(dex)
+  const visibleEntries = useMemo(
+    () => filterDexEntries(entries, { captured, filter, query, version }),
+    [captured, entries, filter, query, version],
+  )
+  const capturedCount = entries.filter((entry) => captured.has(entry.id)).length
+
+  async function toggleCaptured(entry) {
+    if (progressState !== 'authenticated') {
+      setMessage('Inicia sesión para guardar los Pokémon capturados.')
+      window.dispatchEvent(new CustomEvent('pokeapp:open-auth'))
+      return
+    }
+    const nextValue = !captured.has(entry.id)
+    setCaptured((current) => toggleSet(current, entry.id, nextValue))
+    setMessage('')
+    try {
+      await client.setCaptured(entry.id, nextValue)
+    } catch (error) {
+      setCaptured((current) => toggleSet(current, entry.id, !nextValue))
+      setMessage(error.message)
+    }
+  }
+
+  return (
+    <>
+      <header className="page-header pokedex-header">
+        <div><span>Sinnoh · BDSP</span><h1>Pokédex</h1><p>Marca los Pokémon que ya has capturado.</p></div>
+        <div className="pokedex-progress" aria-label={`${capturedCount} de ${entries.length} capturados`}>
+          <strong>{capturedCount}/{entries.length}</strong><span>capturados</span>
+          <progress max={entries.length} value={capturedCount} />
+        </div>
+      </header>
+
+      <section className="pokedex-toolbar" aria-label="Controles de la Pokédex">
+        <div className="segmented-control">
+          <button aria-pressed={dex === 'regional'} onClick={() => setDex('regional')} type="button">Sinnoh</button>
+          <button aria-pressed={dex === 'national'} onClick={() => setDex('national')} type="button">Nacional</button>
+        </div>
+        <label>Edición
+          <select value={version} onChange={(event) => { setVersion(event.target.value); localStorage.setItem(VERSION_KEY, event.target.value) }}>
+            <option value="brilliant-diamond">Diamante Brillante</option>
+            <option value="shining-pearl">Perla Reluciente</option>
+          </select>
+        </label>
+        <label className="pokedex-search">Buscar
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Nombre o número" type="search" />
+        </label>
+        <label>Mostrar
+          <select value={filter} onChange={(event) => setFilter(event.target.value)}>
+            <option value="all">Todos</option><option value="captured">Capturados</option>
+            <option value="missing">Pendientes</option><option value="exclusive">Exclusivos de mi edición</option>
+          </select>
+        </label>
+      </section>
+
+      {progressState === 'loading' && <p className="pokedex-notice">Cargando tu progreso…</p>}
+      {progressState === 'anonymous' && <p className="pokedex-notice">Puedes consultar la Pokédex. Inicia sesión para guardar capturas.</p>}
+      {progressState === 'error' && <p className="pokedex-notice error" role="alert">No hemos podido cargar tu progreso.</p>}
+      {message && <p className="pokedex-notice error" role="alert">{message}</p>}
+
+      {visibleEntries.length ? (
+        <section className="pokedex-grid" aria-label={`Pokédex ${dex === 'regional' ? 'de Sinnoh' : 'Nacional'}`}>
+          {visibleEntries.map((entry) => (
+            <article className={`dex-entry ${captured.has(entry.id) ? 'is-captured' : ''}`} key={entry.id}>
+              <button className="dex-entry-detail" onClick={() => setSelected(entry)} type="button">
+                <span className="dex-number">#{String(dex === 'regional' ? entry.regionalNumber : entry.id).padStart(3, '0')}</span>
+                <img alt="" loading="lazy" src={entry.sprite} width="72" height="72" />
+                <span className="dex-name">{entry.name}</span>
+                {entry.exclusiveTo && <span className="dex-exclusive">Exclusivo</span>}
+              </button>
+              <button
+                aria-label={`${captured.has(entry.id) ? 'Desmarcar' : 'Marcar'} ${entry.name} como capturado`}
+                aria-pressed={captured.has(entry.id)} className="capture-toggle"
+                onClick={() => toggleCaptured(entry)} type="button"
+              >{captured.has(entry.id) ? '✓ Capturado' : 'Capturar'}</button>
+            </article>
+          ))}
+        </section>
+      ) : <p className="pokedex-empty">No hay Pokémon que coincidan con estos filtros.</p>}
+
+      {selected && <PokedexModal client={client} entry={selected} onClose={() => setSelected(null)} version={version} />}
+    </>
+  )
+}
+
+function PokedexModal({ client, entry, onClose, version }) {
+  const dialogRef = useRef(null)
+  const [evolution, setEvolution] = useState({ entries: [], status: 'loading' })
+  useEffect(() => {
+    const previousFocus = document.activeElement
+    dialogRef.current?.focus()
+    const onKeyDown = (event) => event.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKeyDown)
+    let active = true
+    client.getEvolution(entry.slug)
+      .then((chain) => active && setEvolution({ entries: flattenEvolutionChain(chain), status: 'success' }))
+      .catch(() => active && setEvolution({ entries: [], status: 'error' }))
+    return () => { active = false; window.removeEventListener('keydown', onKeyDown); previousFocus?.focus?.() }
+  }, [client, entry.slug, onClose])
+
+  const exclusiveLabel = entry.exclusiveTo === 'brilliant-diamond' ? 'Diamante Brillante' : 'Perla Reluciente'
+  const unavailable = entry.exclusiveTo && entry.exclusiveTo !== version
+  return (
+    <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()} role="presentation">
+      <section aria-labelledby="pokedex-modal-title" aria-modal="true" className="pokemon-modal pokedex-modal" ref={dialogRef} role="dialog" tabIndex="-1">
+        <button aria-label="Cerrar detalle" className="modal-close" onClick={onClose} type="button">Cerrar</button>
+        {entry.exclusiveTo
+          ? <p className="version-banner">Exclusivo de Pokémon {exclusiveLabel}</p>
+          : <p className="version-banner shared">Disponible en ambas ediciones</p>}
+        <div className="pokedex-modal-heading">
+          <img alt={`Sprite de ${entry.name}`} src={entry.sprite} width="120" height="120" />
+          <div><span>Pokédex Nacional #{String(entry.id).padStart(3, '0')}</span><h2 id="pokedex-modal-title">{entry.name}</h2></div>
+        </div>
+        <section><h3>Cómo conseguirlo</h3>
+          {unavailable && <p className="exclusive-warning">Necesita intercambio con Pokémon {exclusiveLabel}.</p>}
+          <p>{entry.acquisition}</p>{entry.notes && <p className="muted">{entry.notes}</p>}
+        </section>
+        <section><h3>Línea evolutiva</h3>
+          {evolution.status === 'loading' && <p className="muted">Cargando evoluciones…</p>}
+          {evolution.status === 'error' && <p className="muted">No hemos podido cargar la evolución.</p>}
+          {evolution.status === 'success' && <EvolutionSteps entries={evolution.entries} />}
+        </section>
+      </section>
+    </div>
+  )
+}
+
+function EvolutionSteps({ entries }) {
+  return <div className="pokedex-evolution">{entries.map((item) => {
+    const pokemon = BDSP_CATALOG.find((entry) => entry.slug === item.name)
+    return <div className="evolution-step" key={`${item.from}-${item.name}`}>
+      {item.condition && <span className="evolution-condition">{item.condition} →</span>}
+      <img alt="" src={pokemon?.sprite} width="56" height="56" /><strong>{pokemon?.name ?? item.name}</strong>
+    </div>
+  })}</div>
+}
+
+function toggleSet(current, value, included) {
+  const next = new Set(current)
+  if (included) next.add(value); else next.delete(value)
+  return next
+}

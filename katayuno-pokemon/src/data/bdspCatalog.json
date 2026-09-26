@@ -1,0 +1,4443 @@
+{
+  "catalog": [
+    {
+      "id": 1,
+      "name": "Bulbasaur",
+      "slug": "bulbasaur",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "name": "Ivysaur",
+      "slug": "ivysaur",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bulbasaur",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "name": "Venusaur",
+      "slug": "venusaur",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Ivysaur",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "name": "Charmander",
+      "slug": "charmander",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "name": "Charmeleon",
+      "slug": "charmeleon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Charmander",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "name": "Charizard",
+      "slug": "charizard",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Charmeleon",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "name": "Squirtle",
+      "slug": "squirtle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "name": "Wartortle",
+      "slug": "wartortle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Squirtle",
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "name": "Blastoise",
+      "slug": "blastoise",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wartortle",
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "name": "Caterpie",
+      "slug": "caterpie",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "name": "Metapod",
+      "slug": "metapod",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Caterpie",
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "name": "Butterfree",
+      "slug": "butterfree",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Metapod",
+      "notes": ""
+    },
+    {
+      "id": 13,
+      "name": "Weedle",
+      "slug": "weedle",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 14,
+      "name": "Kakuna",
+      "slug": "kakuna",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Weedle",
+      "notes": ""
+    },
+    {
+      "id": 15,
+      "name": "Beedrill",
+      "slug": "beedrill",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Kakuna",
+      "notes": ""
+    },
+    {
+      "id": 16,
+      "name": "Pidgey",
+      "slug": "pidgey",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229",
+      "notes": "Pidgey can only be found during a Swarm."
+    },
+    {
+      "id": 17,
+      "name": "Pidgeotto",
+      "slug": "pidgeotto",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Pidgey",
+      "notes": ""
+    },
+    {
+      "id": 18,
+      "name": "Pidgeot",
+      "slug": "pidgeot",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Pidgeotto",
+      "notes": ""
+    },
+    {
+      "id": 19,
+      "name": "Rattata",
+      "slug": "rattata",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 225 and 226 Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 20,
+      "name": "Raticate",
+      "slug": "raticate",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Rattata",
+      "notes": ""
+    },
+    {
+      "id": 21,
+      "name": "Spearow",
+      "slug": "spearow",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 225 and 226 Gran Subsuelo: Spacious Cave",
+      "notes": ""
+    },
+    {
+      "id": 22,
+      "name": "Fearow",
+      "slug": "fearow",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Spearow",
+      "notes": ""
+    },
+    {
+      "id": 23,
+      "name": "Ekans",
+      "slug": "ekans",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 24,
+      "name": "Arbok",
+      "slug": "arbok",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Ekans",
+      "notes": ""
+    },
+    {
+      "id": 25,
+      "name": "Pikachu",
+      "slug": "pikachu",
+      "regionalNumber": 104,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Pichu",
+      "notes": ""
+    },
+    {
+      "id": 26,
+      "name": "Raichu",
+      "slug": "raichu",
+      "regionalNumber": 105,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Pikachu",
+      "notes": ""
+    },
+    {
+      "id": 27,
+      "name": "Sandshrew",
+      "slug": "sandshrew",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Rocky Cave, Sandsear Cave, Big Bluff Cavern",
+      "notes": ""
+    },
+    {
+      "id": 28,
+      "name": "Sandslash",
+      "slug": "sandslash",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Sandshrew",
+      "notes": ""
+    },
+    {
+      "id": 29,
+      "name": "Nidoran♀",
+      "slug": "nidoran-f",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 201 Gran Subsuelo: Grassland Cave, Swampy Cave, Dazzling Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Stargleam Cavern, Bogsunk Cavern",
+      "notes": "Nidoran♀ can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 30,
+      "name": "Nidorina",
+      "slug": "nidorina",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nidoran♀",
+      "notes": "Nidorina can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 31,
+      "name": "Nidoqueen",
+      "slug": "nidoqueen",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nidorina",
+      "notes": ""
+    },
+    {
+      "id": 32,
+      "name": "Nidoran♂",
+      "slug": "nidoran-m",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 201 Gran Subsuelo: Grassland Cave, Swampy Cave, Dazzling Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Stargleam Cavern, Bogsunk Cavern",
+      "notes": "Nidoran♀ can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 33,
+      "name": "Nidorino",
+      "slug": "nidorino",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nidoran♂",
+      "notes": "Nidorino can only be found outside othe Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 34,
+      "name": "Nidoking",
+      "slug": "nidoking",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nidorino",
+      "notes": ""
+    },
+    {
+      "id": 35,
+      "name": "Clefairy",
+      "slug": "clefairy",
+      "regionalNumber": 100,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cleffa",
+      "notes": "Clefairy can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 36,
+      "name": "Clefable",
+      "slug": "clefable",
+      "regionalNumber": 101,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Clefairy",
+      "notes": ""
+    },
+    {
+      "id": 37,
+      "name": "Vulpix",
+      "slug": "vulpix",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 38,
+      "name": "Ninetales",
+      "slug": "ninetales",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Vulpix",
+      "notes": ""
+    },
+    {
+      "id": 39,
+      "name": "Jigglypuff",
+      "slug": "jigglypuff",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Igglybuff",
+      "notes": "Jigglypuff can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 40,
+      "name": "Wigglytuff",
+      "slug": "wigglytuff",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Jigglypuff",
+      "notes": ""
+    },
+    {
+      "id": 41,
+      "name": "Zubat",
+      "slug": "zubat",
+      "regionalNumber": 28,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 203, 204, 206, 207, 208, 209, 211, 216, and 217, Oreburgh Gate, Oreburgh Mine, Ravaged Path, Mt. Coronet 1F south and 1F north (toward Route 211), Wayward Cave, Lost Tower, Iron Island 1F, Acuity Lakefront Surf: Oreburgh Gate B1F, Ravaged Path, Mt. Coronet B1F, 1F south, and 4F Gran Subsuelo: Spacious Cave, Grassland Cave, Swampy Cave, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 42,
+      "name": "Golbat",
+      "slug": "golbat",
+      "regionalNumber": 29,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Zubat",
+      "notes": ""
+    },
+    {
+      "id": 43,
+      "name": "Oddish",
+      "slug": "oddish",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 229 and 230 Gran Subsuelo: Spacious Cave, Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 44,
+      "name": "Gloom",
+      "slug": "gloom",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Oddish",
+      "notes": ""
+    },
+    {
+      "id": 45,
+      "name": "Vileplume",
+      "slug": "vileplume",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gloom",
+      "notes": ""
+    },
+    {
+      "id": 46,
+      "name": "Paras",
+      "slug": "paras",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh Gran Subsuelo: Grassland Cave, Swampy Cave, Sunlit Cavern, Bogsunk Cavern",
+      "notes": "Paras can only be found in the Great Marsh as a special encounter after obtaining the National Dex."
+    },
+    {
+      "id": 47,
+      "name": "Parasect",
+      "slug": "parasect",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Paras",
+      "notes": ""
+    },
+    {
+      "id": 48,
+      "name": "Venonat",
+      "slug": "venonat",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Spacious Cave, Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": "Venonat can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 49,
+      "name": "Venomoth",
+      "slug": "venomoth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Venonat",
+      "notes": "Venomoth can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 50,
+      "name": "Diglett",
+      "slug": "diglett",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 228",
+      "notes": ""
+    },
+    {
+      "id": 51,
+      "name": "Dugtrio",
+      "slug": "dugtrio",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Diglett",
+      "notes": ""
+    },
+    {
+      "id": 52,
+      "name": "Meowth",
+      "slug": "meowth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Meowth can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 53,
+      "name": "Persian",
+      "slug": "persian",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Meowth",
+      "notes": ""
+    },
+    {
+      "id": 54,
+      "name": "Psyduck",
+      "slug": "psyduck",
+      "regionalNumber": 43,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 208 and 210 (northern half), Oreburgh Gate B1F, Ravaged Path, Lake Valor, Great Marsh areas 1, 2, 3, 4, and 6, Lake Acuity Surf: Twinleaf Town, Eterna City, Celestic Town, Routes 203, 204, 205 (eastern half), 208, 209, 210, 212 (northern half), and 214, Lake Verity, Oreburgh Gate B1F, Ravaged Path, Lake Valor, Great Marsh, Lake Acuity Gran Subsuelo: Spacious Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 55,
+      "name": "Golduck",
+      "slug": "golduck",
+      "regionalNumber": 44,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Psyduck",
+      "notes": "Golduck can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 56,
+      "name": "Mankey",
+      "slug": "mankey",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 225 and 226 Gran Subsuelo: Spacious Cave, Grassland Cave, Sunlit Cavern",
+      "notes": "Mankey can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 57,
+      "name": "Primeape",
+      "slug": "primeape",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Mankey",
+      "notes": "Primeape can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 58,
+      "name": "Growlithe",
+      "slug": "growlithe",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 59,
+      "name": "Arcanine",
+      "slug": "arcanine",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Growlithe",
+      "notes": ""
+    },
+    {
+      "id": 60,
+      "name": "Poliwag",
+      "slug": "poliwag",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Surf: Routes 227 and 228 Pesca (Good Rod): Route 225 Gran Subsuelo: Grassland Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 61,
+      "name": "Poliwhirl",
+      "slug": "poliwhirl",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Poliwag",
+      "notes": ""
+    },
+    {
+      "id": 62,
+      "name": "Poliwrath",
+      "slug": "poliwrath",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Poliwhirl",
+      "notes": ""
+    },
+    {
+      "id": 63,
+      "name": "Abra",
+      "slug": "abra",
+      "regionalNumber": 20,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 203 and 215 In-Game Trade: Oreburgh City",
+      "notes": "The in-game trade is for the player's Machop."
+    },
+    {
+      "id": 64,
+      "name": "Kadabra",
+      "slug": "kadabra",
+      "regionalNumber": 21,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Abra",
+      "notes": ""
+    },
+    {
+      "id": 65,
+      "name": "Alakazam",
+      "slug": "alakazam",
+      "regionalNumber": 22,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Kadabra",
+      "notes": "Kadabra evolves by trading."
+    },
+    {
+      "id": 66,
+      "name": "Machop",
+      "slug": "machop",
+      "regionalNumber": 40,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 207, 208, and 210 (northern half), Mt. Coronet 1F south and 1F north (toward Route 211) Gran Subsuelo: Spacious Cave, Grassland Cave, Whiteout Cave, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 67,
+      "name": "Machoke",
+      "slug": "machoke",
+      "regionalNumber": 41,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Machop",
+      "notes": ""
+    },
+    {
+      "id": 68,
+      "name": "Machamp",
+      "slug": "machamp",
+      "regionalNumber": 42,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Machoke",
+      "notes": "Machoke evolves by trading."
+    },
+    {
+      "id": 69,
+      "name": "Bellsprout",
+      "slug": "bellsprout",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 229 and 230 Gran Subsuelo: Grassland Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 70,
+      "name": "Weepinbell",
+      "slug": "weepinbell",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bellsprout",
+      "notes": ""
+    },
+    {
+      "id": 71,
+      "name": "Victreebel",
+      "slug": "victreebel",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Weepinbell",
+      "notes": ""
+    },
+    {
+      "id": 72,
+      "name": "Tentacool",
+      "slug": "tentacool",
+      "regionalNumber": 136,
+      "exclusiveTo": null,
+      "acquisition": "Surf: Pastoria City, Canalave City, Routes 205 (southern half), 213, 218, 219, 220, 221, and 222, Valley Windworks, Fuego Ironworks, Iron Island Gran Subsuelo: Fountainspring Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 73,
+      "name": "Tentacruel",
+      "slug": "tentacruel",
+      "regionalNumber": 137,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Tentacool",
+      "notes": ""
+    },
+    {
+      "id": 74,
+      "name": "Geodude",
+      "slug": "geodude",
+      "regionalNumber": 31,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 206, 207, 210 (southern half), 211 (western half), 214, and 215, Oreburgh Gate, Oreburgh Mine, Ravaged Path, Mt. Coronet 1F south and 1F north (toward Route 211), Wayward Cave, Maniac Tunnel, Valor Lakefront, Iron Island, Stark Mountain entrance and main cavern Gran Subsuelo: Spacious Cave, Rocky Cave, Volcanic Cave, Big Bluff Cavern, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 75,
+      "name": "Graveler",
+      "slug": "graveler",
+      "regionalNumber": 32,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Geodude",
+      "notes": ""
+    },
+    {
+      "id": 76,
+      "name": "Golem",
+      "slug": "golem",
+      "regionalNumber": 33,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Graveler",
+      "notes": "Graveler evolves by trading."
+    },
+    {
+      "id": 77,
+      "name": "Ponyta",
+      "slug": "ponyta",
+      "regionalNumber": 90,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 206, 210 (southern half), 211, 214, and 215 Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 78,
+      "name": "Rapidash",
+      "slug": "rapidash",
+      "regionalNumber": 91,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Ponyta",
+      "notes": ""
+    },
+    {
+      "id": 79,
+      "name": "Slowpoke",
+      "slug": "slowpoke",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Route 205 (eastern half) Gran Subsuelo: Spacious Cave, Grassland Cave, Fountainspring Cave, Dazzling Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Stargleam Cavern",
+      "notes": "Slowpoke can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 80,
+      "name": "Slowbro",
+      "slug": "slowbro",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Slowpoke",
+      "notes": ""
+    },
+    {
+      "id": 81,
+      "name": "Magnemite",
+      "slug": "magnemite",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Fuego Ironworks Gran Subsuelo: Spacious Cave, Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": "Magnemite can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 82,
+      "name": "Magneton",
+      "slug": "magneton",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Magnemite",
+      "notes": ""
+    },
+    {
+      "id": 83,
+      "name": "Farfetch’d",
+      "slug": "farfetchd",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 221 Gran Subsuelo: Spacious Cave, Grassland Cave, Fountainspring Cave, Sunlit Cavern",
+      "notes": "Farfetch'd can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 84,
+      "name": "Doduo",
+      "slug": "doduo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 201 Gran Subsuelo: Spacious Cave, Grassland Cave, Sunlit Cavern",
+      "notes": "Doduo can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 85,
+      "name": "Dodrio",
+      "slug": "dodrio",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Doduo",
+      "notes": ""
+    },
+    {
+      "id": 86,
+      "name": "Seel",
+      "slug": "seel",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Surf: Routes 226 and 230 Gran Subsuelo: Fountainspring Cave, Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 87,
+      "name": "Dewgong",
+      "slug": "dewgong",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Seel",
+      "notes": ""
+    },
+    {
+      "id": 88,
+      "name": "Grimer",
+      "slug": "grimer",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 212 (southern half) Gran Subsuelo: Swampy Cave, Dazzling Cave, Stargleam Cavern, Bogsunk Cavern",
+      "notes": "Grimer can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 89,
+      "name": "Muk",
+      "slug": "muk",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Grimer",
+      "notes": ""
+    },
+    {
+      "id": 90,
+      "name": "Shellder",
+      "slug": "shellder",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Route 205 (southern half), Valley Windworks, Fuego Ironworks Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 91,
+      "name": "Cloyster",
+      "slug": "cloyster",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Shellder",
+      "notes": ""
+    },
+    {
+      "id": 92,
+      "name": "Gastly",
+      "slug": "gastly",
+      "regionalNumber": 69,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 209, Old Chateau, Lost Tower Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 93,
+      "name": "Haunter",
+      "slug": "haunter",
+      "regionalNumber": 70,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gastly",
+      "notes": "The in-game trade is for the player's Medicham. Haunter will not evolve into Gengar due to its Everstone."
+    },
+    {
+      "id": 94,
+      "name": "Gengar",
+      "slug": "gengar",
+      "regionalNumber": 71,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Haunter",
+      "notes": "Haunter evolves by trading."
+    },
+    {
+      "id": 95,
+      "name": "Onix",
+      "slug": "onix",
+      "regionalNumber": 34,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Oreburgh Mine, Iron Island, Victory Road 1F, 2F, and 1F Back 1 and 3, Snowpoint Temple 1F, B1F, B2F, and B3F, Stark Mountain entrance and main cavern Gran Subsuelo: Rocky Cave, Volcanic Cave, Sandsear Cave, Big Bluff Cavern, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 96,
+      "name": "Drowzee",
+      "slug": "drowzee",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 215 Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": "Drowzee can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 97,
+      "name": "Hypno",
+      "slug": "hypno",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Drowzee",
+      "notes": ""
+    },
+    {
+      "id": 98,
+      "name": "Krabby",
+      "slug": "krabby",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 226 Gran Subsuelo: Spacious Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Krabby can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 99,
+      "name": "Kingler",
+      "slug": "kingler",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Krabby",
+      "notes": ""
+    },
+    {
+      "id": 100,
+      "name": "Voltorb",
+      "slug": "voltorb",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 218 Gran Subsuelo: Spacious Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Voltorb can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 101,
+      "name": "Electrode",
+      "slug": "electrode",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Voltorb",
+      "notes": ""
+    },
+    {
+      "id": 102,
+      "name": "Exeggcute",
+      "slug": "exeggcute",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Exeggcute can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 103,
+      "name": "Exeggutor",
+      "slug": "exeggutor",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Exeggcute",
+      "notes": ""
+    },
+    {
+      "id": 104,
+      "name": "Cubone",
+      "slug": "cubone",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 203 Gran Subsuelo: Rocky Cave, Dazzling Cave, Riverbank Cave, Still-Water Cavern, Big Bluff Cavern, Stargleam Cavern",
+      "notes": "Cubone can only be found outside of the Underground during a Swarm."
+    },
+    {
+      "id": 105,
+      "name": "Marowak",
+      "slug": "marowak",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cubone",
+      "notes": ""
+    },
+    {
+      "id": 106,
+      "name": "Hitmonlee",
+      "slug": "hitmonlee",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Tyrogue",
+      "notes": ""
+    },
+    {
+      "id": 107,
+      "name": "Hitmonchan",
+      "slug": "hitmonchan",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Tyrogue",
+      "notes": ""
+    },
+    {
+      "id": 108,
+      "name": "Lickitung",
+      "slug": "lickitung",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Lake Valor Gran Subsuelo: Spacious Cave, Fountainspring Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Bogsunk Cavern",
+      "notes": "Lickitung can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 109,
+      "name": "Koffing",
+      "slug": "koffing",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Weezing",
+      "notes": ""
+    },
+    {
+      "id": 110,
+      "name": "Weezing",
+      "slug": "weezing",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Koffing",
+      "notes": ""
+    },
+    {
+      "id": 111,
+      "name": "Rhyhorn",
+      "slug": "rhyhorn",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 227, Stark Mountain outside Gran Subsuelo: Spacious Cave, Rocky Cave, Sandsear Cave, Sunlit Cavern, Big Bluff Cavern, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 112,
+      "name": "Rhydon",
+      "slug": "rhydon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Rhyhorn",
+      "notes": ""
+    },
+    {
+      "id": 113,
+      "name": "Chansey",
+      "slug": "chansey",
+      "regionalNumber": 97,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Happiny",
+      "notes": "Chansey can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 114,
+      "name": "Tangela",
+      "slug": "tangela",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Swampy Cave, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 115,
+      "name": "Kangaskhan",
+      "slug": "kangaskhan",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Kangaskhan can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 116,
+      "name": "Horsea",
+      "slug": "horsea",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Good Rod): Route 226 Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 117,
+      "name": "Seadra",
+      "slug": "seadra",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Horsea",
+      "notes": ""
+    },
+    {
+      "id": 118,
+      "name": "Goldeen",
+      "slug": "goldeen",
+      "regionalNumber": 78,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Good Rod): Twinleaf Town, Resort Area, Routes 203, 204, 209, 212 (northern half), and 214, Lake Verity, Lake Valor, Lake Acuity, Sendoff Spring",
+      "notes": ""
+    },
+    {
+      "id": 119,
+      "name": "Seaking",
+      "slug": "seaking",
+      "regionalNumber": 79,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Goldeen",
+      "notes": ""
+    },
+    {
+      "id": 120,
+      "name": "Staryu",
+      "slug": "staryu",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Canalave City, Sunyshore City Gran Subsuelo: Fountainspring Cave, Icy Cave, Riverbank Cave, Still-Water Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 121,
+      "name": "Starmie",
+      "slug": "starmie",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Staryu",
+      "notes": ""
+    },
+    {
+      "id": 122,
+      "name": "Mr. Mime",
+      "slug": "mr-mime",
+      "regionalNumber": 95,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Mime Jr.",
+      "notes": ""
+    },
+    {
+      "id": 123,
+      "name": "Scyther",
+      "slug": "scyther",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Big Bluff Cavern",
+      "notes": ""
+    },
+    {
+      "id": 124,
+      "name": "Jynx",
+      "slug": "jynx",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Smoochum",
+      "notes": ""
+    },
+    {
+      "id": 125,
+      "name": "Electabuzz",
+      "slug": "electabuzz",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Elekid",
+      "notes": ""
+    },
+    {
+      "id": 126,
+      "name": "Magmar",
+      "slug": "magmar",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Magby",
+      "notes": ""
+    },
+    {
+      "id": 127,
+      "name": "Pinsir",
+      "slug": "pinsir",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Big Bluff Cavern",
+      "notes": ""
+    },
+    {
+      "id": 128,
+      "name": "Tauros",
+      "slug": "tauros",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 209 and 210 (southern half) Gran Subsuelo: Spacious Cave, Grassland Cave, Fountainspring Cave, Rocky Cave, Whiteout Cave, Icy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Big Bluff Cavern, Glacial Cavern",
+      "notes": "Tauros can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 129,
+      "name": "Magikarp",
+      "slug": "magikarp",
+      "regionalNumber": 23,
+      "exclusiveTo": null,
+      "acquisition": "In-Game Trade: Route 226 Pesca (Old & Good Rods): Twinleaf Town, Eterna City, Pastoria City, Celestic Town, Canalave City, Sunyshore City, Pokémon League, Resort Area, Routes 203, 204, 205, 208, 209, 210, 212, 213, 214, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, and 230, Lake Verity, Oreburgh Gate B1F, Ravaged Path, Valley Windworks, Fuego Ironworks, Mt. Coronet B1F, 1F south, and 4F, Lake Valor, Great Marsh, Iron Island, Lake Acuity, Victory Road B1F and 1F Back 2, Sendoff Spring",
+      "notes": "The in-game trade is for the player's Finneon."
+    },
+    {
+      "id": 130,
+      "name": "Gyarados",
+      "slug": "gyarados",
+      "regionalNumber": 24,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Magikarp",
+      "notes": ""
+    },
+    {
+      "id": 131,
+      "name": "Lapras",
+      "slug": "lapras",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Surf: Victory Road 1F Back 2",
+      "notes": ""
+    },
+    {
+      "id": 132,
+      "name": "Ditto",
+      "slug": "ditto",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 218 Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": "Ditto can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 133,
+      "name": "Eevee",
+      "slug": "eevee",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden Regalo: Hearthome City",
+      "notes": "Eevee can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 134,
+      "name": "Vaporeon",
+      "slug": "vaporeon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 135,
+      "name": "Jolteon",
+      "slug": "jolteon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 136,
+      "name": "Flareon",
+      "slug": "flareon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 137,
+      "name": "Porygon",
+      "slug": "porygon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Porygon can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 138,
+      "name": "Omanyte",
+      "slug": "omanyte",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Helix Fossil)",
+      "notes": ""
+    },
+    {
+      "id": 139,
+      "name": "Omastar",
+      "slug": "omastar",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Omanyte",
+      "notes": ""
+    },
+    {
+      "id": 140,
+      "name": "Kabuto",
+      "slug": "kabuto",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Dome Fossil)",
+      "notes": ""
+    },
+    {
+      "id": 141,
+      "name": "Kabutops",
+      "slug": "kabutops",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Kabuto",
+      "notes": ""
+    },
+    {
+      "id": 142,
+      "name": "Aerodactyl",
+      "slug": "aerodactyl",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Old Amber)",
+      "notes": ""
+    },
+    {
+      "id": 143,
+      "name": "Snorlax",
+      "slug": "snorlax",
+      "regionalNumber": 113,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Munchlax",
+      "notes": ""
+    },
+    {
+      "id": 144,
+      "name": "Articuno",
+      "slug": "articuno",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Encuentro fijo: Ramanas Park Kanto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Kanto Slate."
+    },
+    {
+      "id": 145,
+      "name": "Zapdos",
+      "slug": "zapdos",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Encuentro fijo: Ramanas Park Kanto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Kanto Slate."
+    },
+    {
+      "id": 146,
+      "name": "Moltres",
+      "slug": "moltres",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Encuentro fijo: Ramanas Park Kanto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Kanto Slate."
+    },
+    {
+      "id": 147,
+      "name": "Dratini",
+      "slug": "dratini",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Mt. Coronet 4F Gran Subsuelo: Fountainspring Cave",
+      "notes": ""
+    },
+    {
+      "id": 148,
+      "name": "Dragonair",
+      "slug": "dragonair",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Dratini",
+      "notes": ""
+    },
+    {
+      "id": 149,
+      "name": "Dragonite",
+      "slug": "dragonite",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Dragonair",
+      "notes": ""
+    },
+    {
+      "id": 150,
+      "name": "Mewtwo",
+      "slug": "mewtwo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Genome Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Genome Slate."
+    },
+    {
+      "id": 151,
+      "name": "Mew",
+      "slug": "mew",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 152,
+      "name": "Chikorita",
+      "slug": "chikorita",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 153,
+      "name": "Bayleef",
+      "slug": "bayleef",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Chikorita",
+      "notes": ""
+    },
+    {
+      "id": 154,
+      "name": "Meganium",
+      "slug": "meganium",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bayleef",
+      "notes": ""
+    },
+    {
+      "id": 155,
+      "name": "Cyndaquil",
+      "slug": "cyndaquil",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 156,
+      "name": "Quilava",
+      "slug": "quilava",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cyndaquil",
+      "notes": ""
+    },
+    {
+      "id": 157,
+      "name": "Typhlosion",
+      "slug": "typhlosion",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Quilava",
+      "notes": ""
+    },
+    {
+      "id": 158,
+      "name": "Totodile",
+      "slug": "totodile",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 159,
+      "name": "Croconaw",
+      "slug": "croconaw",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Totodile",
+      "notes": ""
+    },
+    {
+      "id": 160,
+      "name": "Feraligatr",
+      "slug": "feraligatr",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Croconaw",
+      "notes": ""
+    },
+    {
+      "id": 161,
+      "name": "Sentret",
+      "slug": "sentret",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 202 Gran Subsuelo: Spacious Cave, Rocky Cave, Volcanic Cave, Whiteout Cave, Big Bluff Cavern, Typhlo Cavern",
+      "notes": "Sentret can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 162,
+      "name": "Furret",
+      "slug": "furret",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Sentret",
+      "notes": ""
+    },
+    {
+      "id": 163,
+      "name": "Hoothoot",
+      "slug": "hoothoot",
+      "regionalNumber": 106,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 210 (northern half) and 211 (western half), Great Marsh Gran Subsuelo: Spacious Cave, Grassland Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 164,
+      "name": "Noctowl",
+      "slug": "noctowl",
+      "regionalNumber": 107,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Hoothoot",
+      "notes": ""
+    },
+    {
+      "id": 165,
+      "name": "Ledyba",
+      "slug": "ledyba",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Ledian",
+      "notes": ""
+    },
+    {
+      "id": 166,
+      "name": "Ledian",
+      "slug": "ledian",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Fountainspring Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 167,
+      "name": "Spinarak",
+      "slug": "spinarak",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Ariados",
+      "notes": ""
+    },
+    {
+      "id": 168,
+      "name": "Ariados",
+      "slug": "ariados",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Swampy Cave, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 169,
+      "name": "Crobat",
+      "slug": "crobat",
+      "regionalNumber": 30,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Golbat",
+      "notes": ""
+    },
+    {
+      "id": 170,
+      "name": "Chinchou",
+      "slug": "chinchou",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Route 220 Gran Subsuelo: Fountainspring Cave, Icy Cave, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 171,
+      "name": "Lanturn",
+      "slug": "lanturn",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Chinchou",
+      "notes": ""
+    },
+    {
+      "id": 172,
+      "name": "Pichu",
+      "slug": "pichu",
+      "regionalNumber": 103,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": ""
+    },
+    {
+      "id": 173,
+      "name": "Cleffa",
+      "slug": "cleffa",
+      "regionalNumber": 99,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Mt. Coronet 1F south and 1F north (toward Route 211), Trophy Garden",
+      "notes": "Cleffa can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 174,
+      "name": "Igglybuff",
+      "slug": "igglybuff",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Igglybuff can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 175,
+      "name": "Togepi",
+      "slug": "togepi",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 230 Gran Subsuelo: Fountainspring Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Togepi can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 176,
+      "name": "Togetic",
+      "slug": "togetic",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Togepi",
+      "notes": ""
+    },
+    {
+      "id": 177,
+      "name": "Natu",
+      "slug": "natu",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 224 Gran Subsuelo: Spacious Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Natu can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 178,
+      "name": "Xatu",
+      "slug": "xatu",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Natu",
+      "notes": ""
+    },
+    {
+      "id": 179,
+      "name": "Mareep",
+      "slug": "mareep",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Valley Windworks Gran Subsuelo: Grassland Cave, Whiteout Cave, Sunlit Cavern",
+      "notes": "Mareep can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 180,
+      "name": "Flaaffy",
+      "slug": "flaaffy",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Mareep",
+      "notes": "Flaaffy can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 181,
+      "name": "Ampharos",
+      "slug": "ampharos",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Flaaffy",
+      "notes": ""
+    },
+    {
+      "id": 182,
+      "name": "Bellossom",
+      "slug": "bellossom",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gloom",
+      "notes": ""
+    },
+    {
+      "id": 183,
+      "name": "Marill",
+      "slug": "marill",
+      "regionalNumber": 125,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Azurill",
+      "notes": "Marill can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 184,
+      "name": "Azumarill",
+      "slug": "azumarill",
+      "regionalNumber": 126,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Marill",
+      "notes": ""
+    },
+    {
+      "id": 185,
+      "name": "Sudowoodo",
+      "slug": "sudowoodo",
+      "regionalNumber": 93,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bonsly",
+      "notes": ""
+    },
+    {
+      "id": 186,
+      "name": "Politoed",
+      "slug": "politoed",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Poliwhirl",
+      "notes": "Poliwhirl evolves by trading."
+    },
+    {
+      "id": 187,
+      "name": "Hoppip",
+      "slug": "hoppip",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Route 205 Gran Subsuelo: Grassland Cave, Sunlit Cavern",
+      "notes": "Hoppip can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 188,
+      "name": "Skiploom",
+      "slug": "skiploom",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Hoppip",
+      "notes": "Skiploom can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 189,
+      "name": "Jumpluff",
+      "slug": "jumpluff",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Skiploom",
+      "notes": ""
+    },
+    {
+      "id": 190,
+      "name": "Aipom",
+      "slug": "aipom",
+      "regionalNumber": 63,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest Gran Subsuelo: Spacious Cave",
+      "notes": ""
+    },
+    {
+      "id": 191,
+      "name": "Sunkern",
+      "slug": "sunkern",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 204 (northern half) Gran Subsuelo: Grassland Cave, Sunlit Cavern",
+      "notes": "Sunkern can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 192,
+      "name": "Sunflora",
+      "slug": "sunflora",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Sunkern",
+      "notes": ""
+    },
+    {
+      "id": 193,
+      "name": "Yanma",
+      "slug": "yanma",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Yanma can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 194,
+      "name": "Wooper",
+      "slug": "wooper",
+      "regionalNumber": 117,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 212 (southern half), Great Marsh Surf: Route 212 (southern half), Great Marsh Gran Subsuelo: Fountainspring Cave, Swampy Cave, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 195,
+      "name": "Quagsire",
+      "slug": "quagsire",
+      "regionalNumber": 118,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wooper",
+      "notes": ""
+    },
+    {
+      "id": 196,
+      "name": "Espeon",
+      "slug": "espeon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 197,
+      "name": "Umbreon",
+      "slug": "umbreon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 198,
+      "name": "Murkrow",
+      "slug": "murkrow",
+      "regionalNumber": 74,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Eterna Forest, Lost Tower Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 199,
+      "name": "Slowking",
+      "slug": "slowking",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Slowpoke",
+      "notes": "Slowpoke evolves by trading."
+    },
+    {
+      "id": 200,
+      "name": "Misdreavus",
+      "slug": "misdreavus",
+      "regionalNumber": 72,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Eterna Forest, Lost Tower Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 201,
+      "name": "Unown",
+      "slug": "unown",
+      "regionalNumber": 114,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Solaceon Ruins",
+      "notes": "Different letters appear in different rooms; see the Solaceon Ruins page for details."
+    },
+    {
+      "id": 202,
+      "name": "Wobbuffet",
+      "slug": "wobbuffet",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Lake Verity, Lake Valor, Lake Acuity Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": "Wobbuffet can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 203,
+      "name": "Girafarig",
+      "slug": "girafarig",
+      "regionalNumber": 121,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 214, Valor Lakefront Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 204,
+      "name": "Pineco",
+      "slug": "pineco",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 205,
+      "name": "Forretress",
+      "slug": "forretress",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Pineco",
+      "notes": ""
+    },
+    {
+      "id": 206,
+      "name": "Dunsparce",
+      "slug": "dunsparce",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 208",
+      "notes": "Dunsparce can only be found during a Swarm."
+    },
+    {
+      "id": 207,
+      "name": "Gligar",
+      "slug": "gligar",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Rocky Cave, Swampy Cave, Sunlit Cavern, Big Bluff Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 208,
+      "name": "Steelix",
+      "slug": "steelix",
+      "regionalNumber": 35,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Onix",
+      "notes": "Onix evolves by trading."
+    },
+    {
+      "id": 209,
+      "name": "Snubbull",
+      "slug": "snubbull",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 209 Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": "Snubbull can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 210,
+      "name": "Granbull",
+      "slug": "granbull",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Snubbull",
+      "notes": ""
+    },
+    {
+      "id": 211,
+      "name": "Qwilfish",
+      "slug": "qwilfish",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Iron Island Gran Subsuelo: Fountainspring Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 212,
+      "name": "Scizor",
+      "slug": "scizor",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Scyther",
+      "notes": "Scyther evolves by trading."
+    },
+    {
+      "id": 213,
+      "name": "Shuckle",
+      "slug": "shuckle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Rocky Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Big Bluff Cavern",
+      "notes": ""
+    },
+    {
+      "id": 214,
+      "name": "Heracross",
+      "slug": "heracross",
+      "regionalNumber": 62,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest",
+      "notes": ""
+    },
+    {
+      "id": 215,
+      "name": "Sneasel",
+      "slug": "sneasel",
+      "regionalNumber": 144,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 216 and 217, Acuity Lakefront, Lake Acuity, Snowpoint Temple Gran Subsuelo: Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 216,
+      "name": "Teddiursa",
+      "slug": "teddiursa",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Grassland Cave, Rocky Cave, Whiteout Cave, Icy Cave, Sunlit Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 217,
+      "name": "Ursaring",
+      "slug": "ursaring",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Teddiursa",
+      "notes": ""
+    },
+    {
+      "id": 218,
+      "name": "Slugma",
+      "slug": "slugma",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Stark Mountain entrance and main cavern Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 219,
+      "name": "Magcargo",
+      "slug": "magcargo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Slugma",
+      "notes": ""
+    },
+    {
+      "id": 220,
+      "name": "Swinub",
+      "slug": "swinub",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 217 Gran Subsuelo: Swampy Cave, Whiteout Cave, Icy Cave, Glacial Cavern, Bogsunk Cavern",
+      "notes": "Swinub can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 221,
+      "name": "Piloswine",
+      "slug": "piloswine",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Swinub",
+      "notes": ""
+    },
+    {
+      "id": 222,
+      "name": "Corsola",
+      "slug": "corsola",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 230 Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": "Corsola can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 223,
+      "name": "Remoraid",
+      "slug": "remoraid",
+      "regionalNumber": 132,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Good Rod): Pastoria City, Sunyshore City, Pokémon League, Routes 213, 222, 223, 224, and 230",
+      "notes": ""
+    },
+    {
+      "id": 224,
+      "name": "Octillery",
+      "slug": "octillery",
+      "regionalNumber": 133,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Remoraid",
+      "notes": ""
+    },
+    {
+      "id": 225,
+      "name": "Delibird",
+      "slug": "delibird",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 216 Gran Subsuelo: Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": "Delibird can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 226,
+      "name": "Mantine",
+      "slug": "mantine",
+      "regionalNumber": 141,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Mantyke",
+      "notes": ""
+    },
+    {
+      "id": 227,
+      "name": "Skarmory",
+      "slug": "skarmory",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 227, Stark Mountain outside",
+      "notes": ""
+    },
+    {
+      "id": 228,
+      "name": "Houndour",
+      "slug": "houndour",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Houndoom",
+      "notes": ""
+    },
+    {
+      "id": 229,
+      "name": "Houndoom",
+      "slug": "houndoom",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Spacious Cave, Volcanic Cave, Dazzling Cave, Sandsear Cave, Stargleam Cavern, Typhlo Cavern",
+      "notes": "Houndoom can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 230,
+      "name": "Kingdra",
+      "slug": "kingdra",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Seadra",
+      "notes": "Seadra evolves by trading."
+    },
+    {
+      "id": 231,
+      "name": "Phanpy",
+      "slug": "phanpy",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 207 Gran Subsuelo: Rocky Cave, Big Bluff Cavern",
+      "notes": "Phanpy can only be found outside of the Underground during a Swarm."
+    },
+    {
+      "id": 232,
+      "name": "Donphan",
+      "slug": "donphan",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Phanpy",
+      "notes": ""
+    },
+    {
+      "id": 233,
+      "name": "Porygon2",
+      "slug": "porygon2",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Porygon",
+      "notes": "Porygon evolves by trading."
+    },
+    {
+      "id": 234,
+      "name": "Stantler",
+      "slug": "stantler",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Route 207",
+      "notes": "Stantler can only be found with the Poké Radar."
+    },
+    {
+      "id": 235,
+      "name": "Smeargle",
+      "slug": "smeargle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 212 (northern half)",
+      "notes": "Smeargle can only be found with the Poké Radar."
+    },
+    {
+      "id": 236,
+      "name": "Tyrogue",
+      "slug": "tyrogue",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 208 and 211 (western half) Gran Subsuelo: Spacious Cave, Grassland Cave, Whiteout Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": "Tyrogue can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 237,
+      "name": "Hitmontop",
+      "slug": "hitmontop",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Tyrogue",
+      "notes": ""
+    },
+    {
+      "id": 238,
+      "name": "Smoochum",
+      "slug": "smoochum",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Lake Acuity Gran Subsuelo: Dazzling Cave, Icy Cave, Stargleam Cavern, Glacial Cavern",
+      "notes": "Smoochum can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 239,
+      "name": "Elekid",
+      "slug": "elekid",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Dazzling Cave, Whiteout Cave, Stargleam Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 240,
+      "name": "Magby",
+      "slug": "magby",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 241,
+      "name": "Miltank",
+      "slug": "miltank",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 209 and 210 (southern half) Gran Subsuelo: Spacious Cave, Grassland Cave, Sunlit Cavern",
+      "notes": "Miltank can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 242,
+      "name": "Blissey",
+      "slug": "blissey",
+      "regionalNumber": 98,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Chansey",
+      "notes": ""
+    },
+    {
+      "id": 243,
+      "name": "Raikou",
+      "slug": "raikou",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Encuentro fijo: Ramanas Park Johto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Johto Slate."
+    },
+    {
+      "id": 244,
+      "name": "Entei",
+      "slug": "entei",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Encuentro fijo: Ramanas Park Johto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Johto Slate."
+    },
+    {
+      "id": 245,
+      "name": "Suicune",
+      "slug": "suicune",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Encuentro fijo: Ramanas Park Johto Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Johto Slate."
+    },
+    {
+      "id": 246,
+      "name": "Larvitar",
+      "slug": "larvitar",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Route 207 Gran Subsuelo: Rocky Cave, Big Bluff Cavern",
+      "notes": "Larvitar can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 247,
+      "name": "Pupitar",
+      "slug": "pupitar",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Larvitar",
+      "notes": ""
+    },
+    {
+      "id": 248,
+      "name": "Tyranitar",
+      "slug": "tyranitar",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Pupitar",
+      "notes": ""
+    },
+    {
+      "id": 249,
+      "name": "Lugia",
+      "slug": "lugia",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Encuentro fijo: Ramanas Park Squall Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Squall Slate."
+    },
+    {
+      "id": 250,
+      "name": "Ho-Oh",
+      "slug": "ho-oh",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Encuentro fijo: Ramanas Park Rainbow Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Rainbow Slate."
+    },
+    {
+      "id": 251,
+      "name": "Celebi",
+      "slug": "celebi",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 252,
+      "name": "Treecko",
+      "slug": "treecko",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 253,
+      "name": "Grovyle",
+      "slug": "grovyle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Treecko",
+      "notes": ""
+    },
+    {
+      "id": 254,
+      "name": "Sceptile",
+      "slug": "sceptile",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Grovyle",
+      "notes": ""
+    },
+    {
+      "id": 255,
+      "name": "Torchic",
+      "slug": "torchic",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 256,
+      "name": "Combusken",
+      "slug": "combusken",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Torchic",
+      "notes": ""
+    },
+    {
+      "id": 257,
+      "name": "Blaziken",
+      "slug": "blaziken",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Combusken",
+      "notes": ""
+    },
+    {
+      "id": 258,
+      "name": "Mudkip",
+      "slug": "mudkip",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 259,
+      "name": "Marshtomp",
+      "slug": "marshtomp",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Mudkip",
+      "notes": ""
+    },
+    {
+      "id": 260,
+      "name": "Swampert",
+      "slug": "swampert",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Marshtomp",
+      "notes": ""
+    },
+    {
+      "id": 261,
+      "name": "Poochyena",
+      "slug": "poochyena",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Spacious Cave, Dazzling Cave, Icy Cave, Stargleam Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 262,
+      "name": "Mightyena",
+      "slug": "mightyena",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Routes 214 and 215 Gran Subsuelo: Spacious Cave, Dazzling Cave, Icy Cave, Stargleam Cavern, Glacial Cavern",
+      "notes": "Mightyena can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 263,
+      "name": "Zigzagoon",
+      "slug": "zigzagoon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 202 Gran Subsuelo: Spacious Cave, Rocky Cave, Big Bluff Cavern",
+      "notes": "Zigzagoon can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 264,
+      "name": "Linoone",
+      "slug": "linoone",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Zigzagoon",
+      "notes": ""
+    },
+    {
+      "id": 265,
+      "name": "Wurmple",
+      "slug": "wurmple",
+      "regionalNumber": 48,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Eterna Forest Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 266,
+      "name": "Silcoon",
+      "slug": "silcoon",
+      "regionalNumber": 49,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wurmple",
+      "notes": ""
+    },
+    {
+      "id": 267,
+      "name": "Beautifly",
+      "slug": "beautifly",
+      "regionalNumber": 50,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Silcoon",
+      "notes": ""
+    },
+    {
+      "id": 268,
+      "name": "Cascoon",
+      "slug": "cascoon",
+      "regionalNumber": 51,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wurmple",
+      "notes": ""
+    },
+    {
+      "id": 269,
+      "name": "Dustox",
+      "slug": "dustox",
+      "regionalNumber": 52,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cascoon",
+      "notes": ""
+    },
+    {
+      "id": 270,
+      "name": "Lotad",
+      "slug": "lotad",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Grassland Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 271,
+      "name": "Lombre",
+      "slug": "lombre",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Lotad",
+      "notes": ""
+    },
+    {
+      "id": 272,
+      "name": "Ludicolo",
+      "slug": "ludicolo",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Lombre",
+      "notes": ""
+    },
+    {
+      "id": 273,
+      "name": "Seedot",
+      "slug": "seedot",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 274,
+      "name": "Nuzleaf",
+      "slug": "nuzleaf",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Seedot",
+      "notes": ""
+    },
+    {
+      "id": 275,
+      "name": "Shiftry",
+      "slug": "shiftry",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Nuzleaf",
+      "notes": ""
+    },
+    {
+      "id": 276,
+      "name": "Taillow",
+      "slug": "taillow",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Swellow",
+      "notes": ""
+    },
+    {
+      "id": 277,
+      "name": "Swellow",
+      "slug": "swellow",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 213",
+      "notes": "Swellow can only be found with the Poké Radar."
+    },
+    {
+      "id": 278,
+      "name": "Wingull",
+      "slug": "wingull",
+      "regionalNumber": 119,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 213, 218, 221, and 222, Fuego Ironworks Surf: Pastoria City, Canalave City, Routes 205 (southern half), 213, 218, 219, 220, 221, 222, and 229, Valley Windworks, Fuego Ironworks, Iron Island Gran Subsuelo: Spacious Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 279,
+      "name": "Pelipper",
+      "slug": "pelipper",
+      "regionalNumber": 120,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wingull",
+      "notes": ""
+    },
+    {
+      "id": 280,
+      "name": "Ralts",
+      "slug": "ralts",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 203 and 204 (southern half) Gran Subsuelo: Fountainspring Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Ralts can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 281,
+      "name": "Kirlia",
+      "slug": "kirlia",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Ralts",
+      "notes": "Kirlia can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 282,
+      "name": "Gardevoir",
+      "slug": "gardevoir",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Kirlia",
+      "notes": ""
+    },
+    {
+      "id": 283,
+      "name": "Surskit",
+      "slug": "surskit",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Lake Verity Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": "Surskit can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 284,
+      "name": "Masquerain",
+      "slug": "masquerain",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Surskit",
+      "notes": ""
+    },
+    {
+      "id": 285,
+      "name": "Shroomish",
+      "slug": "shroomish",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Shroomish can only be found in the Great Marsh as a special encounter after obtaining the National Dex."
+    },
+    {
+      "id": 286,
+      "name": "Breloom",
+      "slug": "breloom",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Shroomish",
+      "notes": ""
+    },
+    {
+      "id": 287,
+      "name": "Slakoth",
+      "slug": "slakoth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Eterna Forest",
+      "notes": "Slakoth can only be found during a Swarm."
+    },
+    {
+      "id": 288,
+      "name": "Vigoroth",
+      "slug": "vigoroth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Slakoth",
+      "notes": ""
+    },
+    {
+      "id": 289,
+      "name": "Slaking",
+      "slug": "slaking",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Vigoroth",
+      "notes": ""
+    },
+    {
+      "id": 290,
+      "name": "Nincada",
+      "slug": "nincada",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Eterna Forest Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": "Nincada can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 291,
+      "name": "Ninjask",
+      "slug": "ninjask",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nincada",
+      "notes": ""
+    },
+    {
+      "id": 292,
+      "name": "Shedinja",
+      "slug": "shedinja",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nincada",
+      "notes": ""
+    },
+    {
+      "id": 293,
+      "name": "Whismur",
+      "slug": "whismur",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de a Loudred or Exploud",
+      "notes": ""
+    },
+    {
+      "id": 294,
+      "name": "Loudred",
+      "slug": "loudred",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Mt. Coronet mountainside",
+      "notes": "Loudred can only be found with the Poké Radar."
+    },
+    {
+      "id": 295,
+      "name": "Exploud",
+      "slug": "exploud",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Loudred",
+      "notes": ""
+    },
+    {
+      "id": 296,
+      "name": "Makuhita",
+      "slug": "makuhita",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 225",
+      "notes": "Makuhita can only be found during a Swarm."
+    },
+    {
+      "id": 297,
+      "name": "Hariyama",
+      "slug": "hariyama",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Makuhita",
+      "notes": ""
+    },
+    {
+      "id": 298,
+      "name": "Azurill",
+      "slug": "azurill",
+      "regionalNumber": 124,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh, Trophy Garden",
+      "notes": "Azurill can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 299,
+      "name": "Nosepass",
+      "slug": "nosepass",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 206",
+      "notes": "Nosepass can only be found during a Swarm."
+    },
+    {
+      "id": 300,
+      "name": "Skitty",
+      "slug": "skitty",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 222 Gran Subsuelo: Spacious Cave",
+      "notes": "Skitty can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 301,
+      "name": "Delcatty",
+      "slug": "delcatty",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Skitty",
+      "notes": ""
+    },
+    {
+      "id": 302,
+      "name": "Sableye",
+      "slug": "sableye",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 303,
+      "name": "Mawile",
+      "slug": "mawile",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 304,
+      "name": "Aron",
+      "slug": "aron",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Fuego Ironworks Gran Subsuelo: Rocky Cave, Whiteout Cave, Icy Cave, Big Bluff Cavern, Glacial Cavern",
+      "notes": "Aron can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 305,
+      "name": "Lairon",
+      "slug": "lairon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Aron",
+      "notes": ""
+    },
+    {
+      "id": 306,
+      "name": "Aggron",
+      "slug": "aggron",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Lairon",
+      "notes": ""
+    },
+    {
+      "id": 307,
+      "name": "Meditite",
+      "slug": "meditite",
+      "regionalNumber": 86,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 208, 210 (northern half), 211, 216, and 217, Mt. Coronet B1F, 1F north, and 1F south, Acuity Lakefront Gran Subsuelo: Dazzling Cave, Whiteout Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 308,
+      "name": "Medicham",
+      "slug": "medicham",
+      "regionalNumber": 87,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Meditite",
+      "notes": ""
+    },
+    {
+      "id": 309,
+      "name": "Electrike",
+      "slug": "electrike",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Valley Windworks",
+      "notes": "Electrike can only be found during a Swarm."
+    },
+    {
+      "id": 310,
+      "name": "Manectric",
+      "slug": "manectric",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Electrike",
+      "notes": ""
+    },
+    {
+      "id": 311,
+      "name": "Plusle",
+      "slug": "plusle",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Plusle can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 312,
+      "name": "Minun",
+      "slug": "minun",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Minun can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 313,
+      "name": "Volbeat",
+      "slug": "volbeat",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Dazzling Cave, Sunlit Cavern, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 314,
+      "name": "Illumise",
+      "slug": "illumise",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 229 Gran Subsuelo: Grassland Cave, Dazzling Cave, Sunlit Cavern, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 315,
+      "name": "Roselia",
+      "slug": "roselia",
+      "regionalNumber": 26,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Budew",
+      "notes": "Roselia can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 316,
+      "name": "Gulpin",
+      "slug": "gulpin",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Gulpin can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 317,
+      "name": "Swalot",
+      "slug": "swalot",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gulpin",
+      "notes": ""
+    },
+    {
+      "id": 318,
+      "name": "Carvanha",
+      "slug": "carvanha",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Great Marsh Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 319,
+      "name": "Sharpedo",
+      "slug": "sharpedo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Carvanha",
+      "notes": ""
+    },
+    {
+      "id": 320,
+      "name": "Wailmer",
+      "slug": "wailmer",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Routes 223 and 230",
+      "notes": ""
+    },
+    {
+      "id": 321,
+      "name": "Wailord",
+      "slug": "wailord",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Wailmer",
+      "notes": ""
+    },
+    {
+      "id": 322,
+      "name": "Numel",
+      "slug": "numel",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 227, Stark Mountain outside Gran Subsuelo: Rocky Cave, Volcanic Cave, Sandsear Cave, Big Bluff Cavern, Typhlo Cavern",
+      "notes": ""
+    },
+    {
+      "id": 323,
+      "name": "Camerupt",
+      "slug": "camerupt",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Numel",
+      "notes": ""
+    },
+    {
+      "id": 324,
+      "name": "Torkoal",
+      "slug": "torkoal",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 227, Stark Mountain outside Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": "Torkoal can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 325,
+      "name": "Spoink",
+      "slug": "spoink",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 214",
+      "notes": "Spoink can only be found during a Swarm."
+    },
+    {
+      "id": 326,
+      "name": "Grumpig",
+      "slug": "grumpig",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Spoink",
+      "notes": ""
+    },
+    {
+      "id": 327,
+      "name": "Spinda",
+      "slug": "spinda",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 227",
+      "notes": "Spinda can only be found during a Swarm."
+    },
+    {
+      "id": 328,
+      "name": "Trapinch",
+      "slug": "trapinch",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 228 Gran Subsuelo: Rocky Cave, Sandsear Cave, Big Bluff Cavern",
+      "notes": "Trapinch can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 329,
+      "name": "Vibrava",
+      "slug": "vibrava",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Trapinch",
+      "notes": "Vibrava can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 330,
+      "name": "Flygon",
+      "slug": "flygon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Vibrava",
+      "notes": ""
+    },
+    {
+      "id": 331,
+      "name": "Cacnea",
+      "slug": "cacnea",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 228 Gran Subsuelo: Grassland Cave, Rocky Cave, Swampy Cave, Sunlit Cavern, Big Bluff Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 332,
+      "name": "Cacturne",
+      "slug": "cacturne",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cacnea",
+      "notes": ""
+    },
+    {
+      "id": 333,
+      "name": "Swablu",
+      "slug": "swablu",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 211 (eastern half) Gran Subsuelo: Spacious Cave, Fountainspring Cave, Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": "Swablu can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 334,
+      "name": "Altaria",
+      "slug": "altaria",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Swablu",
+      "notes": ""
+    },
+    {
+      "id": 335,
+      "name": "Zangoose",
+      "slug": "zangoose",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Dazzling Cave, Sunlit Cavern, Stargleam Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 336,
+      "name": "Seviper",
+      "slug": "seviper",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Dazzling Cave, Sunlit Cavern, Stargleam Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 337,
+      "name": "Lunatone",
+      "slug": "lunatone",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Gran Subsuelo: Dazzling Cave, Riverbank Cave, Still-Water Cavern, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 338,
+      "name": "Solrock",
+      "slug": "solrock",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Gran Subsuelo: Dazzling Cave, Riverbank Cave, Still-Water Cavern, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 339,
+      "name": "Barboach",
+      "slug": "barboach",
+      "regionalNumber": 80,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Good Rod): Eterna City, Celestic Town, Routes 205 (eastern half), 208, 210, 212 (southern half), 227, and 228, Oreburgh Gate B1F, Ravaged Path, Mt. Coronet B1F, 1F south, and 4F, Great Marsh Gran Subsuelo: Fountainspring Cave, Swampy Cave, Riverbank Cave, Still-Water Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 340,
+      "name": "Whiscash",
+      "slug": "whiscash",
+      "regionalNumber": 81,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Barboach",
+      "notes": ""
+    },
+    {
+      "id": 341,
+      "name": "Corphish",
+      "slug": "corphish",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Celestic Town Gran Subsuelo: Spacious Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 342,
+      "name": "Crawdaunt",
+      "slug": "crawdaunt",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Corphish",
+      "notes": ""
+    },
+    {
+      "id": 343,
+      "name": "Baltoy",
+      "slug": "baltoy",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 206 Gran Subsuelo: Rocky Cave, Dazzling Cave, Big Bluff Cavern, Stargleam Cavern",
+      "notes": "Baltoy can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 344,
+      "name": "Claydol",
+      "slug": "claydol",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Baltoy",
+      "notes": ""
+    },
+    {
+      "id": 345,
+      "name": "Lileep",
+      "slug": "lileep",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Root Fossil)",
+      "notes": ""
+    },
+    {
+      "id": 346,
+      "name": "Cradily",
+      "slug": "cradily",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Lileep",
+      "notes": ""
+    },
+    {
+      "id": 347,
+      "name": "Anorith",
+      "slug": "anorith",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Claw Fossil)",
+      "notes": ""
+    },
+    {
+      "id": 348,
+      "name": "Armaldo",
+      "slug": "armaldo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Anorith",
+      "notes": ""
+    },
+    {
+      "id": 349,
+      "name": "Feebas",
+      "slug": "feebas",
+      "regionalNumber": 138,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (any Rod): Mt. Coronet B1F",
+      "notes": ""
+    },
+    {
+      "id": 350,
+      "name": "Milotic",
+      "slug": "milotic",
+      "regionalNumber": 139,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Feebas",
+      "notes": ""
+    },
+    {
+      "id": 351,
+      "name": "Castform",
+      "slug": "castform",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Castform can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 352,
+      "name": "Kecleon",
+      "slug": "kecleon",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Route 210 (northern half) Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": "Kecleon can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 353,
+      "name": "Shuppet",
+      "slug": "shuppet",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Banette",
+      "notes": ""
+    },
+    {
+      "id": 354,
+      "name": "Banette",
+      "slug": "banette",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 225, 226, and 227, Stark Mountain outside Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 355,
+      "name": "Duskull",
+      "slug": "duskull",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 224 Gran Subsuelo: Dazzling Cave, Stargleam Cavern",
+      "notes": "Duskull can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 356,
+      "name": "Dusclops",
+      "slug": "dusclops",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Duskull",
+      "notes": "Dusclops can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 357,
+      "name": "Tropius",
+      "slug": "tropius",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Gran Subsuelo: Grassland Cave, Swampy Cave, Sunlit Cavern, Bogsunk Cavern",
+      "notes": ""
+    },
+    {
+      "id": 358,
+      "name": "Chimecho",
+      "slug": "chimecho",
+      "regionalNumber": 83,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Chingling",
+      "notes": ""
+    },
+    {
+      "id": 359,
+      "name": "Absol",
+      "slug": "absol",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 213 Gran Subsuelo: Spacious Cave, Grassland Cave, Dazzling Cave, Sunlit Cavern, Big Bluff Cavern, Stargleam Cavern",
+      "notes": "Absol can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 360,
+      "name": "Wynaut",
+      "slug": "wynaut",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Wobbuffet",
+      "notes": ""
+    },
+    {
+      "id": 361,
+      "name": "Snorunt",
+      "slug": "snorunt",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 216 and 217, Acuity Lakefront Gran Subsuelo: Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": "Snorunt can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 362,
+      "name": "Glalie",
+      "slug": "glalie",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Snorunt",
+      "notes": ""
+    },
+    {
+      "id": 363,
+      "name": "Spheal",
+      "slug": "spheal",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de a Sealeo or Walrein",
+      "notes": ""
+    },
+    {
+      "id": 364,
+      "name": "Sealeo",
+      "slug": "sealeo",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Spheal",
+      "notes": ""
+    },
+    {
+      "id": 365,
+      "name": "Walrein",
+      "slug": "walrein",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Sealeo",
+      "notes": ""
+    },
+    {
+      "id": 366,
+      "name": "Clamperl",
+      "slug": "clamperl",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Routes 219 and 221 Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 367,
+      "name": "Huntail",
+      "slug": "huntail",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Clamperl",
+      "notes": "Huntail evolves by trading."
+    },
+    {
+      "id": 368,
+      "name": "Gorebyss",
+      "slug": "gorebyss",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Clamperl",
+      "notes": "Gorebyss evolves by trading."
+    },
+    {
+      "id": 369,
+      "name": "Relicanth",
+      "slug": "relicanth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Route 226",
+      "notes": ""
+    },
+    {
+      "id": 370,
+      "name": "Luvdisc",
+      "slug": "luvdisc",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Super Rod): Pokémon League, Route 224",
+      "notes": ""
+    },
+    {
+      "id": 371,
+      "name": "Bagon",
+      "slug": "bagon",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Route 210 (northern half) Gran Subsuelo: Spacious Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": "Bagon can only be found outside of the Gran Subsuelo with the Poké Radar."
+    },
+    {
+      "id": 372,
+      "name": "Shelgon",
+      "slug": "shelgon",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Bagon",
+      "notes": ""
+    },
+    {
+      "id": 373,
+      "name": "Salamence",
+      "slug": "salamence",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Shelgon",
+      "notes": ""
+    },
+    {
+      "id": 374,
+      "name": "Beldum",
+      "slug": "beldum",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 228 Gran Subsuelo: Rocky Cave, Whiteout Cave, Icy Cave, Big Bluff Cavern, Glacial Cavern",
+      "notes": "Beldum can only be found outside of the Gran Subsuelo during a Swarm."
+    },
+    {
+      "id": 375,
+      "name": "Metang",
+      "slug": "metang",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Beldum",
+      "notes": ""
+    },
+    {
+      "id": 376,
+      "name": "Metagross",
+      "slug": "metagross",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Metang",
+      "notes": ""
+    },
+    {
+      "id": 377,
+      "name": "Regirock",
+      "slug": "regirock",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Discovery Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Discovery Slate."
+    },
+    {
+      "id": 378,
+      "name": "Regice",
+      "slug": "regice",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Discovery Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Discovery Slate."
+    },
+    {
+      "id": 379,
+      "name": "Registeel",
+      "slug": "registeel",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Discovery Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Discovery Slate."
+    },
+    {
+      "id": 380,
+      "name": "Latias",
+      "slug": "latias",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Soul Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Soul Slate."
+    },
+    {
+      "id": 381,
+      "name": "Latios",
+      "slug": "latios",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Soul Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Soul Slate."
+    },
+    {
+      "id": 382,
+      "name": "Kyogre",
+      "slug": "kyogre",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Oceanic Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Oceanic Slate."
+    },
+    {
+      "id": 383,
+      "name": "Groudon",
+      "slug": "groudon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Tectonic Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Tectonic Slate."
+    },
+    {
+      "id": 384,
+      "name": "Rayquaza",
+      "slug": "rayquaza",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Ramanas Park Stratospheric Room",
+      "notes": "Only one. If defeated or run from, it can be encountered again by using another Stratospheric Slate."
+    },
+    {
+      "id": 385,
+      "name": "Jirachi",
+      "slug": "jirachi",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 386,
+      "name": "Deoxys",
+      "slug": "deoxys",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 387,
+      "name": "Turtwig",
+      "slug": "turtwig",
+      "regionalNumber": 1,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Lake Verity Gran Subsuelo: Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": "The gift Turtwig is mutually exclusive with Chimchar and Piplup."
+    },
+    {
+      "id": 388,
+      "name": "Grotle",
+      "slug": "grotle",
+      "regionalNumber": 2,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Turtwig",
+      "notes": ""
+    },
+    {
+      "id": 389,
+      "name": "Torterra",
+      "slug": "torterra",
+      "regionalNumber": 3,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Grotle",
+      "notes": ""
+    },
+    {
+      "id": 390,
+      "name": "Chimchar",
+      "slug": "chimchar",
+      "regionalNumber": 4,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Lake Verity Gran Subsuelo: Volcanic Cave, Sandsear Cave, Typhlo Cavern",
+      "notes": "The gift Chimchar is mutually exclusive with Turtwig and Piplup."
+    },
+    {
+      "id": 391,
+      "name": "Monferno",
+      "slug": "monferno",
+      "regionalNumber": 5,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Chimchar",
+      "notes": ""
+    },
+    {
+      "id": 392,
+      "name": "Infernape",
+      "slug": "infernape",
+      "regionalNumber": 6,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Monferno",
+      "notes": ""
+    },
+    {
+      "id": 393,
+      "name": "Piplup",
+      "slug": "piplup",
+      "regionalNumber": 7,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Lake Verity Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": "The gift Piplup is mutually exclusive with Turtwig and Chimchar."
+    },
+    {
+      "id": 394,
+      "name": "Prinplup",
+      "slug": "prinplup",
+      "regionalNumber": 8,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Piplup",
+      "notes": ""
+    },
+    {
+      "id": 395,
+      "name": "Empoleon",
+      "slug": "empoleon",
+      "regionalNumber": 9,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Prinplup",
+      "notes": ""
+    },
+    {
+      "id": 396,
+      "name": "Starly",
+      "slug": "starly",
+      "regionalNumber": 10,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 201, 202, 203, 204, 209, and 212 (northern half), Lake Verity, Great Marsh",
+      "notes": ""
+    },
+    {
+      "id": 397,
+      "name": "Staravia",
+      "slug": "staravia",
+      "regionalNumber": 11,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Starly",
+      "notes": "Staravia can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 398,
+      "name": "Staraptor",
+      "slug": "staraptor",
+      "regionalNumber": 12,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Staravia",
+      "notes": ""
+    },
+    {
+      "id": 399,
+      "name": "Bidoof",
+      "slug": "bidoof",
+      "regionalNumber": 13,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 201, 202, 203, 204, 205, 208, and 211 (western half), Lake Verity, Valley Windworks, Great Marsh Gran Subsuelo: Spacious Cave, Grassland Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 400,
+      "name": "Bibarel",
+      "slug": "bibarel",
+      "regionalNumber": 14,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bidoof",
+      "notes": ""
+    },
+    {
+      "id": 401,
+      "name": "Kricketot",
+      "slug": "kricketot",
+      "regionalNumber": 15,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 202, 203, 204, 206, and 207 Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 402,
+      "name": "Kricketune",
+      "slug": "kricketune",
+      "regionalNumber": 16,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Kricketot",
+      "notes": ""
+    },
+    {
+      "id": 403,
+      "name": "Shinx",
+      "slug": "shinx",
+      "regionalNumber": 17,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 202, 203, and 204, Fuego Ironworks Gran Subsuelo: Spacious Cave, Grassland Cave, Whiteout Cave, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 404,
+      "name": "Luxio",
+      "slug": "luxio",
+      "regionalNumber": 18,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Shinx",
+      "notes": ""
+    },
+    {
+      "id": 405,
+      "name": "Luxray",
+      "slug": "luxray",
+      "regionalNumber": 19,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Luxio",
+      "notes": ""
+    },
+    {
+      "id": 406,
+      "name": "Budew",
+      "slug": "budew",
+      "regionalNumber": 25,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 204 and 212 (northern half), Eterna Forest, Great Marsh Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 407,
+      "name": "Roserade",
+      "slug": "roserade",
+      "regionalNumber": 27,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Roselia",
+      "notes": ""
+    },
+    {
+      "id": 408,
+      "name": "Cranidos",
+      "slug": "cranidos",
+      "regionalNumber": 36,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Skull Fossil)",
+      "notes": "Fossils can be revived in either game, but Skull Fossils can only be found naturally in Brilliant Diamond."
+    },
+    {
+      "id": 409,
+      "name": "Rampardos",
+      "slug": "rampardos",
+      "regionalNumber": 37,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Cranidos",
+      "notes": ""
+    },
+    {
+      "id": 410,
+      "name": "Shieldon",
+      "slug": "shieldon",
+      "regionalNumber": 38,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Regalo: Oreburgh Museum (Revive from Armor Fossil)",
+      "notes": "Fossils can be revived in either game, but Armor Fossils can only be found naturally in Shining Pearl."
+    },
+    {
+      "id": 411,
+      "name": "Bastiodon",
+      "slug": "bastiodon",
+      "regionalNumber": 39,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Shieldon",
+      "notes": ""
+    },
+    {
+      "id": 412,
+      "name": "Burmy",
+      "slug": "burmy",
+      "regionalNumber": 45,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest",
+      "notes": ""
+    },
+    {
+      "id": 413,
+      "name": "Wormadam",
+      "slug": "wormadam",
+      "regionalNumber": 46,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Burmy",
+      "notes": ""
+    },
+    {
+      "id": 414,
+      "name": "Mothim",
+      "slug": "mothim",
+      "regionalNumber": 47,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Burmy",
+      "notes": ""
+    },
+    {
+      "id": 415,
+      "name": "Combee",
+      "slug": "combee",
+      "regionalNumber": 53,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest Gran Subsuelo: Grassland Cave, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 416,
+      "name": "Vespiquen",
+      "slug": "vespiquen",
+      "regionalNumber": 54,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Combee",
+      "notes": ""
+    },
+    {
+      "id": 417,
+      "name": "Pachirisu",
+      "slug": "pachirisu",
+      "regionalNumber": 55,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 205, Valley Windworks, Fuego Ironworks Gran Subsuelo: Spacious Cave, Whiteout Cave",
+      "notes": ""
+    },
+    {
+      "id": 418,
+      "name": "Buizel",
+      "slug": "buizel",
+      "regionalNumber": 56,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 205, 213, and 224, Valley Windworks Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 419,
+      "name": "Floatzel",
+      "slug": "floatzel",
+      "regionalNumber": 57,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Buizel",
+      "notes": ""
+    },
+    {
+      "id": 420,
+      "name": "Cherubi",
+      "slug": "cherubi",
+      "regionalNumber": 58,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest Gran Subsuelo: Grassland Cave, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 421,
+      "name": "Cherrim",
+      "slug": "cherrim",
+      "regionalNumber": 59,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Cherubi",
+      "notes": ""
+    },
+    {
+      "id": 422,
+      "name": "Shellos",
+      "slug": "shellos",
+      "regionalNumber": 60,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 205, 218, and 221, Valley Windworks, Fuego Ironworks Gran Subsuelo: Fountainspring Cave",
+      "notes": ""
+    },
+    {
+      "id": 423,
+      "name": "Gastrodon",
+      "slug": "gastrodon",
+      "regionalNumber": 61,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Shellos (West)",
+      "notes": ""
+    },
+    {
+      "id": 424,
+      "name": "Ambipom",
+      "slug": "ambipom",
+      "regionalNumber": 64,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Aipom",
+      "notes": ""
+    },
+    {
+      "id": 425,
+      "name": "Drifloon",
+      "slug": "drifloon",
+      "regionalNumber": 65,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Valley Windworks",
+      "notes": ""
+    },
+    {
+      "id": 426,
+      "name": "Drifblim",
+      "slug": "drifblim",
+      "regionalNumber": 66,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Drifloon",
+      "notes": ""
+    },
+    {
+      "id": 427,
+      "name": "Buneary",
+      "slug": "buneary",
+      "regionalNumber": 67,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Eterna Forest Gran Subsuelo: Spacious Cave, Grassland Cave, Whiteout Cave, Icy Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 428,
+      "name": "Lopunny",
+      "slug": "lopunny",
+      "regionalNumber": 68,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Buneary",
+      "notes": ""
+    },
+    {
+      "id": 429,
+      "name": "Mismagius",
+      "slug": "mismagius",
+      "regionalNumber": 73,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Misdreavus",
+      "notes": ""
+    },
+    {
+      "id": 430,
+      "name": "Honchkrow",
+      "slug": "honchkrow",
+      "regionalNumber": 75,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Murkrow",
+      "notes": ""
+    },
+    {
+      "id": 431,
+      "name": "Glameow",
+      "slug": "glameow",
+      "regionalNumber": 76,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Hierba alta: Routes 218 and 222 Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 432,
+      "name": "Purugly",
+      "slug": "purugly",
+      "regionalNumber": 77,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Glameow",
+      "notes": ""
+    },
+    {
+      "id": 433,
+      "name": "Chingling",
+      "slug": "chingling",
+      "regionalNumber": 82,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 211, Mt. Coronet B1F, 1F north, 1F south, 2F, 3F, 4F, tunnel room, and mountainside, Lake Valor, Lake Acuity Gran Subsuelo: Spacious Cave, Dazzling Cave, Stargleam Cavern",
+      "notes": ""
+    },
+    {
+      "id": 434,
+      "name": "Stunky",
+      "slug": "stunky",
+      "regionalNumber": 84,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Routes 206, 214, and 221 Gran Subsuelo: Spacious Cave, Grassland Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 435,
+      "name": "Skuntank",
+      "slug": "skuntank",
+      "regionalNumber": 85,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Stunky",
+      "notes": ""
+    },
+    {
+      "id": 436,
+      "name": "Bronzor",
+      "slug": "bronzor",
+      "regionalNumber": 88,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Route 206, Mt. Coronet 2F and 3F, Wayward Cave, Turnback Cave Gran Subsuelo: Rocky Cave, Dazzling Cave, Icy Cave, Big Bluff Cavern, Stargleam Cavern, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 437,
+      "name": "Bronzong",
+      "slug": "bronzong",
+      "regionalNumber": 89,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Bronzor",
+      "notes": ""
+    },
+    {
+      "id": 438,
+      "name": "Bonsly",
+      "slug": "bonsly",
+      "regionalNumber": 92,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Trophy Garden",
+      "notes": "Bonsly can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 439,
+      "name": "Mime Jr.",
+      "slug": "mime-jr",
+      "regionalNumber": 94,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Hierba alta: Routes 209 and 210 (southern half), Trophy Garden",
+      "notes": "Mime Jr. can only be found in the Trophy Garden after obtaining the National Pokédex."
+    },
+    {
+      "id": 440,
+      "name": "Happiny",
+      "slug": "happiny",
+      "regionalNumber": 96,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Trophy Garden Regalo: Hearthome City",
+      "notes": "Happiny cannot be found in the Trophy Garden until after obtaining the National Pokédex.The gift Happiny is obtained as an Egg."
+    },
+    {
+      "id": 441,
+      "name": "Chatot",
+      "slug": "chatot",
+      "regionalNumber": 102,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 222 and 224 In-Game Trade: Eterna Condominiums 1F",
+      "notes": "The in-game trade is for the player's Buizel."
+    },
+    {
+      "id": 442,
+      "name": "Spiritomb",
+      "slug": "spiritomb",
+      "regionalNumber": 108,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Hallowed Tower",
+      "notes": ""
+    },
+    {
+      "id": 443,
+      "name": "Gible",
+      "slug": "gible",
+      "regionalNumber": 109,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Wayward Cave B1F Gran Subsuelo: Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 444,
+      "name": "Gabite",
+      "slug": "gabite",
+      "regionalNumber": 110,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gible",
+      "notes": ""
+    },
+    {
+      "id": 445,
+      "name": "Garchomp",
+      "slug": "garchomp",
+      "regionalNumber": 111,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Gabite",
+      "notes": ""
+    },
+    {
+      "id": 446,
+      "name": "Munchlax",
+      "slug": "munchlax",
+      "regionalNumber": 112,
+      "exclusiveTo": null,
+      "acquisition": "Honey Tree: Routes 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 218, 221, and 222, Valley Windworks, Floaroma Meadow, Fuego Ironworks, Eterna Forest Gran Subsuelo: Spacious Cave, Grassland Cave, Whiteout Cave, Riverbank Cave, Still-Water Cavern, Sunlit Cavern",
+      "notes": ""
+    },
+    {
+      "id": 447,
+      "name": "Riolu",
+      "slug": "riolu",
+      "regionalNumber": 115,
+      "exclusiveTo": null,
+      "acquisition": "Regalo: Iron Island B2F west",
+      "notes": "It is obtained as an Egg."
+    },
+    {
+      "id": 448,
+      "name": "Lucario",
+      "slug": "lucario",
+      "regionalNumber": 116,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Riolu",
+      "notes": ""
+    },
+    {
+      "id": 449,
+      "name": "Hippopotas",
+      "slug": "hippopotas",
+      "regionalNumber": 122,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Maniac Tunnel Gran Subsuelo: Rocky Cave, Sandsear Cave, Big Bluff Cavern",
+      "notes": ""
+    },
+    {
+      "id": 450,
+      "name": "Hippowdon",
+      "slug": "hippowdon",
+      "regionalNumber": 123,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Hippopotas",
+      "notes": ""
+    },
+    {
+      "id": 451,
+      "name": "Skorupi",
+      "slug": "skorupi",
+      "regionalNumber": 127,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh Gran Subsuelo: Rocky Cave, Volcanic Cave, Swampy Cave, Sandsear Cave, Big Bluff Cavern, Bogsunk Cavern, Typhlo Cavern",
+      "notes": "Skorupi can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 452,
+      "name": "Drapion",
+      "slug": "drapion",
+      "regionalNumber": 128,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Skorupi",
+      "notes": "Drapion can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 453,
+      "name": "Croagunk",
+      "slug": "croagunk",
+      "regionalNumber": 129,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh Gran Subsuelo: Swampy Cave, Riverbank Cave, Still-Water Cavern, Bogsunk Cavern",
+      "notes": "Croagunk can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 454,
+      "name": "Toxicroak",
+      "slug": "toxicroak",
+      "regionalNumber": 130,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Croagunk",
+      "notes": "Toxicroak can only be found in the Great Marsh as a special encounter after obtaining the National Pokédex."
+    },
+    {
+      "id": 455,
+      "name": "Carnivine",
+      "slug": "carnivine",
+      "regionalNumber": 131,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Great Marsh",
+      "notes": "Carnivine can only be found in the Great Marsh as a special encounter."
+    },
+    {
+      "id": 456,
+      "name": "Finneon",
+      "slug": "finneon",
+      "regionalNumber": 134,
+      "exclusiveTo": null,
+      "acquisition": "Pesca (Good Rod): Canalave City, Routes 205 (southern half), 218, 219, 220, and 221, Valley Windworks, Fuego Ironworks, Iron Island",
+      "notes": ""
+    },
+    {
+      "id": 457,
+      "name": "Lumineon",
+      "slug": "lumineon",
+      "regionalNumber": 135,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Finneon",
+      "notes": ""
+    },
+    {
+      "id": 458,
+      "name": "Mantyke",
+      "slug": "mantyke",
+      "regionalNumber": 140,
+      "exclusiveTo": null,
+      "acquisition": "Surf: Sunyshore City, Route 223 Gran Subsuelo: Spacious Cave, Fountainspring Cave, Riverbank Cave, Still-Water Cavern",
+      "notes": ""
+    },
+    {
+      "id": 459,
+      "name": "Snover",
+      "slug": "snover",
+      "regionalNumber": 142,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Routes 216 and 217, Mt. Coronet mountainside, Acuity Lakefront Gran Subsuelo: Whiteout Cave, Icy Cave, Glacial Cavern",
+      "notes": ""
+    },
+    {
+      "id": 460,
+      "name": "Abomasnow",
+      "slug": "abomasnow",
+      "regionalNumber": 143,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Snover",
+      "notes": ""
+    },
+    {
+      "id": 461,
+      "name": "Weavile",
+      "slug": "weavile",
+      "regionalNumber": 145,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Sneasel",
+      "notes": ""
+    },
+    {
+      "id": 462,
+      "name": "Magnezone",
+      "slug": "magnezone",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Magneton",
+      "notes": ""
+    },
+    {
+      "id": 463,
+      "name": "Lickilicky",
+      "slug": "lickilicky",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Lickitung",
+      "notes": ""
+    },
+    {
+      "id": 464,
+      "name": "Rhyperior",
+      "slug": "rhyperior",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Rhydon",
+      "notes": "Rhydon evolves by trading."
+    },
+    {
+      "id": 465,
+      "name": "Tangrowth",
+      "slug": "tangrowth",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Tangela",
+      "notes": ""
+    },
+    {
+      "id": 466,
+      "name": "Electivire",
+      "slug": "electivire",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Electabuzz",
+      "notes": "Electabuzz evolves by trading."
+    },
+    {
+      "id": 467,
+      "name": "Magmortar",
+      "slug": "magmortar",
+      "regionalNumber": null,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Evoluciona de Magmar",
+      "notes": "Magmar evolves by trading."
+    },
+    {
+      "id": 468,
+      "name": "Togekiss",
+      "slug": "togekiss",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Togetic",
+      "notes": ""
+    },
+    {
+      "id": 469,
+      "name": "Yanmega",
+      "slug": "yanmega",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Yanma",
+      "notes": ""
+    },
+    {
+      "id": 470,
+      "name": "Leafeon",
+      "slug": "leafeon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 471,
+      "name": "Glaceon",
+      "slug": "glaceon",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Eevee",
+      "notes": ""
+    },
+    {
+      "id": 472,
+      "name": "Gliscor",
+      "slug": "gliscor",
+      "regionalNumber": null,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Evoluciona de Gligar",
+      "notes": ""
+    },
+    {
+      "id": 473,
+      "name": "Mamoswine",
+      "slug": "mamoswine",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Piloswine",
+      "notes": ""
+    },
+    {
+      "id": 474,
+      "name": "Porygon-Z",
+      "slug": "porygon-z",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Porygon2",
+      "notes": "Porygon2 evolves by trading."
+    },
+    {
+      "id": 475,
+      "name": "Gallade",
+      "slug": "gallade",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Kirlia",
+      "notes": ""
+    },
+    {
+      "id": 476,
+      "name": "Probopass",
+      "slug": "probopass",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Nosepass",
+      "notes": ""
+    },
+    {
+      "id": 477,
+      "name": "Dusknoir",
+      "slug": "dusknoir",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Dusclops",
+      "notes": "Dusclops evolves by trading."
+    },
+    {
+      "id": 478,
+      "name": "Froslass",
+      "slug": "froslass",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Evoluciona de Snorunt",
+      "notes": ""
+    },
+    {
+      "id": 479,
+      "name": "Rotom",
+      "slug": "rotom",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Old Chateau (haunted TV on 2F)",
+      "notes": "Its forms can be changed in the Team Galactic Eterna Building if the player has the Secret Key."
+    },
+    {
+      "id": 480,
+      "name": "Uxie",
+      "slug": "uxie",
+      "regionalNumber": 146,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Lake Acuity",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 481,
+      "name": "Mesprit",
+      "slug": "mesprit",
+      "regionalNumber": 147,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Roaming Legend",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 482,
+      "name": "Azelf",
+      "slug": "azelf",
+      "regionalNumber": 148,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Lake Valor",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 483,
+      "name": "Dialga",
+      "slug": "dialga",
+      "regionalNumber": 149,
+      "exclusiveTo": "brilliant-diamond",
+      "acquisition": "Encuentro fijo: Spear Pillar",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 484,
+      "name": "Palkia",
+      "slug": "palkia",
+      "regionalNumber": 150,
+      "exclusiveTo": "shining-pearl",
+      "acquisition": "Encuentro fijo: Spear Pillar",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 485,
+      "name": "Heatran",
+      "slug": "heatran",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Stark Mountain",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 486,
+      "name": "Regigigas",
+      "slug": "regigigas",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Snowpoint Temple B5F",
+      "notes": "Only one. It can only be encountered if the player has Regirock, Regice, and Registeel in the party. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 487,
+      "name": "Giratina",
+      "slug": "giratina",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Encuentro fijo: Turnback Cave",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 488,
+      "name": "Cresselia",
+      "slug": "cresselia",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Hierba alta: Roaming Legend",
+      "notes": "Only one. If defeated or run from, it reappears after defeating the Elite Four."
+    },
+    {
+      "id": 489,
+      "name": "Phione",
+      "slug": "phione",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Cría de Manaphy or transfer via Pokémon HOME",
+      "notes": ""
+    },
+    {
+      "id": 490,
+      "name": "Manaphy",
+      "slug": "manaphy",
+      "regionalNumber": 151,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 491,
+      "name": "Darkrai",
+      "slug": "darkrai",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 492,
+      "name": "Shaymin",
+      "slug": "shaymin",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    },
+    {
+      "id": 493,
+      "name": "Arceus",
+      "slug": "arceus",
+      "regionalNumber": null,
+      "exclusiveTo": null,
+      "acquisition": "Consulta los métodos especiales de obtención de BDSP.",
+      "notes": ""
+    }
+  ],
+  "generatedAt": "2026-09-26T09:37:12.143Z",
+  "source": "https://altissimo1.github.io/Main-Series/BDSP/locations.html"
+}
