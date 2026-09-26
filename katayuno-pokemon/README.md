@@ -11,10 +11,34 @@ Aplicación web React para explorar Pokémon, consultar tipos y evoluciones, gua
 
 ```bash
 npm ci
+npm run db:up
+npm run dev:server
+```
+
+En otra terminal:
+
+```bash
 npm run dev
 ```
 
 Vite mostrará la dirección local de la aplicación. La navegación usa rutas hash, por lo que enlaces como `#/search` y `#/team` funcionan también en un hosting estático.
+
+Antes del primer arranque, copia `.env.example` como `.env` y sustituye todos los marcadores por secretos aleatorios. `.env` está ignorado por Git. PostgreSQL se publica solo en `127.0.0.1:5433` y conserva sus datos en un volumen Docker independiente.
+
+La API crea las migraciones necesarias durante el arranque. Para detener los servicios locales:
+
+```bash
+npm run db:down
+```
+
+## Cuentas y sesiones
+
+- Crear cuenta requiere nombre, correo y una contraseña de al menos 12 caracteres.
+- Las contraseñas se almacenan con Argon2id; nunca se guardan ni se registran en texto plano.
+- La sesión utiliza un identificador aleatorio en una cookie `HttpOnly`, `SameSite=Lax` y `Secure` en producción.
+- PostgreSQL conserva únicamente un HMAC del identificador de sesión.
+- Los endpoints privados envían `Cache-Control: no-store` y el service worker nunca los cachea.
+- La aplicación completa continúa disponible sin iniciar sesión.
 
 ## Comprobaciones
 
@@ -43,6 +67,9 @@ La cobertura exige al menos un 60 % global de líneas y sentencias. Los informes
 - `src/speedRules.js`: reglas puras del calculador de velocidad.
 - `src/storage.js`: persistencia local tolerante a fallos.
 - `src/useHashNavigation.js`: navegación y sincronización con el navegador.
+- `src/AuthControls.jsx`: registro, inicio y cierre de sesión opcionales.
+- `server/`: API, seguridad, migraciones y acceso a PostgreSQL.
+- `compose.yaml`: PostgreSQL 17 local aislado.
 - `public/sw.js`: estrategia offline de producción.
 
 ## Actualizar tipos
@@ -55,4 +82,4 @@ Este comando regenera el snapshot local de tipos desde PokeAPI. Después deben e
 
 ## Despliegue
 
-`npm run build` genera `dist/`, listo para un hosting estático. Aún no se ha configurado una URL pública de producción.
+`npm run build` genera `dist/`. En producción, `npm start` levanta la API y sirve también esa carpeta desde el mismo origen. Deben configurarse `DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN`, `API_PORT` y `NODE_ENV=production`; PostgreSQL no debe exponerse públicamente.

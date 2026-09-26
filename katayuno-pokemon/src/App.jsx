@@ -1,6 +1,7 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import AppLayout from './AppNavigation'
+import AuthControls from './AuthControls'
 import { translate } from './i18n'
 import {
   addLimitedItem,
@@ -280,6 +281,7 @@ function App({ api = pokeApi, initialPath }) {
   function headerActions() {
     return (
       <div className="header-actions">
+        <AuthControls />
         <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} type="button">
           {theme === 'light' ? t('darkMode') : t('lightMode')}
         </button>

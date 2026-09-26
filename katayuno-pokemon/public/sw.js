@@ -30,6 +30,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
 
   const kind = getRequestKind(event.request)
+  if (kind === 'private-api') {
+    event.respondWith(fetch(event.request))
+    return
+  }
   event.respondWith(networkFirst(event.request, kind))
 })
 
