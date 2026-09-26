@@ -1,18 +1,27 @@
-const CACHE_NAME = 'pokeapp-shell-v2'
-const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/vite.svg']
+import {
+  getOfflineFallback,
+  getRequestKind,
+  isOwnedCache,
+  RUNTIME_CACHE,
+  SHELL_CACHE,
+} from './sw-strategies.js'
+
+const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)))
+  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)))
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
-      )
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => isOwnedCache(key) && ![SHELL_CACHE, RUNTIME_CACHE].includes(key))
+          .map((key) => caches.delete(key)),
+      ))
       .then(() => self.clients.claim()),
   )
 })
@@ -20,16 +29,24 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const responseClone = response.clone()
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone))
-
-        return response
-      })
-      .catch(() =>
-        caches.match(event.request).then((cachedResponse) => cachedResponse ?? caches.match('/index.html')),
-      ),
-  )
+  const kind = getRequestKind(event.request)
+  event.respondWith(networkFirst(event.request, kind))
 })
+
+async function networkFirst(request, kind) {
+  try {
+    const response = await fetch(request)
+    if (response.ok) {
+      const cache = await caches.open(kind === 'navigation' ? SHELL_CACHE : RUNTIME_CACHE)
+      await cache.put(request, response.clone())
+    }
+    return response
+  } catch (error) {
+    const cachedResponse = await caches.match(request)
+    if (cachedResponse) return cachedResponse
+
+    const fallback = getOfflineFallback(kind)
+    if (fallback) return caches.match(fallback)
+    throw error
+  }
+}

@@ -1,16 +1,58 @@
-# React + Vite
+# PokéApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web React para explorar Pokémon, consultar tipos y evoluciones, guardar favoritos, construir equipos y calcular el orden de velocidad en combate con datos de [PokeAPI](https://pokeapi.co/).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 o posterior.
+- npm 10 o posterior.
 
-## React Compiler
+## Desarrollo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Vite mostrará la dirección local de la aplicación. La navegación usa rutas hash, por lo que enlaces como `#/search` y `#/team` funcionan también en un hosting estático.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Comprobaciones
+
+```bash
+npm test
+npm run test:coverage
+npm run lint
+npm run build
+```
+
+La cobertura exige al menos un 60 % global de líneas y sentencias. Los informes HTML se generan en `coverage/`.
+
+## Datos y funcionamiento offline
+
+- PokeAPI es la fuente de datos externa.
+- Las peticiones se limitan para evitar picos de concurrencia y se cachean durante la sesión.
+- El service worker se registra únicamente en producción y conserva la interfaz y respuestas ya visitadas para uso offline.
+- Favoritos, equipo y tema se guardan en `localStorage`; si el navegador lo bloquea, la aplicación continúa funcionando sin persistencia.
+
+## Estructura principal
+
+- `src/App.jsx`: composición de pantallas e interacción.
+- `src/pokeApiClient.js`: acceso y normalización de PokeAPI.
+- `src/pokemonTypes.js`: reglas generacionales de tipos.
+- `src/pokemonExperience.js`: regiones, variantes, trivia y Pokémon diario.
+- `src/speedRules.js`: reglas puras del calculador de velocidad.
+- `src/storage.js`: persistencia local tolerante a fallos.
+- `src/useHashNavigation.js`: navegación y sincronización con el navegador.
+- `public/sw.js`: estrategia offline de producción.
+
+## Actualizar tipos
+
+```bash
+npm run refresh:pokemon-types
+```
+
+Este comando regenera el snapshot local de tipos desde PokeAPI. Después deben ejecutarse tests, lint y build.
+
+## Despliegue
+
+`npm run build` genera `dist/`, listo para un hosting estático. Aún no se ha configurado una URL pública de producción.

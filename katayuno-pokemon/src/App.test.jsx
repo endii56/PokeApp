@@ -7,6 +7,7 @@ import App from './App'
 afterEach(() => {
   cleanup()
   window.localStorage.clear()
+  window.history.replaceState(null, '', '/')
   vi.clearAllMocks()
 })
 
@@ -512,6 +513,33 @@ describe('App', () => {
 
     await user.click(screen.getByRole('link', { name: /velocidades/i }))
     expect(screen.getByRole('heading', { name: /velocidades/i })).toBeInTheDocument()
+  })
+
+  it('restores a shared hash route and follows browser history changes', async () => {
+    window.history.replaceState(null, '', '#/team')
+    render(<App api={api} />)
+
+    expect(await screen.findByRole('heading', { name: /mi equipo/i })).toBeInTheDocument()
+
+    window.history.pushState(null, '', '#/favorites')
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+
+    expect(await screen.findByRole('heading', { name: /mis favoritos/i })).toBeInTheDocument()
+  })
+
+  it('closes the detail modal with Escape and restores focus', async () => {
+    const user = userEvent.setup()
+    render(<App api={api} initialPath="/search" />)
+    const card = await screen.findByRole('button', { name: /#001 bulbasaur/i })
+
+    await user.click(card)
+    const dialog = await screen.findByRole('dialog', { name: /detalle pokemon/i })
+    expect(dialog).toContainElement(document.activeElement)
+
+    await user.keyboard('{Escape}')
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(card).toHaveFocus()
   })
 })
 

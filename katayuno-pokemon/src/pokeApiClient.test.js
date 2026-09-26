@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   fetchPokemonByRegion,
   filterPokemon,
+  mapWithConcurrency,
   normalizeEvolutionChain,
   normalizePokemonDetail,
   normalizePokemonSummary,
@@ -108,6 +109,22 @@ describe('pokeApiClient adapters', () => {
       'Ivysaur',
       'Venusaur',
     ])
+  })
+
+  it('limits concurrent PokeAPI work', async () => {
+    let active = 0
+    let maximumActive = 0
+
+    const results = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (value) => {
+      active += 1
+      maximumActive = Math.max(maximumActive, active)
+      await Promise.resolve()
+      active -= 1
+      return value * 2
+    })
+
+    expect(results).toEqual([2, 4, 6, 8, 10])
+    expect(maximumActive).toBeLessThanOrEqual(2)
   })
 })
 

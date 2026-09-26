@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "refresh:pokemon-types": "node scripts/refresh-pokemon-types.mjs",
     "test": "vitest run --environment jsdom",
+    "test:coverage": "vitest run --environment jsdom --coverage",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,12 +26,13 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "jsdom": "^29.1.1",
     "vite": "^8.0.12",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.11"
   }
 }

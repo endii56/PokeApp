@@ -2,6 +2,7 @@ import { buildRegionPokemonIdentifiers, REGIONS, SYNTHETIC_VARIANT_BY_IDENTIFIER
 
 const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2'
 const regionCache = new Map()
+const POKEAPI_CONCURRENCY = 8
 
 export const pokeApi = {
   fetchEvolutionChain: fetchPokemonEvolutionChain,
@@ -20,26 +21,34 @@ export async function fetchPokemonByRegion(regionId, fetchImpl = fetch) {
     return regionCache.get(regionId)
   }
 
-  const identifiers = buildRegionPokemonIdentifiers(regionId)
-  const details = await Promise.all(
-    identifiers.map((identifier, index) =>
-      fetchPokemonVariant(identifier, fetchImpl).then((pokemon) => ({ index, pokemon })),
-    ),
-  )
+  const request = loadPokemonByRegion(regionId, fetchImpl)
+  if (fetchImpl === fetch) regionCache.set(regionId, request)
 
-  const pokemon = details
+  try {
+    return await request
+  } catch (error) {
+    if (fetchImpl === fetch) regionCache.delete(regionId)
+    throw error
+  }
+}
+
+async function loadPokemonByRegion(regionId, fetchImpl) {
+  const identifiers = buildRegionPokemonIdentifiers(regionId)
+  const details = await mapWithConcurrency(identifiers, POKEAPI_CONCURRENCY, async (identifier, index) => ({
+    index,
+    pokemon: await fetchPokemonVariant(identifier, fetchImpl),
+  }))
+
+  return details
     .sort((left, right) => left.index - right.index)
     .map(({ pokemon }) => normalizePokemonSummary(pokemon))
-
-  if (fetchImpl === fetch) {
-    regionCache.set(regionId, pokemon)
-  }
-
-  return pokemon
 }
 
 export async function fetchPokemonByRegions(regionIds = REGIONS.map((region) => region.id), fetchImpl = fetch) {
-  const regionLists = await Promise.all(regionIds.map((regionId) => fetchPokemonByRegion(regionId, fetchImpl)))
+  const regionLists = []
+  for (const regionId of regionIds) {
+    regionLists.push(await fetchPokemonByRegion(regionId, fetchImpl))
+  }
   const seen = new Set()
 
   return regionLists.flat().filter((pokemon) => {
@@ -47,6 +56,23 @@ export async function fetchPokemonByRegions(regionIds = REGIONS.map((region) => 
     seen.add(pokemon.name)
     return true
   })
+}
+
+export async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length)
+  let nextIndex = 0
+
+  async function worker() {
+    while (nextIndex < items.length) {
+      const index = nextIndex
+      nextIndex += 1
+      results[index] = await mapper(items[index], index)
+    }
+  }
+
+  const workerCount = Math.min(Math.max(1, concurrency), items.length)
+  await Promise.all(Array.from({ length: workerCount }, worker))
+  return results
 }
 
 export async function fetchPokemonDetail(identifier, fetchImpl = fetch) {

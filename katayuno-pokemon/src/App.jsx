@@ -1,5 +1,6 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
+import AppLayout from './AppNavigation'
 import { translate } from './i18n'
 import {
   addLimitedItem,
@@ -16,6 +17,18 @@ import {
   REGIONS,
 } from './pokemonExperience'
 import { filterPokemon, pokeApi } from './pokeApiClient'
+import { readStoredList, readStoredValue, writeStoredList, writeStoredValue } from './storage'
+import { useHashNavigation } from './useHashNavigation'
+import {
+  calculateBattleSpeed,
+  calculateEffectiveSpeed,
+  clampSpeedEvs,
+  formatSpeedStage,
+  getSpeedStat,
+  hasWeatherSpeedAbility,
+  isSpeedTie,
+  toClassicSpeedEvs,
+} from './speedRules'
 import {
   ATTACK_MULTIPLIERS,
   calculateDefensiveEffectiveness,
@@ -58,42 +71,9 @@ const WEATHER_OPTIONS = [
 ]
 const SPEED_TEAMS = ['blue', 'red']
 const evolutionFamilyCache = new Map()
-const WEATHER_SPEED_ABILITIES = {
-  rain: ['swift swim', 'nado rapido'],
-  sandstorm: ['sand rush', 'impetu arena'],
-  snow: ['slush rush', 'quitanieves'],
-  sun: ['chlorophyll', 'clorofila'],
-}
-const NAV_ITEMS = [
-  {
-    labels: { en: 'Home', es: 'Inicio' },
-    path: '/pokedex',
-    sections: { en: 'Daily', es: 'Diario' },
-  },
-  {
-    labels: { en: 'Search', es: 'Buscar' },
-    path: '/search',
-    sections: { en: 'All regions', es: 'Todas las regiones' },
-  },
-  {
-    labels: { en: 'Favorites', es: 'Favoritos' },
-    path: '/favorites',
-    sections: { en: 'Collection', es: 'Mi colección' },
-  },
-  {
-    labels: { en: 'Team', es: 'Equipo' },
-    path: '/team',
-    sections: { en: 'Collection', es: 'Mi colección' },
-  },
-  {
-    labels: { en: 'Speeds', es: 'Velocidades' },
-    path: '/speeds',
-    sections: { en: 'Battle order', es: 'Orden de turno' },
-  },
-]
 
-function App({ api = pokeApi, initialPath = '/' }) {
-  const [path, setPath] = useState(initialPath)
+function App({ api = pokeApi, initialPath }) {
+  const { navigate, path } = useHashNavigation(initialPath)
   const [pokemon, setPokemon] = useState([])
   const [catalogState, setCatalogState] = useState('loading')
   const [catalogError, setCatalogError] = useState('')
@@ -131,15 +111,15 @@ function App({ api = pokeApi, initialPath = '/' }) {
   }, [api])
 
   useEffect(() => {
-    persistList(FAVORITES_KEY, favorites)
+    writeStoredList(FAVORITES_KEY, favorites)
   }, [favorites])
 
   useEffect(() => {
-    persistList(TEAM_KEY, team)
+    writeStoredList(TEAM_KEY, team)
   }, [team])
 
   useEffect(() => {
-    persistValue(THEME_KEY, theme)
+    writeStoredValue(THEME_KEY, theme)
     document.documentElement.dataset.theme = theme
   }, [theme])
 
@@ -170,11 +150,6 @@ function App({ api = pokeApi, initialPath = '/' }) {
   const teamPokemon = team.map((name) => knownPokemon.find((entry) => entry.name === name)).filter(Boolean)
   const dailyPokemon = getDailyPokemon(pokemon)
   const t = (key) => translate(language, key)
-
-  function navigate(nextPath) {
-    setPath(nextPath)
-    window.history.replaceState(null, '', `#${nextPath}`)
-  }
 
   const normalizedPath = normalizeAppPath(path)
 
@@ -314,54 +289,6 @@ function App({ api = pokeApi, initialPath = '/' }) {
       </div>
     )
   }
-}
-
-function AppLayout({ actions: Actions, children, language, navigate, path }) {
-  return (
-    <main className="app-shell">
-      <div className="browser-shell" aria-label="PokeApp">
-        <AppNav actions={Actions ? <Actions /> : null} language={language} navigate={navigate} path={path} />
-        <div className="app-body">{children}</div>
-      </div>
-    </main>
-  )
-}
-
-function AppNav({ actions, language, navigate, path }) {
-  return (
-    <nav className="app-nav" aria-label="Navegación principal">
-      <a
-        className="brand-mark"
-        href="#/pokedex"
-        onClick={(event) => {
-          event.preventDefault()
-          navigate('/pokedex')
-        }}
-      >
-        <span className="brand-ball" aria-hidden="true" />
-        PokeApp
-      </a>
-      <div className="nav-links">
-        {NAV_ITEMS.map((item) => (
-          <a
-            aria-current={isActiveNavPath(path, item.path) ? 'page' : undefined}
-            href={`#${item.path}`}
-            key={item.path}
-            onClick={(event) => {
-              event.preventDefault()
-              navigate(item.path)
-            }}
-          >
-            <span>{item.labels[language] ?? item.labels.es}</span>
-            <small>{item.sections[language] ?? item.sections.es}</small>
-          </a>
-        ))}
-      </div>
-      <div className="nav-meta">
-        {actions}
-      </div>
-    </nav>
-  )
 }
 
 function FeaturePage({ children, copy, eyebrow, title }) {
@@ -1491,15 +1418,53 @@ function PokemonDetailModal({
   team,
 }) {
   const [modalNavigation, setModalNavigation] = useState({ current: identifier, source: identifier })
+  const dialogRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+  const previousFocusRef = useRef(null)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!identifier) return undefined
 
     const previousOverflow = document.body.style.overflow
+    previousFocusRef.current = document.activeElement
     document.body.style.overflow = 'hidden'
+    const dialog = dialogRef.current
+    const getFocusableElements = () => dialog?.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? []
+    getFocusableElements()[0]?.focus()
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onCloseRef.current()
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const focusableElements = getFocusableElements()
+      if (focusableElements.length === 0) return
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
+      document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = previousOverflow
+      previousFocusRef.current?.focus()
     }
   }, [identifier])
 
@@ -1527,6 +1492,7 @@ function PokemonDetailModal({
         className="pokemon-modal"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
+        ref={dialogRef}
       >
         <button className="modal-close" onClick={closeModal} type="button">
           Cerrar
@@ -1977,30 +1943,6 @@ function EmptyState({ message }) {
   return <p className="empty-state-panel">{message}</p>
 }
 
-function readStoredList(key) {
-  try {
-    return JSON.parse(window.localStorage.getItem(key)) ?? []
-  } catch {
-    return []
-  }
-}
-
-function readStoredValue(key, fallbackValue) {
-  try {
-    return window.localStorage.getItem(key) ?? fallbackValue
-  } catch {
-    return fallbackValue
-  }
-}
-
-function persistList(key, value) {
-  window.localStorage.setItem(key, JSON.stringify(value))
-}
-
-function persistValue(key, value) {
-  window.localStorage.setItem(key, value)
-}
-
 function getOnlineStatus() {
   return typeof navigator.onLine === 'boolean' ? navigator.onLine : true
 }
@@ -2087,80 +2029,6 @@ async function buildSpeedParticipant({ api, baseSummary, participantId, summary,
   }
 }
 
-function getSpeedStat(detail) {
-  return detail.stats.find((stat) => stat.name === 'Velocidad' || stat.name === 'Speed')?.value ?? 0
-}
-
-function calculateEffectiveSpeed(participant, tailwind, weather = 'none') {
-  const stagedSpeed = applySpeedStage(calculateBattleSpeed(participant), participant.speedStage)
-  const tailwindMultiplier = tailwind[participant.team] ? 2 : 1
-  const weatherMultiplier = getWeatherSpeedMultiplier(participant.selectedAbility, weather)
-  const itemMultiplier = participant.choiceScarf ? 1.5 : 1
-
-  return Math.floor(stagedSpeed * tailwindMultiplier * weatherMultiplier * itemMultiplier)
-}
-
-function calculateBattleSpeed(participant) {
-  const speedEvs = toClassicSpeedEvs(participant.speedEvs ?? 0)
-  const level = 50
-  const iv = 31
-  const rawSpeed = Math.floor((((2 * participant.speed + iv + Math.floor(speedEvs / 4)) * level) / 100) + 5)
-
-  if (participant.speedNature) return Math.floor(rawSpeed * 1.1)
-  if (participant.speedNatureNegative) return Math.floor(rawSpeed * 0.9)
-  return rawSpeed
-}
-
-function clampSpeedEvs(value) {
-  const numericValue = Number(value)
-  const safeValue = Number.isFinite(numericValue) ? numericValue : 0
-  const evs = Math.min(32, Math.max(0, safeValue))
-
-  return Math.round(evs)
-}
-
-function toClassicSpeedEvs(speedPoints) {
-  return clampSpeedEvs(speedPoints) * 8
-}
-
-function applySpeedStage(speed, stage = 0) {
-  if (stage > 0) return Math.floor(speed * ((2 + stage) / 2))
-  if (stage < 0) return Math.floor(speed * (2 / (2 + Math.abs(stage))))
-  return speed
-}
-
-function formatSpeedStage(stage = 0) {
-  if (stage > 0) return `+${stage}`
-  return stage.toString()
-}
-
-function isSpeedTie(orderedParticipants, index) {
-  return index > 0 && orderedParticipants[index].effectiveSpeed === orderedParticipants[index - 1].effectiveSpeed
-}
-
-function getWeatherSpeedMultiplier(ability = '', weather = 'none') {
-  const normalizedAbility = normalizeAbilityName(ability)
-
-  return WEATHER_SPEED_ABILITIES[weather]?.includes(normalizedAbility) ? 2 : 1
-}
-
-function hasWeatherSpeedAbility(abilities = []) {
-  const speedAbilities = new Set(Object.values(WEATHER_SPEED_ABILITIES).flat())
-
-  return abilities.some((ability) => speedAbilities.has(normalizeAbilityName(ability)))
-}
-
-function normalizeAbilityName(ability) {
-  return ability
-    .toString()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[-_]+/g, ' ')
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, ' ')
-}
-
 function getMegaOptions(canonicalId) {
   return (MEGA_EVOLUTIONS_BY_BASE_ID[canonicalId] ?? []).filter((identifier) => identifier.includes('-mega'))
 }
@@ -2239,14 +2107,6 @@ function parsePokemonRoute(path) {
   const identifier = tab === 'about' ? segments.join('/') : segments.slice(0, -1).join('/')
 
   return { identifier, tab }
-}
-
-function isActiveNavPath(currentPath, navPath) {
-  if (navPath === '/pokedex') {
-    return currentPath === '/pokedex' || currentPath.startsWith('/pokemon/') || currentPath.startsWith('/type/')
-  }
-
-  return currentPath === navPath
 }
 
 export default App
