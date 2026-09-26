@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import PokedexPage from './PokedexPage'
 
 const chain = {
-  species: { name: 'shinx' }, evolution_details: [], evolves_to: [{
-    species: { name: 'luxio' }, evolution_details: [{ min_level: 15 }], evolves_to: [{
-      species: { name: 'luxray' }, evolution_details: [{ min_level: 30 }], evolves_to: [],
+  species: { name: 'shinx', url: 'https://pokeapi.co/api/v2/pokemon-species/403/' }, evolution_details: [], evolves_to: [{
+    species: { name: 'luxio', url: 'https://pokeapi.co/api/v2/pokemon-species/404/' }, evolution_details: [{ min_level: 15, version_group: { name: 'diamond-pearl' } }], evolves_to: [{
+      species: { name: 'luxray', url: 'https://pokeapi.co/api/v2/pokemon-species/405/' }, evolution_details: [{ min_level: 30, version_group: { name: 'diamond-pearl' } }], evolves_to: [],
     }],
   }],
 }
