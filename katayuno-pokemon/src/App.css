@@ -51,12 +51,16 @@ body {
 }
 
 .app-shell {
+  position: relative;
+  isolation: isolate;
   width: min(1440px, calc(100% - 32px));
   margin: 0 auto;
   padding: 28px 0 52px;
 }
 
 .browser-shell {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
