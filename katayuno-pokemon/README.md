@@ -2,10 +2,21 @@
 
 Aplicación web React para explorar Pokémon, consultar tipos y evoluciones, guardar favoritos, construir equipos y calcular el orden de velocidad en combate con datos de [PokeAPI](https://pokeapi.co/).
 
+Proyecto personal y no oficial, sin afiliación con Nintendo, The Pokémon Company, Game Freak ni sus filiales.
+
 ## Requisitos
 
 - Node.js 20 o posterior.
 - npm 10 o posterior.
+
+## Licencias, marcas y atribuciones
+
+- El código propio de este repositorio no incluye una licencia de redistribución por defecto. Si vas a reutilizarlo, solicita permiso al autor o añade una licencia explícita antes de distribuirlo.
+- Los datos y sprites se obtienen de [PokéAPI](https://pokeapi.co/). PokéAPI mantiene su código bajo [BSD-3-Clause](https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md), pero los nombres, personajes, imágenes y demás elementos de Pokémon pertenecen a sus titulares correspondientes.
+- El fondo animado de `src/BalatroBackground.jsx` está adaptado del componente [Balatro de React Bits](https://www.reactbits.dev/backgrounds/balatro), bajo [MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE). Se conserva la atribución y el componente se distribuye integrado en esta aplicación, no como paquete independiente.
+- Los enlaces de localizaciones apuntan a [WikiDex](https://www.wikidex.net/), un recurso comunitario externo. Sus contenidos y marcas conservan sus propios términos.
+
+Consulta [`NOTICE.md`](./NOTICE.md) para el detalle de terceros y [`SECURITY.md`](./SECURITY.md) para comunicar problemas de seguridad. Esta información es una nota de atribución técnica y no constituye asesoramiento jurídico.
 
 ## Desarrollo
 
@@ -85,3 +96,10 @@ Este comando regenera el snapshot local de tipos desde PokeAPI. Después deben e
 ## Despliegue
 
 `npm run build` genera `dist/`. En producción, `npm start` levanta la API y sirve también esa carpeta desde el mismo origen. Deben configurarse `DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN` y `NODE_ENV=production`; el servidor usa automáticamente `PORT` cuando la plataforma lo proporciona. PostgreSQL no debe exponerse públicamente. El healthcheck está disponible en `/health`.
+
+### Lista previa a publicar
+
+- Comprueba que `.env`, copias de bases de datos, logs, informes de cobertura y artefactos de build no están versionados.
+- Genera secretos nuevos para producción; no reutilices los valores de `.env.example`.
+- Revisa el historial de Git, no solo el estado actual, por si alguna clave se hubiera confirmado anteriormente.
+- Publica cualquier despliegue respetando las atribuciones y avisos de [`NOTICE.md`](./NOTICE.md).
