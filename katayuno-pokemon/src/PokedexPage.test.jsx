@@ -46,4 +46,26 @@ describe('PokedexPage', () => {
     expect(openAuth).toHaveBeenCalledOnce()
     expect(screen.getByRole('alert')).toHaveTextContent('Inicia sesión')
   })
+
+  it('keeps keyboard focus inside the detail modal', async () => {
+    const user = userEvent.setup()
+    const client = {
+      getEvolution: vi.fn().mockResolvedValue(chain),
+      getProgress: vi.fn().mockResolvedValue({ captured: [] }),
+    }
+    render(<PokedexPage client={client} />)
+
+    const turtwigCards = await screen.findAllByRole('button', { name: /^#001Turtwig$/ })
+    await user.click(turtwigCards.at(-1))
+    const dialog = await screen.findByRole('dialog', { name: 'Turtwig' })
+    const links = within(dialog).getAllByRole('link')
+    expect(links.length).toBeGreaterThan(0)
+
+    links[0].focus()
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(links.at(-1))
+
+    await user.tab()
+    expect(document.activeElement).toBe(links[0])
+  })
 })

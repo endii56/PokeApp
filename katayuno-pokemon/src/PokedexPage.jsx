@@ -1,13 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { BDSP_CATALOG, filterDexEntries, flattenEvolutionChain, getDexEntries } from './bdspPokedex'
 import { pokedexClient } from './pokedexClient'
+import { readStoredValue, writeStoredValue } from './storage'
 
 const VERSION_KEY = 'pokeapp:bdsp-version'
 const BalatroBackground = lazy(() => import('./BalatroBackground'))
 
 export default function PokedexPage({ client = pokedexClient }) {
   const [dex, setDex] = useState('regional')
-  const [version, setVersion] = useState(() => localStorage.getItem(VERSION_KEY) || 'brilliant-diamond')
+  const [version, setVersion] = useState(() => readStoredValue(VERSION_KEY, 'brilliant-diamond'))
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
   const [captured, setCaptured] = useState(new Set())
@@ -65,7 +66,7 @@ export default function PokedexPage({ client = pokedexClient }) {
           <button aria-pressed={dex === 'national'} onClick={() => setDex('national')} type="button">Nacional</button>
         </div>
         <label>Edición
-          <select value={version} onChange={(event) => { setVersion(event.target.value); localStorage.setItem(VERSION_KEY, event.target.value) }}>
+          <select value={version} onChange={(event) => { setVersion(event.target.value); writeStoredValue(VERSION_KEY, event.target.value) }}>
             <option value="brilliant-diamond">Diamante Brillante</option>
             <option value="shining-pearl">Perla Reluciente</option>
           </select>
@@ -117,7 +118,28 @@ function PokedexModal({ client, entry, onClose, version }) {
   useEffect(() => {
     const previousFocus = document.activeElement
     dialogRef.current?.focus()
-    const onKeyDown = (event) => event.key === 'Escape' && onClose()
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const focusable = getFocusableElements(dialogRef.current)
+      if (!focusable.length) {
+        event.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
     window.addEventListener('keydown', onKeyDown)
     let active = true
     client.getEvolution(entry.slug)
@@ -219,4 +241,9 @@ function adjustColor(hex, amount) {
 
 function uniqueLocations(locations) {
   return [...new Map(locations.map((location) => [location.name, location])).values()]
+}
+
+function getFocusableElements(container) {
+  if (!container) return []
+  return [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
 }
