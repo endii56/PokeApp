@@ -12,6 +12,7 @@
     "refresh:pokemon-types": "node scripts/refresh-pokemon-types.mjs",
     "refresh:bdsp-catalog": "node scripts/refresh-bdsp-catalog.mjs",
     "test": "vitest run --environment jsdom",
+    "test:integration": "node scripts/test-integration.mjs",
     "test:coverage": "vitest run --environment jsdom --coverage",
     "db:up": "node scripts/database.mjs up",
     "db:down": "node scripts/database.mjs down",

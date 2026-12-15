@@ -5,7 +5,10 @@ import { createAuthRepository, createPool, migrateDatabase } from './database'
 
 const databaseUrl = process.env.DATABASE_URL
 
-describe.runIf(Boolean(databaseUrl))('PostgreSQL authentication repository', () => {
+// Las pruebas que tocan PostgreSQL son opt-in para que `npm test` siga siendo
+// determinista en CI y en máquinas que tengan un DATABASE_URL local pero no
+// tengan el contenedor arrancado. Ejecútalas con `npm run test:integration`.
+describe.runIf(Boolean(databaseUrl) && process.env.RUN_INTEGRATION_TESTS === '1')('PostgreSQL authentication repository', () => {
   let pool
   let repository
   const email = `integration-${randomUUID()}@example.test`
