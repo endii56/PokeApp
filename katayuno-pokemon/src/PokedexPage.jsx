@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { BDSP_CATALOG, filterDexEntries, flattenEvolutionChain, getDexEntries } from './bdspPokedex'
 import { pokedexClient } from './pokedexClient'
 
@@ -52,12 +51,6 @@ export default function PokedexPage({ client = pokedexClient }) {
 
   return (
     <div className="pokedex-page">
-      {typeof document !== 'undefined' && createPortal(
-        <Suspense fallback={null}>
-          <BalatroBackground color1="#1676c4" color2="#dd4b9a" color3="#704fc4" />
-        </Suspense>,
-        document.body,
-      )}
       <header className="page-header pokedex-header">
         <div><span>Sinnoh · BDSP</span><h1>Pokédex</h1><p>Marca los Pokémon que ya has capturado.</p></div>
         <div className="pokedex-progress" aria-label={`${capturedCount} de ${entries.length} capturados`}>

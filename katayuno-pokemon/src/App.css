@@ -43,8 +43,8 @@
 
 body {
   background:
-    linear-gradient(145deg, rgba(110, 149, 253, 0.13) 0 18%, transparent 18% 100%),
-    linear-gradient(22deg, transparent 0 66%, rgba(141, 224, 97, 0.18) 66% 100%),
+    linear-gradient(145deg, rgba(110, 149, 253, 0.1) 0 18%, transparent 18% 100%),
+    linear-gradient(22deg, transparent 0 66%, rgba(221, 75, 154, 0.12) 66% 100%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -60,7 +60,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel), transparent 8%);
   box-shadow: 0 28px 70px rgba(31, 43, 58, 0.14);
 }
 
@@ -73,7 +73,7 @@ body {
   padding: 0 24px;
   border-bottom: 1px solid var(--border);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--panel), var(--accent) 5%), var(--panel));
+    linear-gradient(90deg, color-mix(in srgb, var(--panel), var(--accent) 9%), color-mix(in srgb, var(--panel), transparent 5%));
 }
 
 .brand-mark {
@@ -158,8 +158,8 @@ body {
 .app-body {
   padding: 24px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), transparent 280px),
-    var(--bg);
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 72%, transparent), transparent 360px),
+    color-mix(in srgb, var(--bg) 72%, transparent);
 }
 
 .app-header {
@@ -1821,6 +1821,7 @@ button:focus-visible {
 }
 .pokedex-modal { background: var(--dex-type-background, var(--surface, #fff)); border: 0; isolation: isolate; max-width: 680px; overflow: auto; padding: 18px; }
 .balatro-background { border-radius: inherit; inset: 0; overflow: hidden; pointer-events: none; position: absolute; z-index: 0; }
+.app-shell > .balatro-background { border-radius: 0; inset: 0; position: fixed; z-index: 0; }
 .pokedex-page ~ .balatro-background, body > .balatro-background { border-radius: 0; position: fixed; z-index: 0; }
 .balatro-background canvas { display: block; height: 100%; opacity: .96; width: 100%; }
 .pokedex-modal > :not(.balatro-background) { position: relative; z-index: 1; }
