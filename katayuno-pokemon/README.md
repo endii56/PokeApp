@@ -4,6 +4,10 @@ Aplicación web React para explorar Pokémon, consultar tipos y evoluciones, gua
 
 Proyecto personal y no oficial, sin afiliación con Nintendo, The Pokémon Company, Game Freak ni sus filiales.
 
+## Producción
+
+La aplicación está disponible en [pokeappendika.up.railway.app](https://pokeappendika.up.railway.app/).
+
 ## Requisitos
 
 - Node.js 20 o posterior.
@@ -20,8 +24,16 @@ Consulta [`NOTICE.md`](./NOTICE.md) para el detalle de terceros y [`SECURITY.md`
 
 ## Desarrollo
 
+Primero prepara las variables locales y las dependencias:
+
 ```bash
+copy .env.example .env
 npm ci
+```
+
+Después, inicia PostgreSQL y la API:
+
+```bash
 npm run db:up
 npm run dev:server
 ```
@@ -31,6 +43,8 @@ En otra terminal:
 ```bash
 npm run dev
 ```
+
+En Windows también puedes usar `npm.cmd` si PowerShell no reconoce `npm`.
 
 Vite mostrará la dirección local de la aplicación. La navegación usa rutas hash, por lo que enlaces como `#/pokedex`, `#/search` y `#/team` funcionan también en un hosting estático.
 
