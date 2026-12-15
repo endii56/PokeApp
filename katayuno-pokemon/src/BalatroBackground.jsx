@@ -47,12 +47,28 @@ export default function BalatroBackground({ color1, color2, color3 }) {
       uSpinAmount: { value: .25 }, uPixelFilter: { value: 1990 },
     } })
     const mesh = new Mesh(gl, { geometry: new Triangle(gl), program })
-    let frame
-    const update = (time) => { frame = requestAnimationFrame(update); program.uniforms.iTime.value = time * .001; renderer.render({ scene: mesh }) }
-    frame = requestAnimationFrame(update)
+    let frame = null
+    const update = (time) => {
+      frame = null
+      if (document.visibilityState !== 'visible') return
+      program.uniforms.iTime.value = time * .001
+      renderer.render({ scene: mesh })
+      frame = requestAnimationFrame(update)
+    }
+    const startAnimation = () => {
+      if (frame === null && document.visibilityState === 'visible') frame = requestAnimationFrame(update)
+    }
+    const stopAnimation = () => {
+      if (frame !== null) {
+        cancelAnimationFrame(frame)
+        frame = null
+      }
+    }
+    document.addEventListener('visibilitychange', startAnimation)
+    startAnimation()
     container.appendChild(gl.canvas)
     return () => {
-      cancelAnimationFrame(frame); observer?.disconnect(); window.removeEventListener('resize', resize); gl.canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext()
+      stopAnimation(); document.removeEventListener('visibilitychange', startAnimation); observer?.disconnect(); window.removeEventListener('resize', resize); gl.canvas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
   }, [color1, color2, color3])
   return <div aria-hidden="true" className="balatro-background" ref={containerRef} />

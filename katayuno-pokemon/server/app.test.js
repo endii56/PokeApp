@@ -47,6 +47,8 @@ describe('authentication API', () => {
     const response = await app.inject({ method: 'GET', url: '/health' })
     expect(response.statusCode).toBe(200)
     expect(response.json()).toEqual({ status: 'ok' })
+    expect(response.headers['content-security-policy']).toContain("default-src 'self'")
+    expect(response.headers['content-security-policy']).toContain("frame-ancestors 'none'")
   })
 
   it('logs in with a generic failure and invalidates the session on logout', async () => {

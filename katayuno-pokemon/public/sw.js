@@ -2,6 +2,7 @@ import {
   getOfflineFallback,
   getRequestKind,
   isOwnedCache,
+  trimCache,
   RUNTIME_CACHE,
   SHELL_CACHE,
 } from './sw-strategies.js'
@@ -43,6 +44,7 @@ async function networkFirst(request, kind) {
     if (response.ok) {
       const cache = await caches.open(kind === 'navigation' ? SHELL_CACHE : RUNTIME_CACHE)
       await cache.put(request, response.clone())
+      if (kind !== 'navigation') await trimCache(cache)
     }
     return response
   } catch (error) {

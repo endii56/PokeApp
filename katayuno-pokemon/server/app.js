@@ -40,7 +40,22 @@ export async function buildServer({ config, repository, logger = false }) {
   }
 
   await app.register(cookie)
-  await app.register(helmet, { contentSecurityPolicy: false })
+  await app.register(helmet, {
+    contentSecurityPolicy: {
+      directives: {
+        baseUri: ["'self'"],
+        connectSrc: ["'self'", 'https://pokeapi.co'],
+        defaultSrc: ["'self'"],
+        fontSrc: ["'self'", 'data:'],
+        frameAncestors: ["'none'"],
+        imgSrc: ["'self'", 'data:', 'https://pokeapi.co', 'https://raw.githubusercontent.com'],
+        objectSrc: ["'none'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        workerSrc: ["'self'"],
+      },
+    },
+  })
   await app.register(rateLimit, { global: false })
 
   if (config.isProduction) {
